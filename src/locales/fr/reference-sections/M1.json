@@ -1,0 +1,146 @@
+{
+  "title": "Présentation du module",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Fiche technique version 1.8 ("
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "dernière version"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ")."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Module "
+            },
+            {
+              "t": "num",
+              "v": "2.4 GHz",
+              "k": "frequency"
+            },
+            {
+              "t": "text",
+              "v": " "
+            },
+            {
+              "t": "block",
+              "v": "Wi-Fi",
+              "id": "wifi"
+            },
+            {
+              "t": "text",
+              "v": " (802.11b/g/n) et Bluetooth® 5 à "
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Construit autour des SoC ESP32-S3, microprocesseur Xtensa® double cœur "
+            },
+            {
+              "t": "num",
+              "v": "32-bit",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": " LX7."
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Flash jusqu’à "
+            },
+            {
+              "t": "num",
+              "v": "16 MB",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "PSRAM",
+              "id": "flash-psram"
+            },
+            {
+              "t": "text",
+              "v": " jusqu’à "
+            },
+            {
+              "t": "num",
+              "v": "16 MB",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "Jusqu’à 36 GPIO, riche ensemble de périphériques."
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            {
+              "t": "text",
+              "v": "Antenne PCB intégrée ou connecteur d’antenne externe."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

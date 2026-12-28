@@ -1,0 +1,286 @@
+{
+  "title": "Aplicações",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Com baixo consumo de energia, o ESP32-S3 é uma escolha ideal para dispositivos IoT nas seguintes áreas:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Casa inteligente"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Automação industrial"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Saúde"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Eletrônicos de consumo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Agricultura inteligente"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 7,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Máquinas de pagamento (POS)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 8,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Robôs de serviço"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 9,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Dispositivos de áudio"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 10,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Hubs genéricos de sensores IoT de baixo consumo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 11,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Registradores de dados IoT de baixo consumo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 12,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Câmeras para streaming de vídeo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 13,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Dispositivos USB"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 14,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Reconhecimento de voz"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 15,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Reconhecimento de imagens"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 16,
+                "c": [
+                  {
+                    "t": "block",
+                    "v": "Wi-Fi",
+                    "id": "wifi"
+                  },
+                  {
+                    "t": "text",
+                    "v": " + placa de rede Bluetooth"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 17,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Sensoriamento de toque e proximidade"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "title": "Zastosowania",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Inteligentny dom"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Automatyka przemysłowa"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Ochrona zdrowia"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Elektronika użytkowa"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Inteligentne rolnictwo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Terminale POS"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 7,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Roboty usługowe"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 8,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Urządzenia audio"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 9,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Energooszczędne koncentratory czujników IoT"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 10,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Energooszczędne rejestratory danych IoT"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 11,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Kamery do strumieniowania wideo"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 12,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Urządzenia USB"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 13,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Rozpoznawanie mowy"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 14,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Rozpoznawanie obrazu"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 15,
+                "c": [
+                  {
+                    "t": "block",
+                    "v": "Wi-Fi",
+                    "id": "wifi"
+                  },
+                  {
+                    "t": "text",
+                    "v": " + karta sieciowa Bluetooth"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 16,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Wykrywanie dotyku i zbliżenia"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1006 @@
+{
+  "title": "Funktionen",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "CPU und On-Chip-Speicher"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-SoC-Serie integriert, Xtensa®-Dual-Core-"
+                  },
+                  {
+                    "t": "num",
+                    "v": "32-bit",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": "-LX7-Prozessor (mit Single-Precision-FPU), bis zu "
+                  },
+                  {
+                    "t": "num",
+                    "v": "240 MHz",
+                    "k": "frequency"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "num",
+                    "v": "384 KB",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ROM"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "num",
+                    "v": "512 KB",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": " SRAM"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "num",
+                    "v": "16 KB",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": " SRAM in RTC"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Bis zu "
+                  },
+                  {
+                    "t": "num",
+                    "v": "16 MB",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": " "
+                  },
+                  {
+                    "t": "block",
+                    "v": "PSRAM",
+                    "id": "flash-psram"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 7,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "block",
+                  "v": "Wi-Fi",
+                  "id": "wifi"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 8,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "802.11b/g/n"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 9,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Datenrate: 802.11n bis zu "
+                  },
+                  {
+                    "t": "num",
+                    "v": "150 Mbps",
+                    "k": "frequency"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 10,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A-MPDU- und A-MSDU-Aggregation"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 11,
+                "c": [
+                  {
+                    "t": "num",
+                    "v": "0.4 µs",
+                    "k": "time"
+                  },
+                  {
+                    "t": "text",
+                    "v": " Schutzintervall-Unterstützung"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 12,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Mittenfrequenzbereich des Betriebskanals: "
+                  },
+                  {
+                    "t": "num",
+                    "v": "2412 ~ 2484 MHz",
+                    "k": "frequency"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 13,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Bluetooth"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 14,
+                "c": [
+                  {
+                    "t": "block",
+                    "v": "Bluetooth LE",
+                    "id": "ble"
+                  },
+                  {
+                    "t": "text",
+                    "v": ": Bluetooth 5, Bluetooth mesh"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 15,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Geschwindigkeit: "
+                  },
+                  {
+                    "t": "num",
+                    "v": "125 Kbps",
+                    "k": "frequency"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "num",
+                    "v": "500 Kbps",
+                    "k": "frequency"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "num",
+                    "v": "1 Mbps",
+                    "k": "frequency"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "num",
+                    "v": "2 Mbps",
+                    "k": "frequency"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 16,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Advertising-Erweiterungen"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 17,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Mehrere Advertising-Sets"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 18,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Kanalauswahlalgorithmus #2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 19,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Interner Koexistenzmechanismus für Wi-Fi und Bluetooth an derselben Antenne"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 20,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Peripherie"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 21,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "36 GPIOs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "items": [
+              [
+                {
+                  "t": "p",
+                  "s": [
+                    {
+                      "n": 22,
+                      "c": [
+                        {
+                          "t": "text",
+                          "v": "4 Strapping-GPIOs"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 23,
+                "c": [
+                  {
+                    "t": "block",
+                    "v": "SPI",
+                    "id": "spi"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", LCD interface, Camera interface, "
+                  },
+                  {
+                    "t": "block",
+                    "v": "UART",
+                    "id": "uart"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "I2C",
+                    "id": "i2c"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "I2S",
+                    "id": "i2s"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", remote control, pulse counter, "
+                  },
+                  {
+                    "t": "block",
+                    "v": "LED PWM",
+                    "id": "ledc"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", full-speed USB 2.0 OTG, "
+                  },
+                  {
+                    "t": "block",
+                    "v": "USB Serial/JTAG",
+                    "id": "usb-serial-jtag"
+                  },
+                  {
+                    "t": "text",
+                    "v": " controller, "
+                  },
+                  {
+                    "t": "block",
+                    "v": "MCPWM",
+                    "id": "mcpwm"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "SD/MMC",
+                    "id": "sdmmc"
+                  },
+                  {
+                    "t": "text",
+                    "v": " host controller, "
+                  },
+                  {
+                    "t": "block",
+                    "v": "GDMA",
+                    "id": "gdma"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "TWAI",
+                    "id": "twai"
+                  },
+                  {
+                    "t": "text",
+                    "v": "® controller (compatible with ISO 11898-1), "
+                  },
+                  {
+                    "t": "block",
+                    "v": "ADC",
+                    "id": "adc"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "touch sensor",
+                    "id": "touch"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "block",
+                    "v": "temperature sensor",
+                    "id": "temp-sensor"
+                  },
+                  {
+                    "t": "text",
+                    "v": ", timers and watchdogs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 24,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Integrierte Komponenten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 25,
+                "c": [
+                  {
+                    "t": "num",
+                    "v": "40 MHz",
+                    "k": "frequency"
+                  },
+                  {
+                    "t": "text",
+                    "v": "-Quarzoszillator"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 26,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Bis zu "
+                  },
+                  {
+                    "t": "num",
+                    "v": "16 MB",
+                    "k": "size"
+                  },
+                  {
+                    "t": "text",
+                    "v": " Quad-SPI-Flash"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 27,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Antennenoptionen"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 28,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-WROOM-1: On-Board-PCB-Antenne"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 29,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-WROOM-1U: Externe Antenne über Anschluss"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 30,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Betriebsbedingungen"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 31,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Betriebsspannung/Stromversorgung: "
+                  },
+                  {
+                    "t": "num",
+                    "v": "3.0 ~ 3.6 V",
+                    "k": "voltage"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 32,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Betriebsumgebungstemperatur:"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "items": [
+              [
+                {
+                  "t": "p",
+                  "s": [
+                    {
+                      "n": 33,
+                      "c": [
+                        {
+                          "t": "num",
+                          "v": "65 °C",
+                          "k": "other"
+                        },
+                        {
+                          "t": "text",
+                          "v": "-Version: "
+                        },
+                        {
+                          "t": "num",
+                          "v": "–40 ~ 65 °C",
+                          "k": "other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "p",
+                  "s": [
+                    {
+                      "n": 34,
+                      "c": [
+                        {
+                          "t": "num",
+                          "v": "85 °C",
+                          "k": "other"
+                        },
+                        {
+                          "t": "text",
+                          "v": "-Version: "
+                        },
+                        {
+                          "t": "num",
+                          "v": "–40 ~ 85 °C",
+                          "k": "other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "p",
+                  "s": [
+                    {
+                      "n": 35,
+                      "c": [
+                        {
+                          "t": "num",
+                          "v": "105 °C",
+                          "k": "other"
+                        },
+                        {
+                          "t": "text",
+                          "v": "-Version: "
+                        },
+                        {
+                          "t": "num",
+                          "v": "–40 ~ 105 °C",
+                          "k": "other"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 36,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Zertifizierung"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 37,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "HF-Zertifizierung: "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://espressif.com/en/support/documents/certificates?keys=&field_product_value%5B%5D=ESP32-S3-WROOM-1&field_product_value%5B%5D=ESP32-S3-WROOM-1U",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Zertifikate ansehen"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 38,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Umweltzertifizierung: RoHS/REACH"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 39,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tests"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 40,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "HTOL/HTSL/uHAST/TCT/ESD"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

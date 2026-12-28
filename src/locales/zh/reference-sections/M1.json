@@ -1,0 +1,146 @@
+{
+  "title": "模组概述",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "数据手册版本 1.8（"
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "最新版本"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ")."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": ""
+            },
+            {
+              "t": "num",
+              "v": "2.4 GHz",
+              "k": "frequency"
+            },
+            {
+              "t": "text",
+              "v": " "
+            },
+            {
+              "t": "block",
+              "v": "Wi-Fi",
+              "id": "wifi"
+            },
+            {
+              "t": "text",
+              "v": " (802.11b/g/n) 和 Bluetooth® 5 模组（"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "基于 ESP32-S3 系列 SoC，Xtensa® 双核 "
+            },
+            {
+              "t": "num",
+              "v": "32-bit",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": " LX7 微处理器。"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Flash 最高 "
+            },
+            {
+              "t": "num",
+              "v": "16 MB",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": "，"
+            },
+            {
+              "t": "block",
+              "v": "PSRAM",
+              "id": "flash-psram"
+            },
+            {
+              "t": "text",
+              "v": " 最高 "
+            },
+            {
+              "t": "num",
+              "v": "16 MB",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "多达 36 个 GPIO，外设丰富。"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            {
+              "t": "text",
+              "v": "板载 PCB 天线或外部天线连接器。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

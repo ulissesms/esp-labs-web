@@ -1,0 +1,148 @@
+{
+  "title": "Przegląd produktu",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "ESP32-S3 to energooszczędny układ SoC oparty na MCU ze zintegrowanym "
+            },
+            {
+              "t": "num",
+              "v": "2.4 GHz",
+              "k": "frequency"
+            },
+            {
+              "t": "text",
+              "v": " "
+            },
+            {
+              "t": "block",
+              "v": "Wi-Fi",
+              "id": "wifi"
+            },
+            {
+              "t": "text",
+              "v": " i Bluetooth Low Energy ("
+            },
+            {
+              "t": "block",
+              "v": "Bluetooth LE",
+              "id": "ble"
+            },
+            {
+              "t": "text",
+              "v": ")."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Składa się z wydajnego dwurdzeniowego procesora (Xtensa "
+            },
+            {
+              "t": "num",
+              "v": "32-bit",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": " LX7), koprocesora "
+            },
+            {
+              "t": "block",
+              "v": "ULP",
+              "id": "ulp"
+            },
+            {
+              "t": "text",
+              "v": ", pasma podstawowego Wi-Fi i Bluetooth LE, modułu RF oraz licznych peryferiów."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Schemat blokowy funkcji układu SoC pokazano poniżej."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Na schemacie elementy oznaczono jako „Normalny pobór mocy” lub „Elementy energooszczędne zdolne do pracy w trybie Deep-sleep”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-raw-p1-0.png",
+      "alt": "Schemat blokowy funkcji ESP32-S3"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Schemat blokowy funkcji ESP32-S3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "Więcej informacji o poborze mocy znajdziesz w "
+            },
+            {
+              "t": "xref",
+              "id": "C4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C4 Jednostka zarządzania energią (PMU)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

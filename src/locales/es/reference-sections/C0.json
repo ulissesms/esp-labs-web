@@ -1,0 +1,148 @@
+{
+  "title": "Descripción general del producto",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "El ESP32-S3 es un sistema en chip (SoC) basado en MCU de bajo consumo con "
+            },
+            {
+              "t": "num",
+              "v": "2.4 GHz",
+              "k": "frequency"
+            },
+            {
+              "t": "text",
+              "v": " "
+            },
+            {
+              "t": "block",
+              "v": "Wi-Fi",
+              "id": "wifi"
+            },
+            {
+              "t": "text",
+              "v": " y Bluetooth Low Energy ("
+            },
+            {
+              "t": "block",
+              "v": "Bluetooth LE",
+              "id": "ble"
+            },
+            {
+              "t": "text",
+              "v": ") integrados."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Consta de un microprocesador de doble núcleo de alto rendimiento (Xtensa "
+            },
+            {
+              "t": "num",
+              "v": "32-bit",
+              "k": "size"
+            },
+            {
+              "t": "text",
+              "v": " LX7), un coprocesador "
+            },
+            {
+              "t": "block",
+              "v": "ULP",
+              "id": "ulp"
+            },
+            {
+              "t": "text",
+              "v": ", banda base Wi-Fi y Bluetooth LE, módulo RF y numerosos periféricos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "El diagrama de bloques funcionales del SoC se muestra a continuación."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "En el diagrama, los componentes se marcan como de consumo «Normal» o como «componentes de bajo consumo capaces de funcionar en modo Deep-sleep»."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-raw-p1-0.png",
+      "alt": "Diagrama de bloques funcionales de ESP32-S3"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Diagrama de bloques funcionales de ESP32-S3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "Para más información sobre consumo de energía, consulta "
+            },
+            {
+              "t": "xref",
+              "id": "C4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C4 Unidad de gestión de energía (PMU)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
