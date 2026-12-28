@@ -4,7 +4,8 @@ import { GithubMark } from "@/ui/GithubMark";
 import { Icon } from "@/ui/Icon";
 import { RichText } from "@/ui/RichText";
 import { XMark } from "@/ui/XMark";
-import { AUTHOR_LINKS, COFFEE_URL, ISSUES_URL, isOutside } from "./about-links";
+import { AUTHOR_LINKS, FORK_GITHUB_URL, ISSUES_URL, isOutside } from "./about-links";
+// import { COFFEE_URL } from "./about-links"; // Kept commented for future use.
 import styles from "./AboutDialog.module.css";
 import { Contributors } from "./Contributors";
 
@@ -71,6 +72,16 @@ export function AboutDialog() {
           <p>
             <RichText text={t("about.intro")} />
           </p>
+          <p>
+            <Trans
+              t={t}
+              i18nKey="about.fork"
+              components={{
+                b: <b />,
+                github: <ForkGithubLink />,
+              }}
+            />
+          </p>
           <p>{t("about.disclaimer")}</p>
           <p>
             <Trans
@@ -104,11 +115,24 @@ export function AboutDialog() {
               <span className="visually-hidden">{t("about.newTab")}</span>
             </a>
           ))}
+          <a
+            className={styles.link}
+            href={FORK_GITHUB_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <GithubMark size={16} />
+            {t("about.links.forkGithub")}
+            <Icon name="external" size={14} />
+            <span className="visually-hidden">{t("about.newTab")}</span>
+          </a>
+          {/* Coffee button kept commented for future use.
           <a className={styles.coffee} href={COFFEE_URL} target="_blank" rel="noreferrer noopener">
             <Icon name="coffee" size={18} stroke={2} />
             {t("about.links.coffee")}
             <span className="visually-hidden">{t("about.newTab")}</span>
           </a>
+          */}
         </div>
       </dialog>
     </>
@@ -119,6 +143,15 @@ export function AboutDialog() {
 function IssuesLink({ children }: { children?: ReactNode }) {
   return (
     <a href={ISSUES_URL} target="_blank" rel="noreferrer noopener">
+      {children}
+    </a>
+  );
+}
+
+/** The fork notice's link to ulissesms on GitHub; <Trans> fills in its words. */
+function ForkGithubLink({ children }: { children?: ReactNode }) {
+  return (
+    <a href={FORK_GITHUB_URL} target="_blank" rel="noreferrer noopener">
       {children}
     </a>
   );

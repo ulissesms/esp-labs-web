@@ -5,7 +5,10 @@ export const AUTHOR_LINKS = [
   { id: "x", href: "https://x.com/abderrahmen_g" },
 ] as const;
 
-/** The one call to action, drawn apart from the plain links. */
+/** Where the fork maintainer (ulissesms) can be found on GitHub. */
+export const FORK_GITHUB_URL = "https://github.com/ulissesms";
+
+/** The one call to action, drawn apart from the plain links. Kept for future use. */
 export const COFFEE_URL = "https://buymeacoffee.com/agharsallah";
 
 /** Where readers report a mistake or propose a lab. */
