@@ -1,0 +1,725 @@
+{
+  "journey": {
+    "canvasLabel": "O caminho do sinal: um som chega a um microfone (a tensão do KY-037 no ADC, ou os números do INMP441 via I2S), o ESP32-S3 processa isso, e o laboratório o transforma em outra coisa, muitas vezes um som no alto-falante.",
+    "optional": "{{part}} (opcional)",
+    "output": "→ {{out}}",
+    "path": {
+      "noMic": "(sem microfone)",
+      "adcOrI2s": "ADC ou I2S0",
+      "withSpeaker": "16.000/s · Saída I2S1"
+    },
+    "parts": {
+      "ky": "KY-037",
+      "inmp": "INMP441",
+      "mic": "KY-037 ou INMP441",
+      "spk": "MAX98357A + alto-falante",
+      "wifi": "Wi-Fi (W1)"
+    },
+    "labs": {
+      "S1": {
+        "title": "Ouça",
+        "what": "o sinal bruto: escopo, ambos os microfones lado a lado, polarização ou bits, o comparador",
+        "out": "tela"
+      },
+      "S2": {
+        "title": "Volume",
+        "what": "um medidor de nível (dB SPL com o INMP441), um diário de 10 minutos, um alarme",
+        "out": "LED · sintonia"
+      },
+      "S3": {
+        "title": "Controle de palmas",
+        "what": "palmas (não vozes) em padrões de 1-4 troca de coisas",
+        "out": "LED · RGB · sons"
+      },
+      "S4": {
+        "title": "Gravador",
+        "what": "gravação ativada por voz; ouça no seu telefone ou na placa",
+        "out": "Wi-Fi · WAV · alto-falante"
+      },
+      "S5": {
+        "title": "Espectro",
+        "what": "nossa própria FFT: bandas, uma cachoeira, um afinador com tom de referência",
+        "out": "arremesso"
+      },
+      "S6": {
+        "title": "Jogos de som",
+        "what": "um knock lock, Clap Bird, uma festa de acompanhamento de batidas",
+        "out": "jogos · sons"
+      },
+      "S7": {
+        "title": "Alto-falante",
+        "what": "um sintetizador: ondas, notas, acordes, envelopes, melodias, sons de jogos",
+        "out": "o orador"
+      },
+      "S8": {
+        "title": "Efeitos de voz",
+        "what": "um papagaio que te repete como um esquilo ou um robô; eco ao vivo",
+        "out": "o orador"
+      }
+    }
+  },
+  "controls": {
+    "play": "▶ Brincar",
+    "pause": "❚❚ Pausa",
+    "speed": "velocidade ×{{speed}}",
+    "restart": "↺ reiniciar"
+  },
+  "sounds": {
+    "talk": "🗣 falar",
+    "whistle": "〰 apito",
+    "clap": "👏 palmas",
+    "quiet": "🤫 quieto"
+  },
+  "chain": {
+    "label": "Um pipeline de oito estágios, desde a pressão do ar até os decibéis, com o estágio selecionado desenhado ao vivo abaixo.",
+    "previous": "Etapa anterior",
+    "next": "Próxima etapa",
+    "position": "{{at}} / {{total}}",
+    "steps": {
+      "air": {
+        "box": "ar",
+        "title": "1 · Um som está movendo o ar",
+        "text": "Sua voz junta e separa as moléculas de ar, centenas de vezes por segundo. A pressão oscila cerca de 0,02 Pa quando você fala a 30 cm de distância, além dos 101 325 Pa que o ar sempre tem. Esse pequeno balanço é tudo o que o microfone consegue."
+      },
+      "capsule": {
+        "box": "cápsula",
+        "title": "2 · A cápsula transforma em volts",
+        "text": "A lata prateada do KY-037 é uma cápsula de eletreto: uma folha fina e carregada (o diafragma) na frente de uma placa de metal. O ar move a folha, a lacuna muda e a carga produz uma voltagem de alguns milivolts. Não há amplificador neste módulo: o que você obtém é muito pequeno."
+      },
+      "ao": {
+        "box": "Pino AO",
+        "title": "3 · No pino AO: uma pequena onda em uma grande tensão constante",
+        "text": "A cápsula precisa de energia, então sua saída fica em uma tensão CC constante, a <b>bias</b> (cerca de 1,5 V aqui; a visualização de polarização do S1 mostra a sua). O som é uma ondulação de alguns mV no topo. Em escala real você não consegue ver: a inserção amplia 100 vezes."
+      },
+      "adc": {
+        "box": "ADC",
+        "title": "4 · O ADC mede 16.000 vezes por segundo",
+        "text": "O ADC transforma a tensão em um número de 0 a 4095. Com atenuação de 12 dB, a faixa é de 0 a 3,1 V, portanto, um passo tem cerca de 0,76 mV e um sussurro tem apenas alguns passos de altura. Atenuação menor = faixa menor = passos mais finos (<code>atten</code> de S1)."
+      },
+      "dma": {
+        "box": "DMA",
+        "title": "5 · O DMA coleta resultados sem CPU",
+        "text": "No modo contínuo, o próprio temporizador do ADC inicia cada conversão, e o DMA (acesso direto à memória) grava sozinho cada resultado, 4 bytes, na RAM. Após 256 resultados (1 KB, 16 ms), ele entrega o quadro para nossa tarefa de amostragem no núcleo 0. O loop de tela no núcleo 1 nunca espera por ele."
+      },
+      "ring": {
+        "box": "anel",
+        "title": "6 · Um anel de amostras de 4 segundos",
+        "text": "O amostrador grava cada amostra em um anel de 65.536 slots na PSRAM. Cada amostra possui um número corrente; o slot é aquele número módulo 65 536, então o anel se sobrescreve a cada 4,1 s. O osciloscópio, a FFT e o gravador lêem trechos dele por número, sempre que quiserem."
+      },
+      "bias": {
+        "box": "− preconceito",
+        "title": "7 · Remova o preconceito",
+        "text": "Uma média muito lenta segue a tendência (leva cerca de um quarto de segundo para estabilizar). Cada amostra menos essa média é apenas o som: uma onda em torno de zero. Uma panela, um módulo diferente ou uma sala quente podem deslocar a inclinação; a média simplesmente segue."
+      },
+      "db": {
+        "box": "int16 → dB",
+        "title": "8 · Números que um programa de som entende",
+        "text": "×16 transforma etapas ADC em unidades de áudio de 16 bits (−32 768 a 32 767, como um arquivo WAV). A cada 64 amostras (4 ms), o amostrador mede o RMS do quadro, a força média, e o medidor de nível o transforma em decibéis: comparado com a escala completa do ADC (dBFS) e com o silêncio da sua sala."
+      }
+    },
+    "air": {
+      "value": "lotado = pressão para cima, esparso = para baixo · {{db, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB acima do silêncio agora"
+    },
+    "capsule": {
+      "diaphragm": "diafragma",
+      "plate": "placa",
+      "box": "saída da cápsula, últimos 40 ms (caixa de ±30 mV)",
+      "value": "cápsula agora: {{mv, number(minimumFractionDigits: 2; maximumFractionDigits: 2; signDisplay: exceptZero)}} mV"
+    },
+    "ao": {
+      "bias": "viés {{v, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} V: a onda está nesta linha, pequena demais para ser vista",
+      "zoom": "×100 em torno da polarização (±30 mV)",
+      "valuePlus": "AO agora: {{v, number(minimumFractionDigits: 4; maximumFractionDigits: 4)}} V = {{bias}} polarização de mV + {{mv, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} mV de som",
+      "valueMinus": "AO agora: {{v, number(minimumFractionDigits: 4; maximumFractionDigits: 4)}} V = {{bias}} mV polarização - {{mv, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} mV de som"
+    },
+    "adc": {
+      "dots": "40 amostras = 2,5 ms · um ponto a cada 62,5 µs · cada linha = um passo ADC = {{mv, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} mV",
+      "value": "bruto agora: {{raw}} de 0-4095 · atenuação {{atten}}"
+    },
+    "dma": {
+      "frame": "Quadro DMA: 256 resultados × 4 bytes",
+      "sampler": "amostrador",
+      "samplerCore": "tarefa, núcleo 0",
+      "loopCore": "tela, núcleo 1",
+      "idle": "a CPU não faz nada enquanto um quadro é preenchido",
+      "value": "62,5 quadros por segundo, 16 ms cada · o amostrador é ativado somente quando um está cheio"
+    },
+    "ring": {
+      "write": "escrever",
+      "readers": {
+        "scope": "● escopo: lê os 20 ms mais recentes",
+        "fft": "● FFT: lê as 512 amostras mais recentes",
+        "recorder": "● gravador: lê meio segundo atrás (seu pre-roll)"
+      },
+      "size": "65.536 slots · 128 KB de PSRAM · uma volta = 4,1 s",
+      "value": "escrito = {{w, number}} · slot = escrito & 65535 = {{slot}}"
+    },
+    "bias": {
+      "raw": "bruto (etapas ADC) e sua média lenta: {{dc, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}}",
+      "minus": "− média ↓",
+      "alone": "o som sozinho, em torno de 0",
+      "value": "bruto {{raw}} - média {{dc, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} = {{diff, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} etapas"
+    },
+    "db": {
+      "frames": "8 quadros de 64 amostras (4 ms cada) · ×16 = int16 unidades",
+      "value": "rápido {{fast, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dBFS · piso {{floor, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dBFS · {{above, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB acima do silêncio"
+    }
+  },
+  "mics": {
+    "label": "Acima: o caminho analógico do KY-037 e o caminho digital do INMP441. Abaixo: um quadro I2S nos fios SCK, WS e SD, um cursor lendo a amostra bit a bit e a amostra transformada em um número de 16 bits.",
+    "tickLabel": "Um tique-taque do relógio",
+    "tick": "marque ▶",
+    "pressure": "pressão sonora",
+    "pressureLabel": "O valor da amostra, como proporção da escala completa",
+    "output": "{{s24}} (24 bits)",
+    "caption": {
+      "reading": "Cada tick do SCK, o microfone coloca um bit no SD; o ESP32 lê na borda ascendente. WS diz de quem é a vez: low = slot esquerdo.",
+      "shift": "Por que >> 6 e não >> mais 8? Pegar os 16 bits superiores deixaria uma sala silenciosa perto de zero. Manter mais 6 bits baixos equivale a 12 dB de ganho: uma voz usa números reais e apenas uma palma direto no microfone (cerca de 114 dB SPL) grava."
+    },
+    "lane": {
+      "capsule": "cápsula",
+      "fewMv": "alguns mV",
+      "plusBias": "+ preconceito",
+      "onAo": "~1,5 V em AO",
+      "adcBits": "12 bits, 0,76 mV",
+      "minusAverage": "− média",
+      "dmaRing": "DMA, anel",
+      "ownAmp": "+ seu próprio amplificador",
+      "adc24": "ADC de 24 bits",
+      "insideMic": "dentro do microfone",
+      "frames": "Quadros I2S",
+      "sample24": "Amostra de 24 bits"
+    },
+    "frame": {
+      "left": "slot esquerdo (L/R → GND: o microfone fala aqui)",
+      "right": "slot direito: ninguém (zeros)",
+      "firstBit": "bit 23 (o sinal) primeiro… bit 0",
+      "padding": "8 zeros de preenchimento"
+    },
+    "read": {
+      "soFar": "leia até agora: {{got}} de 24 bits",
+      "level": "isso é {{dbfs, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dBFS; ≈ {{spl, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB SPL para um seno (dBFS + 111, dos -26 dBFS da folha de dados a 94 dB SPL)",
+      "clock": "SCK = 16.000 amostras × 2 slots × 32 bits = 1,024 MHz, acionado pelo ESP32 (I2S0); o alto-falante usa I2S1"
+    }
+  },
+  "bias": {
+    "label": "Uma régua de 0 a 3,3 volts com a faixa do ADC sombreada, a linha de polarização e a onda do microfone; as partes fora do intervalo são cortadas.",
+    "bias": "viés",
+    "biasLabel": "Tensão de polarização em milivolts",
+    "sound": "som",
+    "soundLabel": "Quão alto: altura da onda",
+    "atten": "Atenuação",
+    "attenOption": "atenção {{db}} dB",
+    "caption": "Polarização {{bias}} mV, som ±{{a}} mV, atenuação {{atten}}. A dica é a mesma que a visualização polarizada de S1 está impressa na placa.",
+    "range": "Faixa ADC 0-{{v, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} V",
+    "steps": "1 passo ADC = {{mv, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} mV · esta onda abrange {{steps}} de 4096 passos",
+    "hint": {
+      "clipping": "CLIPPING: a onda atinge o limite da faixa. Topos planos = som perdido (laranja); vermelho = o que foi cortado.",
+      "nearTop": "viés perto do topo: use uma atenção maior",
+      "try6": "cabe em 0-1,75 V: tente atten 6 (2x mais fino)",
+      "try25": "cabe em 0-1,25 V: tente atentar 2,5",
+      "good": "a onda se encaixa na faixa: boa"
+    }
+  },
+  "comparator": {
+    "label": "A onda AO nos últimos dois segundos com a linha de limite do potenciômetro e a saída DO abaixo dela: alta sempre que a onda estiver acima da linha.",
+    "potRange": "pot: limite acima do viés",
+    "potLabel": "Limiar do comparador em milivolts acima da polarização",
+    "drag": "arraste a linha tracejada também",
+    "caption": "Limite {{pot}} mV acima do viés. Cada crista de onda acima da linha tracejada é uma borda ascendente em DO (âmbar); uma palma rende dezenas, e é por isso que S3 ouve AO, não DO.",
+    "axis": "AO menos o viés, últimos 4 s (escala de raiz quadrada)",
+    "pot": "potenciômetro {{mv}} mV",
+    "perSecond": "{{n}}/s",
+    "hint": {
+      "alwaysOn": "FAÇA sempre ligado: vire a panela para o outro lado",
+      "underLine": "até as palmas ficam abaixo da linha: vire a panela de volta",
+      "waiting": "nada alto ainda: um aplauso está chegando",
+      "tuned": "DO segue os momentos altos: sintonizado"
+    }
+  },
+  "ballistics": {
+    "label": "Uma repetição de uma cena sonora: o nível instantâneo, os medidores rápidos e lentos, a retenção de pico e o nível de ruído ao longo do tempo.",
+    "scene": "Cena",
+    "scenes": {
+      "talk": "falar, depois bater palmas",
+      "fan": "um ventilador liga por 30 s"
+    },
+    "legend": {
+      "inst": "instantâneo (4ms)",
+      "fast": "rápido 125ms",
+      "slow": "lento 1s",
+      "floor": "chão",
+      "peak": "retenção de pico"
+    },
+    "now": "{{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s · {{db, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB acima do nível de silêncio",
+    "caption": {
+      "fan": "O ventilador adiciona um zumbido constante. O piso (azul-petróleo) sobe 0,5 dB por segundo até que o zumbido se torne o novo silêncio, então S2 para de soar alto. Quando o ventilador para, o chão desce imediatamente. As palmas no final ainda se destacam.",
+      "talk": "Rápido (rosa) segue as sílabas; lento (âmbar) mostra o volume médio da conversa. O nível instantâneo das palmas está muito acima de ambos: um estrondo de 4 ms mal move uma média de 1 s. A retenção de pico (marcas brancas) mantém-se em 1,5 s e depois cai 20 dB por segundo."
+    }
+  },
+  "decibels": {
+    "label": "Duas ondas: o silêncio da sala e um som mais alto que você escolhe, com uma régua de decibéis mostrando que +6 dB dobra a altura e +20 dB é dez vezes.",
+    "howLoud": "quão alto",
+    "howLoudLabel": "Decibéis acima do silêncio, vezes dez",
+    "tooTall": "(muito alto para desenhar: realmente {{px}} px)",
+    "legend": "cinza = o silêncio do seu quarto · rosa = esse som",
+    "marks": {
+      "quiet": "quieto",
+      "rustle": "farfalhar",
+      "talking": "falando",
+      "clap": "bater palmas"
+    },
+    "caption": "{{db, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dB acima do silêncio: a onda é {{ratio, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} vezes mais alta (potência ×{{power, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}}). S2 chama isso de \"{{like}}\". Cada +6 dB duplica a altura; +20 dB é dez vezes.",
+    "captionBig": "{{db, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dB acima do silêncio: a onda é {{ratio, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} vezes mais alta (potência ×{{power, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}}). S2 chama isso de \"{{like}}\". Cada +6 dB duplica a altura; +20 dB é dez vezes."
+  },
+  "clapMachine": {
+    "label": "Um envelope de volume de mais de 1,2 segundos com os limites de aumento e liberação, um cursor e os três estados do detector com os eventos que ele produziu até agora.",
+    "which": "Qual som",
+    "back": "Um quadro atrás",
+    "on": "Um quadro ligado",
+    "rise": "subir",
+    "riseLabel": "Limite de aumento em dB",
+    "release": "liberar",
+    "releaseLabel": "Limite de liberação em dB",
+    "sounds": {
+      "clap": "uma palma",
+      "double": "duas palmas",
+      "soft": "uma palma suave",
+      "word": "uma palavra (“olá”)",
+      "whistle": "um apito"
+    },
+    "result": {
+      "clap": "PALMA ({{ms}} ms, {{db, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB)",
+      "long": "LONGO {{ms}} ms: não é uma palma"
+    },
+    "caption": {
+      "done": "{{sound}}: {{results}}. Uma palma termina em 160 ms; uma voz ou um assobio permanece alto por mais tempo.",
+      "loud": "Alto desde {{ms}} ms: um ataque já disparado (os jogos usam-no imediatamente). É curto o suficiente para ser uma salva de palmas? Espere que caia abaixo do lançamento.",
+      "soft": "{{sound}}: nada ainda — esse aplauso nunca atinge a linha de subida. Aumento inferior (ou deixe o S3 aprender a fazer isso com suas próprias palmas).",
+      "nothing": "{{sound}}: nada ainda."
+    },
+    "states": {
+      "armed": "armado",
+      "loud": "alto",
+      "quiet": "quieto"
+    },
+    "arrows": {
+      "onset": "≥ aumento: INÍCIO",
+      "end": "< soltar: PALMA ou LONGO",
+      "rearm": "silencioso por 40 ms: rearmado"
+    }
+  },
+  "recorder": {
+    "label": "Nove segundos de som: uma batida na porta e uma frase, as linhas de gatilho e retenção e o estado do gravador conforme o cursor se move: armado, gravando, pré-rolagem e o clipe que é mantido ou solto.",
+    "back": "Voltar 0,1 segundos",
+    "on": "Em 0,1 segundos",
+    "trigger": "gatilho",
+    "triggerLabel": "Nível de disparo em dB acima do silêncio",
+    "hold": "segure",
+    "holdLabel": "Tempo de espera em milissegundos",
+    "start": "começar",
+    "quiet": "quieto",
+    "ring": "o anel: os últimos 4 s estão sempre lá (então o pré-roll é gratuito)",
+    "holding": "quieto {{quiet, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} de {{hold, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s: segure",
+    "loud": "alto: a espera reinicia",
+    "saved": "clipe {{n}} salvo: {{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s",
+    "dropped": "bang at {{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} caiu (muito curto)",
+    "caption": {
+      "rec": "Gravação. O clipe começou meio segundo antes do gatilho (âmbar): o ring buffer ainda o continha. Uma pausa mais curta que a espera mantém a frase em um clipe.",
+      "saved": "Salvo: o clipe termina meio segundo após o último momento alto, não depois de toda a espera. A batida da porta também foi alta, mas menos de 0,4 s: caiu.",
+      "armed": "Armado: ouvindo, guardando nada além do anel. Mais alto que a linha inicial começa um clipe."
+    }
+  },
+  "getOut": {
+    "paths": {
+      "phone": {
+        "1": {
+          "title": "Abra a página",
+          "text": "Seu telefone abre <code>http://bench.local/</code>. A página em si está aberta, mas não contém áudio. Cole o token de administrador (serial <code>token</code>); ele permanece apenas no sessionStorage desta guia."
+        },
+        "2": {
+          "title": "Liste os clipes",
+          "text": "<code>GET /api/clips</code> com <code>Authorization: Bearer …</code>. Sem o token: 401. Cada rota de áudio verifica."
+        },
+        "3": {
+          "title": "Transmita um clipe",
+          "text": "<code>GET /api/clip?n=3</code>: a placa envia o cabeçalho de 44 bytes, depois os samples direto da PSRAM em pedaços, aumentados (normalizados, até ×64) no caminho. Nunca uma grande string na RAM."
+        },
+        "4": {
+          "title": "Desenhe e jogue",
+          "text": "A página decodifica o WAV (WebAudio), desenha sua forma em uma tela e a reproduz com um playhead móvel. O nível e o estado ao vivo chegam pelo WebSocket <code>/ws</code>."
+        }
+      },
+      "board": {
+        "1": {
+          "title": "Escolha um clipe",
+          "text": "Na visualização de <b>clipes</b>, um toque longo seleciona o próximo clipe; ou digite <code>play 3</code> (qualquer número de clipe), <code>play 3 0.7</code> para mais lento e profundo."
+        },
+        "2": {
+          "title": "Mais alto, mas não muito alto",
+          "text": "O clipe fica mais alto como o download, mas no máximo × 16: caso contrário, um sussurro no KY-037 voltaria principalmente como um assobio, no volume máximo."
+        },
+        "3": {
+          "title": "Fora de I2S1",
+          "text": "As amostras vão para o MAX98357A em <code>speed</code> × sua taxa: 0,5 = meia velocidade, uma oitava abaixo. Enquanto toca, os detectores ficam surdos (o guarda de eco); <code>rec</code> interrompe a reprodução primeiro e <code>play</code> é recusado durante a gravação."
+        },
+        "4": {
+          "title": "Do telefone também",
+          "text": "A página tem <b>Play on board</b> e <b>Stop on board</b> por clipe e uma opção de velocidade: <code>POST /api/play?n=3&speed=0.7</code> com o token; <code>/api/status</code> mostra <code>playing</code> e <code>playProgress</code>."
+        }
+      },
+      "usb": {
+        "1": {
+          "title": "Feche o monitor",
+          "text": "Apenas um programa pode conter a porta serial. Feche <code>pio device monitor</code> primeiro."
+        },
+        "2": {
+          "title": "Peça o clipe n",
+          "text": "<code>uv run python tools/sound_pull.py /dev/cu.usbserial-A5069RR4 3</code> abre a porta sem redefinir a placa e digita <code>send 3</code>."
+        },
+        "3": {
+          "title": "Linhas Base64",
+          "text": "A placa responde <code>WAV-BEGIN 3 102444 clip-3.wav</code>, então todo o WAV como texto base64, 76 caracteres por linha (serial é um canal de texto), então <code>WAV-END &lt;crc32&gt;</code>. Nada mais é impresso no meio."
+        },
+        "4": {
+          "title": "Verifique e salve",
+          "text": "A ferramenta decodifica, compara a contagem de bytes e o CRC-32 e grava <code>clip-3.wav</code>. 100 kB leva cerca de 12 segundos a 115.200 bauds."
+        }
+      }
+    },
+    "label": "A placa, o telefone e o Mac, com a mensagem da etapa atual viajando entre eles.",
+    "path": "Caminho",
+    "choices": {
+      "phone": "📱 telefone (Wi-Fi)",
+      "usb": "🔌USB (serial)",
+      "board": "🔈 o alto-falante da placa"
+    },
+    "previous": "Etapa anterior",
+    "next": "Próxima etapa",
+    "position": "{{at}} / {{total}}",
+    "caption": "<b>{{n}}. {{title}}</b> {{text}}",
+    "msg": {
+      "chunks": "WAV, pedaço por pedaço",
+      "cone": "I2S1 → classe D → cone"
+    },
+    "boxes": {
+      "clips": "clipes em PSRAM",
+      "you": "você",
+      "serialOrButton": "serial ou botão",
+      "speaker": "+ alto-falante",
+      "phone": "telefone",
+      "browser": "navegador"
+    },
+    "headline": {
+      "phone": "Toda rota de áudio precisa do token · a placa mostra REC para quem a inicia",
+      "board": "A placa joga sozinho: sem telefone, sem cabo",
+      "usb": "Não é necessário Wi-Fi · porta serial USB da placa, 115.200 baud"
+    },
+    "wavLabel": "O cabeçalho WAV de 44 bytes",
+    "wav": {
+      "riff": "o tipo de arquivo",
+      "size": "102 436 = tudo depois disso",
+      "wave": "um arquivo wave",
+      "fmt": "o pedaço de formato",
+      "fmtLen": "seu comprimento",
+      "pcm": "PCM: amostras simples",
+      "channels": "um canal (mono)",
+      "rate": "amostras por segundo",
+      "byteRate": "bytes por segundo",
+      "align": "bytes por amostra",
+      "bits": "bits por amostra",
+      "data": "as amostras seguem",
+      "dataSize": "102.400 bytes = 3,2s"
+    }
+  },
+  "whistle": {
+    "label": "Seis passos desde os samples até o nome de uma nota: os samples, a janela, os compartimentos FFT, o compartimento de pico, a parábola entre os compartimentos e a nota com seus centavos.",
+    "previous": "Etapa anterior",
+    "next": "Próxima etapa",
+    "position": "{{at}} / {{total}}",
+    "whistle": "assobiar",
+    "whistleLabel": "Frequência de apito em Hz",
+    "title": "{{n}} · {{title}}",
+    "hump": "a corcunda: 0 em ambas as extremidades",
+    "allBins": "todos os 256 compartimentos, 0-8 kHz · abaixo: os 25 em torno do pico",
+    "peakBin": "bin {{k}} = {{hz, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} Hz · clareza {{clarity, number(minimumFractionDigits: 0; maximumFractionDigits: 0)}} dB",
+    "steps": {
+      "samples": {
+        "title": "512 amostras",
+        "text": "As mais novas 512 amostras do anel: 32 ms de um apito próximo a 1.760 Hz, cerca de 56 ondas."
+      },
+      "window": {
+        "title": "× janela",
+        "text": "Multiplicado pela corcunda de Hann: zero em ambas as extremidades, então a FFT não vê nenhum salto onde o bloco se repete."
+      },
+      "fft": {
+        "title": "FFT",
+        "text": "256 compartimentos, separados por 31,25 Hz. A maioria está perto do chão; alguns em torno de 1.760 Hz se destacam."
+      },
+      "peak": {
+        "title": "compartimento de pico",
+        "text": "O compartimento mais alto entre 80 Hz e 4 kHz. Sua clareza (quão acima da média está) é bem superior a 12 dB: um tom, não um ruído. A fala falha neste teste."
+      },
+      "parabola": {
+        "title": "parábola",
+        "text": "O verdadeiro campo fica entre as caixas. Uma parábola através do pico e dos seus dois vizinhos coloca-o entre eles, muito mais fino que 31 Hz."
+      },
+      "note": {
+        "title": "Hz → nota",
+        "text": "midi = 69 + 12 × log2(Hz/440). O número inteiro mais próximo é a nota; o que resta × 100 são os centavos. ±5 centavos aparecem em verde no sintonizador."
+      }
+    }
+  },
+  "knock": {
+    "label": "O ritmo secreto e sua tentativa desenhados como batidas em duas linhas, ambas esticadas no mesmo comprimento, com os intervalos comparados.",
+    "intro": "Bata em um ritmo de 2 a 12 batidas (botão ou espaço enquanto a imagem estiver em foco). Espere 1,5 s: torna-se o segredo. Em seguida, bata novamente, mais rápido ou mais devagar.",
+    "recording": "gravação: o segredo",
+    "trying": "tentando abrir",
+    "knock": "👊 bater (ou espaço)",
+    "startOver": "↺ recomeçar",
+    "tolerance": "tolerância",
+    "toleranceLabel": "Tolerância em porcentagem",
+    "saved_one": "Segredo salvo: {{count}} derrubar {{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s. Agora bata novamente, um pouco mais rápido ou mais devagar.",
+    "saved_other": "Segredo salvo: {{count}} derruba {{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s. Agora bata novamente, um pouco mais rápido ou mais devagar.",
+    "saved_many": "Segredo salvo: {{count}} derruba {{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s. Agora bata novamente, um pouco mais rápido ou mais devagar.",
+    "needTwo": "Um segredo precisa de 2 pancadas ou mais.",
+    "open": "ABERTO, pontuação {{score}}: cada lacuna dentro de {{pct}}% da participação do segredo, qualquer que seja a velocidade.",
+    "locked": "Bloqueado: {{why}}.",
+    "lockedWorst": "Bloqueado: {{why}} (pior intervalo em {{worst}}%).",
+    "why": {
+      "noSecret": "nenhum segredo ainda",
+      "tooFew": "muito poucas batidas",
+      "tooMany": "muitas batidas",
+      "off": "o ritmo está desligado"
+    },
+    "long": "{{s, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} é longo",
+    "secret": "segredo",
+    "noSecret": "nenhum segredo ainda: bata um",
+    "newSecret": "novo segredo…",
+    "knocking": "batendo…",
+    "pause": "1,5 s de silêncio encerra o padrão",
+    "yours": "sua batida"
+  },
+  "fft": {
+    "label": "Um som composto por até três ondas senoidais mais ruído: suas amostras na parte superior e abaixo dos compartimentos da FFT com suas frequências.",
+    "tone": "tom {{n}}",
+    "toneLabel": "Frequência do tom {{n}} em Hz (0 = desligado)",
+    "off": "desligado",
+    "noise": "barulho",
+    "noiseLabel": "Quantidade de ruído",
+    "size": "Tamanho da FFT",
+    "hann": "Janela Hann",
+    "caption": {
+      "windowed": "Com a janela, cada tom é um pico estreito e o piso permanece baixo. Experimente dois tons separados por 40 Hz em N = 256 e depois em 1024: faixas mais finas os diferenciam, mas cada resposta precisa de 64 ms de som em vez de 16.",
+      "raw": "Sem a janela, as extremidades dos samples não se encontram, e esse salto mancha cada tom em todas as caixas (vazamento). Marque a janela de Hann novamente."
+    },
+    "samples": "{{n}} amostras = {{ms}} ms de som",
+    "samplesWindowed": "{{n}} amostras = {{ms}} ms de som × janela de Hann (tracejada)",
+    "bins": "compartimentos {{apart, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} Hz separados · {{bins}} compartimentos de até 8 kHz (Nyquist: metade de 16.000) · {{hz, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} Hz mais forte = {{note}} {{cents}} centavos"
+  },
+  "speaker": {
+    "label": "Amostras indo para o MAX98357A sobre I2S, seus pulsos rápidos liga-desliga cuja largura segue cada amostra, o cone do alto-falante seguindo sua média; uma curva de volume; e uma linha do tempo do protetor de eco silenciando os detectores enquanto o alto-falante toca.",
+    "volume": "volume",
+    "volumeLabel": "Volume 0 a 100",
+    "output": "{{vol}} → ×{{gain, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} ({{db, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} dB)",
+    "outputSilent": "{{vol}} → ×{{gain, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} (silencioso)",
+    "hear": "🔈 ouça 440 Hz neste volume",
+    "caption": "Volume {{vol}}: cada amostra × {{gain, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} antes de sair. Os pulsos do amplificador são muito rápidos para o cone, então ele segue a média deles: a onda.",
+    "samples": "amostras (16 bits)",
+    "classD": "MAX98357A: liga/desliga ~300.000 vezes por segundo",
+    "cone": "o cone",
+    "squared": "vol → volume (ao quadrado: 50 = um quarto)",
+    "whySquared": "O volume é elevado ao quadrado porque os ouvidos ouvem proporções: 100 → 50 é −12 dB, um quarto da potência.",
+    "whyGuard": "O microfone e o alto-falante compartilham a sala: enquanto o alto-falante toca (e 200 ms depois), os detectores não recebem quadros. Um bipe nunca é um aplauso. Os efeitos ao vivo do S8 leem o anel.",
+    "guard": {
+      "title": "o protetor de eco: o microfone ouve o bipe da própria placa",
+      "speaker": "alto-falante",
+      "mic": "microfone",
+      "lab": "para o laboratório",
+      "muted": "silenciado: bipe + 200 ms",
+      "clap": "✓ bater palmas"
+    }
+  },
+  "synth": {
+    "label": "O formato da onda, seus harmônicos até 8 kHz com os que se dobram em 16 kHz em vermelho e o envelope ADSR com quatro alças para arrastar.",
+    "wave": "Onda",
+    "waves": {
+      "sine": "seno",
+      "square": "quadrado",
+      "triangle": "triângulo",
+      "saw": "viu"
+    },
+    "keys": "Teclas: toque uma nota",
+    "periods": "quatro períodos",
+    "harmonics": "harmônicos, 0-8 kHz (limite de 16 kHz da placa)",
+    "adsr": "ADSR: atacar, decair, sustentar, liberar",
+    "click": "uma nota que começa ou para na altura máxima faz o cone saltar: um clique. O envelope aparece e desaparece gradualmente. Arraste as alças →",
+    "what": {
+      "sine": "seno: uma frequência, puro",
+      "square": "quadrado: harmônicos ímpares 1, 3, 5…: oco, como um clarinete ou um jogo antigo",
+      "triangle": "triângulo: harmônicos ímpares, queda rápida: suave, semelhante a uma flauta",
+      "saw": "viu: cada harmônico: brilhante, vibrante"
+    },
+    "caption": "{{what}}.",
+    "captionAliased_one": "{{what}}. Na placa, o harmônico {{count}} está acima de 8 kHz e retorna como uma nota errada (vermelho): a granulação de um simples sintetizador de 16 kHz.",
+    "captionAliased_other": "{{what}}. Na placa, os harmônicos {{count}} estão acima de 8 kHz e se dobram como notas erradas (vermelho): a granulação de um simples sintetizador de 16 kHz.",
+    "captionAliased_many": "{{what}}. Na placa, os harmônicos {{count}} estão acima de 8 kHz e se dobram como notas erradas (vermelho): a granulação de um simples sintetizador de 16 kHz."
+  },
+  "parrot": {
+    "label": "A gravação em cima e o que o papagaio toca abaixo, com playhead.",
+    "voice": "Voz",
+    "fx": {
+      "normal": "normalmente",
+      "chipmunk": "esquilo",
+      "giant": "gigante",
+      "robot": "robô",
+      "echo": "eco",
+      "reverse": "reverter"
+    },
+    "play": "▶ o papagaio diz isso",
+    "record": "🎙 gravar 3 segundos com meu microfone",
+    "useExample": "use a voz de exemplo",
+    "intro": "Um exemplo de voz é carregado. Sua própria voz é opcional: o microfone só inicia quando você pressiona gravar, para após 3 segundos e o som nunca sai desta página.",
+    "noAudio": "Este navegador não possui áudio da Web.",
+    "recording": "Gravando do seu microfone por 3 s… (o ponto vermelho mostra)",
+    "recorded": "{{s, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s gravados, mantidos apenas nesta página (mais altos, como faz a placa). Escolha uma voz e pressione ▶.",
+    "example": "O exemplo de voz: duas sílabas formadas por harmônicos em forma de vogais.",
+    "failed": {
+      "unsupported": "Nenhum acesso ao microfone neste navegador: o exemplo de voz funciona da mesma forma.",
+      "denied": "O microfone não foi permitido (por você, pelo navegador ou pelo host desta página). A voz de exemplo funciona da mesma forma.",
+      "unreadable": "Não foi possível ler aquela gravação: a voz de exemplo ainda está aqui."
+    },
+    "heard": "o que ouviu",
+    "says": "o que o papagaio diz ({{fx}})",
+    "saysSpeed": "o que o papagaio diz ({{fx}}, ×{{speed}} velocidade)"
+  },
+  "kit": {
+    "hands": {
+      "clap": "👏 palmas",
+      "twoClaps": "👏👏 duas palmas",
+      "talk": "🗣 fale 3s",
+      "whistle": "〰 apito 3 s",
+      "silence": "🤫 silêncio"
+    },
+    "previewCaption": "Um microfone e um alto-falante falsos, desenhados como a placa. Os botões representam suas mãos, sua voz, o botão e o monitor serial; um clique na tela é uma palma. O som do navegador permanece desligado até você ligá-lo.",
+    "micToKy": "microfone: INMP441 → KY-037",
+    "micToInmp": "microfone: KY-037 → INMP441",
+    "browserOn": "🔈 ouça no navegador: ligado",
+    "browserOff": "🔈 ouvir no navegador: desligado",
+    "tapHint": "Clique ou pressione espaço para bater palmas",
+    "previewSoon": "Pré-visualização que vem com este laboratório.",
+    "screensSoon": "Vindo com este laboratório."
+  },
+  "s1": {
+    "captions": {
+      "scope": "escopo: os últimos 20 ms de som, alinhados em um cruzamento de zero ascendente para que um tom constante permaneça imóvel. A escala segue a onda e é escrita em milivolts no pino AO.",
+      "mics": "microfones: ambos os microfones, um acima do outro (INMP441 em cima): cada um está silencioso em dBFS e quão acima dele está o som agora, e quantos dB mais claramente o INMP441 ouve. Apenas um com fio? Mostra como conectar o outro (depois pressione RST).",
+      "bias": "polarização (KY-037): uma régua de 0-3,3 V. Sombreado = faixa do ADC nesta atenuação, linha = polarização, banda = quão longe a onda oscilou nos últimos 0,1 s. A dica diz se um intervalo menor caberia. Com o INMP441 torna-se uma escada de seus 24 bits: quantos o som utiliza (6 dB cada) e o headroom restante.",
+      "comparator": "comparador: a lâmpada DO (como LED2 no módulo), bordas ascendentes por segundo e 6 s de volume (superior) contra DO (inferior). Afine a panela até que DO acenda apenas nos momentos de barulho. O INMP441 não possui DO: a placa compara em software (limiar, 3 dB de histerese).",
+      "numbers": "números: a fonte, a taxa real do amostrador, amostras perdidas, o nível em dBFS (e dB SPL com o INMP441), o silêncio, dB acima dele, PSRAM livre."
+    },
+    "actions": {
+      "attenNext": "atenção a seguir",
+      "freeze": "congelar",
+      "potMoreSensitive": "pote: mais sensível",
+      "potLessSensitive": "pote: menos sensível"
+    }
+  },
+  "s2": {
+    "captions": {
+      "meter": "medidor: com o INMP441, dB SPL grande (não ponderado, ±2 dB) em uma escala de 30-110: 30 sussurro, 60 fala, 85 risco auditivo, 100 alto. Com o KY-037, dB acima do silêncio da sua sala, como é o som aproximado, e uma barra com a retenção de pico (marca branca) e a linha de alarme (pontilhado em vermelho).",
+      "minute": "minuto: o momento mais alto de cada quarto de segundo, nos últimos 60 s, colorido pela intensidade; a linha pontilhada é o limite do alarme.",
+      "diary": "diário: dez minutos em 60 intervalos de 10 s: uma linha fina do momento mais baixo ao mais alto, um bloco na média, uma tampa vermelha onde o alarme disparou. Exemplo de histórico mais o que você faz agora.",
+      "alarm": "alarme: armado ou tocando, o fusível enchendo enquanto está muito alto (1 s por padrão), quantos alarmes e o mais alto. Qualquer pressionamento de botão o silencia."
+    },
+    "actions": {
+      "loudMusic3S": "📢 música alta 3s",
+      "speedFastSlow": "velocidade rápido/lento",
+      "buttonSilences": "botão (silêncios)"
+    }
+  },
+  "s3": {
+    "captions": {
+      "timeline": "linha do tempo: os últimos 4 s de volume com as linhas de aumento (pontilhado em branco) e liberação (pontilhado em cinza). Uma palma ganha uma bandeira azul-petróleo; um som longo (uma palavra, um assobio) uma barra âmbar marcada como longa. Canto superior esquerdo: o padrão conforme ele se forma e depois o que ele fez.",
+      "lamp": "lâmpada: o LED no GPIO 4 como uma lâmpada e o LED RGB como uma esfera em sua cor. Bata palmas 4 vezes para a festa.",
+      "patterns": "padrões: 1 a 4 palmas como pares de mãos e a ação que cada uma executa; o último fósforo acende por 3 s.",
+      "tune": "sintonia: clique duas vezes e bata palmas 5 vezes como faria normalmente. Cada barra representa uma palma (dB acima do silêncio, quanto tempo tocou); sens torna-se 60% do mais suave."
+    },
+    "actions": {
+      "threeClaps": "👏👏👏 três palmas",
+      "n4Party": "👏×4 festa",
+      "learn2xOnTune": "aprender (2x no tom)"
+    }
+  },
+  "s4": {
+    "captions": {
+      "recorder": "gravador: OFF, ARMED ou REC com os segundos, em tamanho grande. Os últimos 3 s de volume com a linha inicial: âmbar = o pré-roll que um clipe tirou do buffer circular, vermelho = o que entrou no clipe.",
+      "clips": "clipes: até quatro linhas com formato, duração e tipo de cada clipe (voz ou mão); à direita, o momento mais alto do clipe escolhido, quanto mais alto ele é enviado e quando começou. Clique duas vezes para reproduzir o clipe escolhido no alto-falante da placa; um toque longo aqui escolhe o próximo.",
+      "web": "web: onde está a página (http://bench.local), o IP, o sinal, quantas páginas estão abertas e como obter o token. Sem Wi-Fi salvo, ele aponta para W1 ou sound_pull.py."
+    },
+    "actions": {
+      "armOnOff": "armar ligado/desligado",
+      "recStopLongPress": "gravar / parar (pressão longa)",
+      "playPicked2xOn": "▶ reproduzir escolhido (2x nos clipes)",
+      "talk2S": "🗣 fale 2 s"
+    }
+  },
+  "s5": {
+    "captions": {
+      "bars": "barras: 24 bandas de 100 Hz a 8 kHz em uma escala logarítmica (como um piano), em dB acima do silêncio de cada banda, com limites de pico decrescentes. Topo: a frequência mais alta e sua nota; direita: N, Hz por bin, o tempo da FFT.",
+      "waterfall": "cascata: cerca de 6 s de rolagem do espectro para a esquerda, notas graves na parte inferior; noite → rosa → branco = 0 → 40 dB acima do silêncio. Um apito que desliza traça uma linha.",
+      "tuner": "afinador: apito ou zumbido: a nota grande (azul-petróleo dentro de ±5 centavos), a frequência, uma agulha de bemol a sustenido e um rastro de 5 s de seu tom ao redor da nota.",
+      "steer": "guie: assobie mais alto para levantar o ponto brilhante, mais baixo para abaixá-lo (600-2500 Hz, escala logarítmica). Segure-o no anel por um segundo para marcar. O LED RGB assume a cor do ponto enquanto você assobia."
+    },
+    "actions": {
+      "slideWhistle4S": "〰 apito deslizante 4 s",
+      "music3S": "🎵 música 3s",
+      "hold": "segure",
+      "ref2xOnTuner": "ref (2x no sintonizador)",
+      "sweep": "varrer"
+    }
+  },
+  "s6": {
+    "captions": {
+      "knock": "batida: o cadeado, o ritmo do segredo no topo, sua última batida embaixo dele com cada lacuna colorida (azul-petróleo próximo, quase âmbar, coral desligado). Clique duas vezes, bata no ritmo, espere 1,5 s: esse é o segredo. Open levanta a manilha, acende o LED no GPIO 4 e o LED RGB verde por 5 s.",
+      "bird": "pássaro: Palmas pássaro. Cada palmas é uma batida; voe pelas lacunas. Nesta prévia, pressione Espaço ou clique na tela para bater palmas.",
+      "party": "festa: toque música perto do microfone (o botão 🎵 aqui). Cada batida pisca uma nova cor, emite um anel e acende o LED RGB; o andamento é o intervalo mediano das últimas 8 batidas."
+    },
+    "actions": {
+      "music6S": "🎵 música 6s",
+      "knockSet": "conjunto de batidas",
+      "knockTheSecret": "desvende o segredo (✊ ✊ ✊… ✊ ✊)",
+      "knockPlay": "bater, jogar"
+    }
+  },
+  "s7": {
+    "captions": {
+      "wave": "onda: forma de onda de uma nota (quatro períodos) e seu espectro de 0 a 8 kHz. Mesma nota, onda diferente = timbre diferente; a linha abaixo diz o porquê.",
+      "keys": "tonalidades: duas oitavas, C4 a B5. As notas iluminam-se enquanto soam. Clique duas vezes = a próxima nota da escala, pressione e segure = o próximo acorde.",
+      "envelope": "envelope: a curva ADSR (ataque, decadência, sustentação, liberação); um ponto passa enquanto uma única nota toca.",
+      "tunes": "músicas: a lista à esquerda, um rolo de piano à direita passando pelo indicador de reprodução âmbar. Clique duas vezes para reproduzir a música escolhida, pressione longamente para escolher a próxima.",
+      "fx": "fx: sons do jogo construídos a partir de receitas (varreduras, ruídos, filtros); a última forma de onda inteira com um playhead."
+    },
+    "actions": {
+      "waveNext": "acenar próximo",
+      "tunePicked": "▶ música escolhida",
+      "fxPicked": "▶ FX escolhido",
+      "longPressNext": "pressione longamente (próximo)"
+    }
+  },
+  "s8": {
+    "captions": {
+      "parrot": "papagaio: diga alguma coisa e ele responde na voz escolhida. Ouvir (arcos entram), gravar (olho arregalado, REC), falar (o bico se move com o alto-falante). Abaixo: seu nível em relação à linha de largada.",
+      "echo": "echo: ao vivo, microfone → linha de atraso → alto-falante. As barras mostram no que uma palma se transforma: cada repetição de feedback × mais silencioso, atraso separado. Abaixo: níveis de entrada e saída e latência.",
+      "robot": "robô: ao vivo, sua voz multiplica um seno lento (a portadora) mais um ruído de 8 bits; a boca se ilumina com o que sai.",
+      "scope": "escopo: o microfone em cadeia → efeito → alto-falante, com o que entra (verde-azulado) e o que sai (rosa)."
+    },
+    "actions": {
+      "saySomething2S": "🗣 diga algo (2 s)",
+      "fxNext": "FX próximo",
+      "again": "de novo",
+      "echoOnOff": "eco ligado/desligado",
+      "robotOnOff": "ligar/desligar robô"
+    }
+  }
+}

@@ -1,0 +1,1214 @@
+{
+  "R1": {
+    "title": "Ligue e fale",
+    "heading": "Conecte o leitor e fale com seu chip",
+    "goal": "Seu próprio firmware (rfid-lab-r1; cada laboratório RFID tem o seu próprio) com nosso próprio driver em kit/lib/rfid-kit: sem biblioteca RFID, então cada byte é nosso para ver. Oito fios colocam o RC522 no segundo barramento SPI do S3, para que ele nunca compartilhe com a tela. A primeira conversa é com o chip em si, não com um cartão: seu registro de versão, o autoteste da folha de dados e 3.200 bytes através de seu FIFO e vice-versa.",
+    "goalLine": "Prove que o ESP32 e o chip leitor se comunicam de forma confiável através do SPI, antes que qualquer cartão esteja envolvido. Mantenha o cartão e a etiqueta afastados por enquanto.",
+    "goalCheck": [
+      "O monitor diz <code>VersionReg 0x92: MFRC522 v2.0</code> (ou 0x91, ou o valor de um clone), não 0x00 ou 0xFF.",
+      "<code>selftest</code> termina com <code>self-test passed: 64/64 bytes match</code> em um chip NXP genuíno (91h/92h), ou <code>self-test consistent: 2 runs, same 64 bytes</code> em um clone como o FM17522 (88h/B2h).",
+      "<code>loopback</code> diz <code>0 of 3200 bytes wrong</code>.",
+      "Na visualização do <b>chip</b>: o quadrado brilha em azul-petróleo e os balcões dos ônibus continuam subindo."
+    ],
+    "learn": [
+      "Byte de endereço SPI",
+      "registros",
+      "FIFO",
+      "autoteste da folha de dados",
+      "dois ônibus SPI",
+      "lendo uma falha de barramento"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "wiring": {
+      "title": "Fiação RC522 (8 fios novos, a tela permanece como está)",
+      "head": [
+        "Pino RC522",
+        "ESP32-S3",
+        "Função"
+      ],
+      "rows": [
+        [
+          "SDA",
+          "GPIO 15",
+          "seleção de chip (NSS) no modo SPI, não dados I2C"
+        ],
+        [
+          "SCK",
+          "GPIO 16",
+          "Relógio SPI, do ESP32"
+        ],
+        [
+          "MOSI",
+          "GPIO 17",
+          "dados ESP32 → chip"
+        ],
+        [
+          "MISO",
+          "GPIO 18",
+          "chip de dados → ESP32"
+        ],
+        [
+          "IRQ",
+          "GPIO 13",
+          "opcional: o chip diz “pronto”"
+        ],
+        [
+          "GND",
+          "GND",
+          "o pino superior do conector direito"
+        ],
+        [
+          "RST",
+          "GPIO 14",
+          "redefinir; baixo = desligamento"
+        ],
+        [
+          "3.3V",
+          "3V3",
+          "o segundo pino 3V3. Nunca 5V"
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o firmware do laboratório R1 e grava-o na placa (sem novos downloads: ele usa apenas as bibliotecas de exibição que você já possui).",
+        "see": "<code>Hard resetting via RTS pin…</code>. A tela inicia na visualização do <b>cartão</b>: anéis, “Segure um cartão ou etiqueta”.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial. Abri-lo reinicia a placa, para que você veja as linhas de inicialização.",
+        "see": "<code>RC522 on SPI3: SS 15 SCK 16 MOSI 17 MISO 18 RST 14 IRQ 13 · 4 MHz</code> então <code>VersionReg 0x92: MFRC522 v2.0</code> e a lista de comandos.",
+        "fix": "<code>0x00</code>: o chip não está ligado ou o MISO está travado: verifique 3,3V, GND, RST. <code>0xFF</code>: ninguém dirige MISO: verifique MISO (18) e SDA (15)."
+      },
+      "2": {
+        "does": "Lê VersionReg (37h) mais uma vez: a transferência de 2 bytes mostrada acima, ao vivo.",
+        "see": "A mesma linha da inicialização (<code>0x92</code>, ou, por exemplo, <code>0xB2: FM17522 (clone)</code>). Execute-o algumas vezes e novamente depois de mover o cartão: ele nunca deve ser alterado.",
+        "fix": "Ele muda ou passa para 00h/FFh depois que você toca no leitor = um fio solto. Pressione o conector do RC522 ou solde-o e depois <code>reset</code>."
+      },
+      "3": {
+        "does": "Pulsa o fio RST (um hard reset do chip), configura-o novamente e lê VersionReg. O firmware também verifica o VersionReg sozinho a cada 2 segundos e faz isso sozinho quando o chip fica silencioso.",
+        "see": "<code>hard reset: VersionReg 0x92</code> (ou o valor do seu clone). Se o chip tivesse ficado quieto: <code>chip back after a hard reset</code> = ele travou; <code>still 0x00 after a reset</code> = um fio.",
+        "fix": "Ainda 00h/FFh: desligue, pressione os pinos do conector (ou solde-os), verifique 3,3V, GND, MISO (18), SDA (15)."
+      },
+      "4": {
+        "does": "O autoteste digital da folha de dados (seção 16.1.1): reinicia o chip e faz com que ele calcule uma sequência fixa de 64 bytes. Um chip NXP genuíno (91h/92h) é comparado com a tabela da ficha técnica. Um clone não possui tabela, portanto o teste é executado duas vezes e as duas execuções são comparadas. A votação é pausada enquanto é executada, para que o cartão possa permanecer onde está.",
+        "see": "4 linhas de 16 bytes sem marcas <code>!</code> e, em seguida, <code>self-test passed: 64/64 bytes match</code> (NXP) ou <code>self-test consistent: 2 runs, same 64 bytes</code> (clone). A visualização do chip diz <b>aprovado</b> ou <b>consistente</b>.",
+        "fix": "<code>self-test skipped: chip silent (0x00)</code> = o chip não estava respondendo antes mesmo de o teste começar: um fio, veja <code>reset</code>. <code>!</code> marcas = bytes diferentes: recoloque SCK/MOSI/MISO e execute novamente. <code>doesn't run the self-test</code> = alguns clones simplesmente não o possuem; loopback é o teste que conta então."
+      },
+      "5": {
+        "does": "Grava padrões de 64 bytes no FIFO do chip e os lê de volta, 50 vezes: 3.200 bytes em cada sentido.",
+        "see": "<code>FIFO loopback: 0 of 3200 bytes wrong at 4 MHz</code> em azul-petróleo no canto inferior direito da tela.",
+        "fix": "Quaisquer erros em 4 MHz = mau contato em SCK, MOSI ou MISO, ou fios com comprimento superior a 20 cm."
+      },
+      "6": {
+        "does": "Imprime 15 registros com seus bits e o que eles significam.",
+        "see": "<code>VersionReg 92h</code>, <code>TxControlReg 83h</code> (antena ligada), <code>RFCfgReg 40h</code> (ganho de 33 dB), <code>TPrescalerReg A9h</code> + <code>TReloadReg 03 E8</code> (um temporizador de 25 ms: 1.000 ticks de 25 µs).",
+        "fix": "TxControlReg 80h = antena desligada: o chip foi resetado sem nosso setup. Desconecte e reconecte a placa."
+      },
+      "7": {
+        "does": "Uma olhada opcional no laboratório de casos limite: executa o barramento a 20 MHz, o dobro da classificação do chip, e depois volta ao padrão.",
+        "see": "Talvez alguns bytes errados em 20 MHz, talvez nenhum: depende dos seus fios. O relógio SPI da visualização do chip fica âmbar acima de 10.",
+        "fix": "Sempre termine com <code>spi 4</code>. O laboratório de borda R6 mede isso corretamente."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Um registro lido, pouco a pouco",
+        "intro": "Cada comando nesta lição é criado a partir de transferências como esta. É o que um analisador lógico mostraria nos quatro fios SPI enquanto o ESP32 lê um registro: 16 clock ticks, dois bytes. O primeiro byte sai no MOSI e diz <b>que</b> registra e <b>leia ou escreve</b>; durante o segundo byte o chip responde no MISO. <code>chip</code> faz exatamente isso com VersionReg. Use ◀ ▶ para passo a passo, escolha outro registro ou escolha uma falha para ver em que um fio solto transforma a resposta: é assim que você lerá 00h ou FFh em seu próprio monitor."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Desconecte o USB. Mantenha a tela ligada como na lição 03. Adicione o RC522 com 8 jumpers fêmea-macho como na tabela: SDA, SCK, MOSI e MISO vão para 15, 16, 17, 18, lado a lado na mesma ordem do módulo.",
+      "Verifique duas vezes: os 3,3V do módulo vão para <b>3V3</b>, nunca 5V. O MFRC522 funciona com 2,5–3,6 V e seus pinos não são tolerantes a 5 V.",
+      "Grave e abra o monitor (os dois primeiros comandos acima). <b>Ponto de verificação 1:</b> VersionReg 0x92 (ou 0x91, ou um valor clone).",
+      "Digite <code>selftest</code>. <b>Ponto de verificação 2:</b> “aprovado” (chip NXP) ou “consistente” (um clone).",
+      "Digite <code>loopback</code>, depois <code>regs</code>. <b>Ponto de verificação 3:</b> 0 bytes errados e os valores de registro da tabela.",
+      "Clique na visualização do <b>chip</b> e compare-a com “O que a tela mostra”: quadrado verde-azulado, passado, 4 MHz, contadores de barramento subindo. Esse é o objetivo. Coloque o cartão no leitor por um segundo como uma prévia do R2: o LED integrado pisca em verde brilhante e permanece verde enquanto estiver lá."
+    ],
+    "note": "O LED RGB integrado informa o que o leitor vê: um flash verde brilhante cada vez que um cartão é lido, verde constante enquanto um estiver no leitor, vermelho se o chip do leitor parar de responder (um fio), desligado caso contrário. Muitas placas RC522 vêm com o conector solto: os pinos push-in perdem contato, então solde-os ou pressione-os com firmeza. IRQ é opcional: sem ele o firmware faz polling, e a visualização do chip diz “polling” (R6 compara ambos). A posição do cartão não altera nenhum dos resultados de R1. Mas manuseá-lo perto do leitor é o momento em que os pinos soltos do cabeçalho perdem o contato: se o VersionReg virar 00h/FFh depois, o firmware avisa dentro de 2 s, tenta um hard reset e informa se foi um travamento ou um fio."
+  },
+  "R2": {
+    "title": "Acorde um cartão",
+    "heading": "O campo e o primeiro olá",
+    "goal": "A antena do leitor produz um campo magnético de 13,56 MHz. O cartão não tem bateria: sua bobina coleta aquele campo, seu chip acorda e ele responde carregando o campo em um ritmo que o leitor pode ouvir. Primeiro em 3D, depois quadro a quadro e depois de verdade no sniffer.",
+    "goalLine": "Veja um cartão despertar e responder, leia sua identidade e descubra o alcance do seu leitor.",
+    "goalCheck": [
+      "A visualização do cartão mostra o UID do seu cartão, “MIFARE Classic 1K”, ATQA 00 04 e SAK 08.",
+      "A visualização de rastreamento lista os quadros de ativação: WUPA, ATQA, ANTICOLL, UID + BCC, SELECT, SAK, HLTA.",
+      "Você sabe aproximadamente em que altura a taxa de leitura começa a cair (seu intervalo)."
+    ],
+    "learn": [
+      "Campo próximo de 13,56 MHz",
+      "acoplamento indutivo",
+      "100% de pausas ASK",
+      "modulação de carga",
+      "REQA · WUPA · ATQA",
+      "uma tarefa de votação",
+      "farejando quadros"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Atualiza o próprio firmware do laboratório R2: tudo do R1, além da visualização de rastreamento e dos comandos poll e trace. <code>help</code> lista exatamente os comandos deste laboratório.",
+        "see": "<code>rfid-lab-r2: reader task started</code>, depois a lista de comandos e visualizações deste laboratório.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Um clique no botão ou BOOT vai para a próxima visualização; os pontos na parte superior mostram qual.",
+        "see": "Anéis ao redor da antena e “Segure um cartão ou etiqueta no leitor”, além de quantos toques até agora.",
+        "fix": ""
+      },
+      "2": {
+        "does": "A tarefa do leitor pesquisa cerca de 12 vezes por segundo; a primeira pesquisa que encontra o cartão o ativa, lê seu UID e o interrompe.",
+        "see": "O LED integrado pisca em verde brilhante e permanece verde enquanto a placa permanece lá. A visualização do cartão mostra o UID, tipo, ATQA/SAK e uma taxa de leitura que chega a 100%. O monitor imprime <code>card 9C:4F:… · MIFARE Classic 1K · ATQA 0004 SAK 08</code> e as placas.",
+        "fix": "Nada? Execute <code>chip</code> de R1 novamente; em seguida, experimente a placa plana no meio da antena."
+      },
+      "3": {
+        "does": "O campo fica mais fraco com a altura; as pesquisas começam a falhar.",
+        "see": "A taxa de leitura fica âmbar e depois coral. Após 3 erros consecutivos (~0,3 s), o monitor indica <code>card removed</code>.",
+        "fix": ""
+      },
+      "4": {
+        "does": "O sniffer: os frames do último despertar, com tempos em ms.",
+        "see": "<code>&gt; 52 WUPA</code>, <code>&lt; 04 00 ATQA</code>, <code>&gt; 93 20 ANTICOLL CL1</code>, <code>&lt; UID + BCC</code>, <code>&gt; SELECT CL1</code>, <code>&lt; SAK</code>, <code>&gt; HLTA</code>.",
+        "fix": "“Sniffer desligado”: ​​digite <code>trace on</code>."
+      },
+      "5": {
+        "does": "O sniffer está ativado por padrão e imprime os quadros de cada novo cartão no monitor. Desligado silencia o monitor e a visualização do traçado.",
+        "see": "<code>sniffer off</code> / <code>sniffer on</code> no canto inferior direito.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Ganho do receptor 18 dB (0), 48 dB (7), padrão 33 dB (4). Segure o cartão no limite do seu alcance para cada um.",
+        "see": "A taxa de leitura na mesma altura muda com o ganho, mas apenas até certo ponto: longe o cartão não tem potência, seja qual for o ganho.",
+        "fix": "Termine com <code>gain 4</code>."
+      },
+      "7": {
+        "does": "Pausa e retoma a pesquisa de cartões.",
+        "see": "A visualização do cartão diz “votação pausada”; novos cartões são ignorados até <code>poll on</code>.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "O campo, em 3D",
+        "intro": "Um modelo do seu leitor e cartão: arraste para girá-lo, mova o cartão para cima e para baixo, altere o ganho e pressione Enviar WUPA para assistir a um despertar. O gráfico abaixo mostra por que o intervalo termina onde termina."
+      },
+      "1": {
+        "title": "Siga um despertar, passo a passo",
+        "intro": "O que acontece no primeiro milissegundo após a chegada de um cartão, desde a gravação do SPI do ESP32 até a resposta do cartão. Os mesmos quadros aparecem no seu sniffer."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Mesma fiação que R1. Grave <code>rfid-lab-r2</code> (o comando acima) e clique na visualização do <b>cartão</b>.",
+      "Coloque o cartão branco sobre o leitor. <b>Ponto de verificação:</b> o LED pisca em verde brilhante e permanece verde; UID, MIFARE Classic 1K, taxa de leitura de 100%.",
+      "Clique na visualização <b>trace</b> e encontre os 7 quadros; compare com o diagrama passo a passo acima.",
+      "Levante o cartão lentamente e observe a altura onde a taxa de leitura cai: seu alcance.",
+      "Repita no limite do intervalo com <code>gain 0</code> e <code>gain 7</code>, depois <code>gain 4</code>. Compare com a previsão do modelo 3D.",
+      "Experimente a tag chave: seu próprio UID, mesmo tipo."
+    ],
+    "note": "O leitor pesquisa cerca de 12 vezes por segundo em sua própria tarefa no núcleo 0, para que a tela nunca espere. Um cartão conta como removido somente após 3 sondagens perdidas consecutivas (~0,3 s), portanto, uma sondagem fraca no limite do alcance não o faz piscar. O modelo 3D é simplificado propositalmente: meça seu alcance real em R6."
+  },
+  "R3": {
+    "title": "Quem está aí",
+    "heading": "Duos cartões ao mesmo tempo: anticolisão",
+    "goal": "Coloque o cartão e a etiqueta juntos no leitor. Ambos respondem ao mesmo instante, pouco a pouco, e onde seus UIDs diferem, o leitor ouve uma colisão. A anticolisão percorre os bits como uma árvore binária: escolha um galho, pergunte novamente com aquele prefixo, selecione o cartão que sobrou, pare, repita até que ninguém responda.",
+    "goalLine": "Encontre os dois cartões ao mesmo tempo e aponte para o local exato onde seus UIDs colidiram.",
+    "goalCheck": [
+      "<code>inventory</code> lista 2 cartões com ambos os UIDs.",
+      "Ele nomeia o bit de colisão e o passo a passo acima chega ao mesmo bit com seus dois UIDs."
+    ],
+    "learn": [
+      "colisões de bits",
+      "percurso na árvore binária",
+      "NVB",
+      "BCC",
+      "níveis de cascata",
+      "SAK",
+      "PARAR · WUPA"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Flashes do próprio firmware do laboratório R3: tudo do R2, mais inventário (e um clique duplo na visualização do cartão o executa). <code>help</code> lista exatamente os comandos deste laboratório.",
+        "see": "<code>rfid-lab-r3: reader task started</code>, depois a lista de comandos e visualizações deste laboratório.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Ambos os cartões são ativados no mesmo WUPA. A enquete resolve a colisão e seleciona uma delas.",
+        "see": "A visualização do cartão mostra um UID (sempre o mesmo) e uma linha âmbar: <code>collision at bit 23</code> (seu bit será diferente).",
+        "fix": "Apenas um cartão encontrado? Sobreponha-os mais: ambos devem ficar dentro do laço da antena."
+      },
+      "2": {
+        "does": "Desliga o campo por 10 ms para que cada cartão seja reiniciado, então REQA → selecione → pare, repetidamente até que ninguém responda.",
+        "see": "<code>#1 9C:4F:6A:0D … collision at level 1 bit 23 -&gt; chose 1</code>, <code>#2 9C:4F:2A:1B …</code>, depois <code>inventory: 2 cards in the field</code>.",
+        "fix": "<code>select failed (collision)</code>: mova um pouco os cartões e execute novamente."
+      },
+      "3": {
+        "does": "Mesmo percurso, nada a resolver.",
+        "see": "<code>1 card</code> sem linha de colisão, então <code>0 cards</code>.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Anticolisão: um passeio pelos pedaços",
+        "intro": "As duas linhas são os bits UID de dois cartões, na ordem em que viajam (primeiro o bit menos significativo do byte 0). Passo a passo: onde os bits diferem, o leitor ouve uma colisão, escolhe 1 e apenas o cartão correspondente continua respondendo. Digite seus próprios UIDs no monitor."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Grave <code>rfid-lab-r3</code> com o comando acima (mesma fiação de R1). <code>help</code> mostra os comandos deste laboratório.",
+      "Coloque o cartão e a etiqueta no leitor juntos, sobrepostos.",
+      "Observe a visualização do cartão: um UID e o bit de colisão em âmbar.",
+      "Digite <code>inventory</code> (ou clique duas vezes na visualização do cartão). <b>Ponto de verificação:</b> 2 cartões e o bit de colisão.",
+      "Digite os dois UIDs no passo a passo acima e vá para a etapa 2: a colisão ocorre no mesmo bit.",
+      "Deixe os dois no leitor: a visualização do cartão sempre mostra o mesmo cartão. O percurso sempre escolhe 1 em uma colisão, então o mesmo cartão vence todas as vezes."
+    ],
+    "note": "Os bits menos significativos viajam primeiro, então o “bit 23” é o bit 6 do terceiro byte UID. Nosso driver é testado para duas placas ao mesmo tempo: com três ou mais, é mais difícil confiar na posição de colisão do chip após a primeira ramificação. UIDs de 7 bytes possuem dois níveis de cascata; a primeira parte começa com 88h, a tag cascata."
+  },
+  "R4": {
+    "title": "Dentro do cartão",
+    "heading": "Abra a memória do cartão",
+    "goal": "Um MIFARE Classic 1K contém 1.024 bytes: 16 setores × 4 blocos × 16 bytes. Cada setor possui sua própria fechadura, o trailer: duas chaves mais bits de acesso que dizem quem pode ler ou escrever cada bloco. Abra cada setor do seu cartão com a chave de fábrica e descarte-o.",
+    "goalLine": "Descarte toda a memória do seu cartão e explique o bloco 0 e um trailer de setor byte por byte.",
+    "goalCheck": [
+      "<code>dump</code> termina com <code>dump: 16 sectors read</code>, e a visualização da memória é toda colorida (sem setores cinza “fechados”).",
+      "No dump você pode apontar para o UID no bloco 0 e para <code>FF 07 80 69</code> em um trailer, e o decodificador acima explica o que FF 07 80 permite."
+    ],
+    "learn": [
+      "setores e blocos",
+      "reboques setoriais",
+      "bits de acesso (armazenados duas vezes)",
+      "Autenticação de 3 passagens",
+      "quadros criptografados",
+      "bloco do fabricante"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Flashes do próprio firmware do laboratório R4: tudo do R3, além da visualização, despejo e leitura da memória. <code>help</code> lista exatamente os comandos deste laboratório.",
+        "see": "<code>rfid-lab-r4: reader task started</code>, depois a lista de comandos e visualizações deste laboratório.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Para cada um dos 16 setores: autenticar com a chave de fábrica A, ler seus 4 blocos, decodificar o trailer. Cerca de 1,5s; mantenha o cartão imóvel.",
+        "see": "64 linhas (bloco, 16 bytes, ASCII, ou seja), então <code>dump: 16 sectors read</code>. A visualização da memória: bloco 0 âmbar, blocos vazios escuros, trailers coral.",
+        "fix": "Setores “fechados” cinza: sua chave não é a chave de fábrica (um cartão que alguém configurou): o laboratório os deixa em paz. “sem cartão”: moveu-se; execute-o novamente."
+      },
+      "2": {
+        "does": "Autentica o setor 0 e lê apenas o bloco 0.",
+        "see": "UID (4 bytes), BCC, depois 08 04 00 (SAK, ATQA), depois os bytes do fabricante.",
+        "fix": ""
+      },
+      "3": {
+        "does": "O mesmo para o bloco 1, com o sniffer mostrando os frames.",
+        "see": "<code>AUTH key A</code> marcado como feito dentro do chip, depois <code>READ</code> e 16 bytes, ambos “[criptografados no ar]”.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "A memória do cartão, em 3D",
+        "intro": "Cada armário é um setor, cada laje é um bloco, a laje superior é o trailer com sua fechadura. Clique em um setor e depois em Autenticar: só então seus blocos poderão ser lidos."
+      },
+      "1": {
+        "title": "Decodificador de bits de acesso",
+        "intro": "Os bytes 6 a 8 de cada trailer decidem quem pode fazer o quê naquele setor. Marque os bits ou digite os três bytes do seu despejo."
+      },
+      "2": {
+        "title": "Autenticar e ler, passo a passo",
+        "intro": "O que um <code>read 4</code> faz no ônibus e no ar."
+      },
+      "3": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Grave <code>rfid-lab-r4</code> com o comando acima (mesma fiação de R1). <code>help</code> mostra os comandos deste laboratório.",
+      "Segure o cartão branco no leitor e mantenha-o imóvel. Digite <code>dump</code> (ou clique duas vezes na visualização da memória). <b>Ponto de verificação:</b> 16 setores lidos.",
+      "No dump, leia o bloco 0: UID, BCC, SAK, ATQA, bytes do fabricante.",
+      "Encontre um trailer (blocos 3, 7, 11…): a tecla A lê como 00 (o cartão nunca o revela), depois <code>FF 07 80 69</code>, depois a tecla B.",
+      "Digite <code>FF 07 80</code> no decodificador de bits de acesso acima: blocos de dados 000, trailer 001.",
+      "<code>read 1</code> com a visualização do trace aberta: o AUTH e o READ criptografado."
+    ],
+    "note": "A autenticação é executada dentro do MFRC522 (seu comando MFAuthent): o ESP32 entrega a chave e nunca vê o handshake, e a chave nunca entra no rastreamento. O firmware usa apenas a chave de fábrica, nos cartões que você possui, e nunca escreve o bloco 0 ou um trailer: um trailer com bits de acesso quebrados bloqueia seu setor para sempre."
+  },
+  "R5": {
+    "title": "Escreva e conte",
+    "heading": "Escreva uma etiqueta, mantenha uma contagem",
+    "goal": "Escreva seus próprios 16 bytes em um bloco de dados e leia-os novamente. Em seguida, use a aritmética integrada do MIFARE: um bloco de valor armazena um número três vezes (uma vez invertido) e o próprio cartão adiciona ou subtrai e, em seguida, confirma o resultado em uma única etapa. Um bloco de backup mantém o valor anterior.",
+    "goalLine": "Escreva um texto no seu cartão e mantenha um contador de crédito para que o próprio cartão atualize.",
+    "goalCheck": [
+      "<code>write 4 hello bench</code> diz “escrito e relido”.",
+      "Depois de <code>credits init 50</code> e <code>credits use 3</code>, a visualização dos créditos mostra 47 com backup 50.",
+      "<code>dump</code> mostra o bloco 4 como dados e os blocos 8 e 9 como blocos de valor."
+    ],
+    "learn": [
+      "escritas em bloco · ACK / NAK",
+      "verificações de leitura",
+      "formato de bloco de valor",
+      "INCREMENTAR · DECREMENTAR · TRANSFERIR",
+      "blocos de backup",
+      "guarda-corpos"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Flashes do próprio firmware do laboratório R5: tudo do R4, além da visualização, gravação e créditos de créditos. <code>help</code> lista exatamente os comandos deste laboratório.",
+        "see": "<code>rfid-lab-r5: reader task started</code>, depois a lista de comandos e visualizações deste laboratório.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o setor 1, verifica se seus bits de acesso permitem gravações da chave A, grava 16 bytes (texto preenchido com zeros) e os lê de volta.",
+        "see": "Bytes do bloco 4, <code>|hello bench.....|</code> e <code>written and read back</code>.",
+        "fix": "<code>READ BACK DIFFERS</code>: o cartão se moveu no meio da gravação; execute-o novamente."
+      },
+      "2": {
+        "does": "Tenta escrever um trailer do setor.",
+        "see": "Recusado antes de qualquer coisa ser enviada: <code>not writable here (block 0 and trailers are off limits)</code>.",
+        "fix": ""
+      },
+      "3": {
+        "does": "Grava 50 como um bloco de valor no bloco 8 e o mesmo no backup, bloco 9.",
+        "see": "A visualização dos créditos: 50, backup 50, uma pilha de moedas.",
+        "fix": ""
+      },
+      "4": {
+        "does": "Copia o valor para o backup, então o cartão subtrai (ou adiciona) e confirma com TRANSFER.",
+        "see": "47, reserva 50; depois 57, backup 47.",
+        "fix": "<code>no credits on this card yet</code>: execute a inicialização dos créditos primeiro."
+      },
+      "5": {
+        "does": "O firmware verifica primeiro o saldo.",
+        "see": "<code>only 57 credits, can't use 999</code>: nada é enviado para o cartão.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Lê os blocos 8 e 9 e os decodifica.",
+        "see": "O valor atual e o backup.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Um bloco de valor, byte por byte",
+        "intro": "Como o cartão armazena um número para que ele mesmo possa verificá-lo. Altere o valor e observe quais bytes se movem."
+      },
+      "1": {
+        "title": "créditos use 3, passo a passo",
+        "intro": "Os quatro comandos de cartão atrás de um <code>credits use 3</code>."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Grave <code>rfid-lab-r5</code> com o comando acima (mesma fiação de R1). <code>help</code> mostra os comandos deste laboratório.",
+      "Cartão no leitor. <code>write 4 hello bench</code>. <b>Ponto de verificação:</b> escrito e lido novamente.",
+      "<code>write 3 test</code>: recusado, um trailer. O bloco 0 também.",
+      "<code>credits init 50</code>, depois <code>credits use 3</code>. <b>Ponto de verificação:</b> 47, backup 50.",
+      "<code>credits add 10</code>: 57, backup 47. Percorra o diagrama acima para ver os quatro comandos da placa.",
+      "<code>dump</code> novamente: o bloco 4 são dados, os blocos 8 e 9 são blocos de valor."
+    ],
+    "note": "Os créditos em um MIFARE Classic são um brinquedo de aprendizagem, não dinheiro: qualquer pessoa com a chave pode reescrever o bloco. Os sistemas de pagamento e trânsito utilizam cartões com criptografia moderna (como MIFARE DESFire) e verificam cada transação em um servidor."
+  },
+  "R6": {
+    "title": "Laboratório de borda",
+    "heading": "Encontre os limites da sua própria bancada",
+    "goal": "Sete experimentos em que cada um pressiona uma configuração até que algo quebre: o relógio SPI, ganho do receptor em relação à distância, quão rápido o cartão responde, quanto tempo leva cada passo, pesquisa no fio IRQ, unidade CRC do chip em relação ao ESP32 e centenas de leituras seguidas. Cada um desenha um gráfico na tela e imprime uma tabela que você pode colar abaixo.",
+    "goalLine": "Meça onde sua bancada quebra e compare com a folha de dados.",
+    "goalCheck": [
+      "Você conhece o clock SPI mais alto com 0 erros, o tempo de resposta do seu cartão e a taxa de sucesso de leitura mantida.",
+      "Suas tabelas são coladas no painel Experimentos acima, ao lado do exemplo."
+    ],
+    "learn": [
+      "medido vs folha de dados",
+      "Integridade do sinal SPI",
+      "tempos limite e tempo de resposta",
+      "IRQ vs votação",
+      "descarregando",
+      "estatísticas de confiabilidade"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Flashes o próprio firmware do laboratório R6: tudo do R5, mais a visualização de borda e os sete experimentos de borda. <code>help</code> lista exatamente os comandos deste laboratório.",
+        "see": "<code>rfid-lab-r6: reader task started</code>, depois a lista de comandos e visualizações deste laboratório.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Loopback FIFO de 1 a 40 MHz e, em seguida, uma reinicialização do chip. Cerca de 1s.",
+        "see": "Uma tabela de % de erros por MHz e um gráfico de barras; a barra de 10 MHz está delineada (o limite da folha de dados).",
+        "fix": ""
+      },
+      "2": {
+        "does": "300 checksums pelo chip e pelo ESP32.",
+        "see": "0 incompatibilidades; o chip muito mais lento (viagens de ida e volta SPI).",
+        "fix": ""
+      },
+      "3": {
+        "does": "30 pesquisas WUPAs, 30 dormindo na rede IRQ. Execute-o com o cartão ligado e desligado.",
+        "see": "Acessos SPI por comando para cada um; a diferença cresce muito sem cartão.",
+        "fix": "“IRQ nunca disparou”: o fio IRQ (13) está solto."
+      },
+      "4": {
+        "does": "Reduz o temporizador de espera do chip de 25 ms para 40 µs. Cerca de 5s.",
+        "see": "100% até ~100 µs, depois 0%: o tempo de resposta do cartão.",
+        "fix": "Todos 0%: o cartão não estava no leitor."
+      },
+      "5": {
+        "does": "40 ciclos completos, cada etapa cronometrada.",
+        "see": "min / média / máx µs para WUPA, SELECT, AUTH, READ.",
+        "fix": "“nenhum ciclo completo”: mantenha o cartão imóvel."
+      },
+      "6": {
+        "does": "30 tentativas em cada etapa de ganho, na mesma altura. Execute-o próximo e depois a cerca de 3 cm.",
+        "see": "% encontrada por ganho: todos os 100 em close; ganhos baixos falham primeiro mais longe.",
+        "fix": ""
+      },
+      "7": {
+        "does": "500 ciclos completos de leitura (~10 s). Levante ou incline a placa lentamente enquanto ela funciona.",
+        "see": "Contagens por resultado: ok, ausente, CRC, protocolo… e leituras por segundo.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Experimentos",
+        "intro": "Uma guia por experimento: o que ele envia, o que procurar, o resultado do exemplo e uma caixa para sua própria tabela."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "A tela da placa possui seis visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa a pesquisa do cartão. Escolha uma visualização para ver o que cada parte significa; os números correspondem à lista abaixo dele."
+      }
+    },
+    "steps": [
+      "Grave <code>rfid-lab-r6</code> com o comando acima (mesma fiação de R1). <code>help</code> mostra os comandos deste laboratório.",
+      "Cartão no leitor e imóvel (um livro em cima ajuda). Clique na visualização <b>borda</b>: clique duas vezes para executar o próximo experimento.",
+      "<code>edge spi</code>, <code>edge crc</code>, <code>edge irq</code> (placa ligada e depois desligada).",
+      "<code>edge timeout</code> e <code>edge timing</code> com o cartão imóvel. <b>Ponto de verificação:</b> o tempo de resposta do seu cartão.",
+      "<code>edge gain</code> próximo, depois em cerca de 3 cm.",
+      "<code>edge stress 500</code> enquanto você levanta lentamente o cartão.",
+      "Cole cada tabela na guia correspondente acima."
+    ],
+    "note": "Clique duas vezes na visualização da borda para executar o próximo experimento. O edge spi redefine o chip posteriormente, caso uma gravação rápida e distorcida altere uma configuração. Puxe o fio IRQ e execute o edge irq: o firmware avisa e volta para a pesquisa."
+  },
+  "R7": {
+    "title": "Gerenciador de cartões",
+    "heading": "Gerencie seus cartões a partir de um aplicativo React",
+    "goal": "Seu próprio firmware (rfid-lab-r7) transforma a bancada em uma porta que você gerencia a partir de um pequeno aplicativo React (esp-labs/apps/door-app) via Wi-Fi. A placa mantém a lista de cartões em flash e decide cada toque; o cartão traz apenas seu UID. No aplicativo, você adiciona cartões, nomeia-os, atribui-lhes uma função, bloqueia-os, limita-os a horas, uma data de término ou um número de usos, copia as regras de um cartão para outro, substitui um cartão perdido, escreve uma etiqueta com o nome neles, limpe os dados que os laboratórios escreveram, salve os dados de um cartão e grave-os de volta ou copie-os em outro cartão, abra a porta remotamente, ative o bloqueio e assista a cada toque ao vivo. Duas fechaduras simuladas (tela e LED): a porta frontal, para todas as funções, e a sala administrativa, apenas para cartões administrativos; o único leitor é montado em um deles por vez.",
+    "goalLine": "Use suas duas tags como um pequeno sistema de acesso: um morador, um convidado, e veja cada regra decidir um toque.",
+    "goalCheck": [
+      "O aplicativo mostra <b>ao vivo</b> e ambas as tags estão na lista: o cartão branco como morador, o chaveiro como convidado.",
+      "Tocar no cartão branco mostra ABRIR na tela e no aplicativo; depois de <b>Bloquear</b> o mesmo toque mostra NEGADO · bloqueado.",
+      "Os usos da tag de convidado diminuem a cada toque; em 0 é recusado com “sem uso”.",
+      "Cada toque e cada alteração aparecem no registro de acesso, na visualização do registro da placa e no aplicativo.",
+      "Os dados do cartão branco são salvos, copiados no key tag e comparados: os mesmos dados, e o key tag ainda abre como <b>Key tag</b>, porque uma cópia nunca move o UID."
+    ],
+    "learn": [
+      "API REST + WebSocket",
+      "decisões do lado do servidor",
+      "ordem de regra",
+      "falha fechada",
+      "Armazenamento NVS",
+      "token de administrador por meio de um proxy de desenvolvimento",
+      "Reagir + Zod",
+      "fazer backup, restaurar, verificar",
+      "uma cópia não é um clone"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Pisca o firmware da porta. A primeira compilação copia as bibliotecas web que o W2 já usa (ESPAsyncWebServer, AsyncTCP, ArduinoJson) em esp-labs/.pio.",
+        "see": "A tela mostra <b>PORTA</b>, BLOQUEADA, “0 cartões na lista” e <code>http://bench.local</code> na parte inferior assim que o Wi-Fi entrar.",
+        "fix": "“nenhum Wi-Fi salvo: execute W1 uma vez”: R7 usa a rede W1/W2 salva. Pisque W1, <code>join</code>, depois pisque R7 novamente."
+      },
+      "1": {
+        "does": "Imprime o token de administrador (compartilhado com W2). Cada mudança no aplicativo precisa disso.",
+        "see": "<code>Admin token: 3f…</code> e onde colocá-lo.",
+        "fix": "Mantenha-o fora dos bate-papos e do git. <code>token new</code> o substitui."
+      },
+      "2": {
+        "does": "Cria o arquivo de configurações do aplicativo: <code>BENCH_URL=http://bench.local</code> (ou o IP de <code>status</code>) e <code>BENCH_TOKEN=</code> o token.",
+        "see": "Um arquivo .env próximo a package.json. É ignorado pelo git.",
+        "fix": ""
+      },
+      "3": {
+        "does": "Instala o aplicativo (React 19, Vite 8, zod: as mesmas versões do dashboard) e inicia-o. Vite encaminha /api e /ws para a placa e adiciona o token no caminho, para que o navegador nunca o retenha.",
+        "see": "Aberto <code>http://localhost:5174</code>: o painel da porta diz <b>live</b>, o chip diz B2h · FM17522 (seu clone), o relógio mostra a hora.",
+        "fix": "“conectando…” para sempre: a placa está em Wi-Fi (rodapé da tela)? <code>http://bench.local/api</code> abre no navegador? FRITZ!Box: permite que dispositivos Wi-Fi conversem entre si (W2)."
+      },
+      "4": {
+        "does": "A placa espera 20 s por um cartão que não viu; a tela mostra ADICIONE UM CARTÃO e o LED pisca em azul. Em seguida, coloque o cartão branco no leitor.",
+        "see": "Um brinde “Cartão branco adicionado”, o cartão na lista com <b>abre agora</b>, uma linha “inscrito” no log.",
+        "fix": "“já na lista”: aquele cartão está cadastrado; toque em outro ou exclua-o primeiro."
+      },
+      "5": {
+        "does": "O mesmo para a etiqueta-chave. Os hóspedes começam com 5 utilizações.",
+        "see": "Tag-chave · convidado · <b>5 usos restantes</b>.",
+        "fix": ""
+      },
+      "6": {
+        "does": "A placa decide a partir de sua lista: ABERTO 5 s (LED verde, cadeado aberto) ou NEGADO 2 s (LED vermelho, com o motivo).",
+        "see": "O painel da porta e o registro do aplicativo são atualizados em um segundo; os usos do convidado vão de 5 → 4 → 3.",
+        "fix": "Nada acontece ou “o cartão não pode ser lido”: observe a célula do <b>chip leitor</b> do aplicativo e o banner abaixo dele. “Configurações restauradas” significa que o RC522 se reinicializa quando seus 3,3 V caem (geralmente durante a transmissão por Wi-Fi): fios curtos para o pino de 3,3 V, pinos do cabeçalho pressionados ou soldados. “O fio IRQ permanece quieto” é inofensivo: em vez disso, a placa vota. Serial: <code>status</code> imprime o mesmo."
+      },
+      "7": {
+        "does": "A regra mais rápida: um cartão bloqueado é recusado antes de qualquer outra verificação.",
+        "see": "<b>bloqueado</b> no cartão; seu próximo toque mostra NEGADO · bloqueado.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Horário de atendimento (08-18), Turno noturno (22-06, até meia-noite), Hóspede fim de semana (10 utilizações até domingo às 20h00), Uma visita (1 utilização, 24 h), Cartão perdido (bloqueado). Salvar envia apenas o que mudou.",
+        "see": "A linha de regra do cartão e seu chip “abre agora” mudam de uma só vez.",
+        "fix": "“ainda sem relógio”: cartões datados ou cronometrados são recusados ​​até que a placa tenha horário de internet (falha fechada)."
+      },
+      "9": {
+        "does": "Uma quarta função: os cartões de administração abrem a porta da frente como um morador, e são os únicos cartões para os quais a sala de administração abre. Também abrem durante o bloqueio.",
+        "see": "A linha do cartão mostra <b>porta da frente ✓</b> e <b>sala de administração ✓</b>; a de um morador mostra <b>sala de administração · somente administradores</b>.",
+        "fix": ""
+      },
+      "10": {
+        "does": "A bancada possui um leitor, portanto é montada uma fechadura por vez (salva na placa). Série: <code>at admin</code>, <code>at front</code>.",
+        "see": "O bloco da sala de administração recebe a borda azul-petróleo e “leitor aqui”; a tela diz ADMIN ROOM acima do cadeado.",
+        "fix": ""
+      },
+      "11": {
+        "does": "Mesma placa, mesma lista, bloqueio diferente: a verificação de função vem logo após “bloqueado”, antes de qualquer horário ou data.",
+        "see": "Cartão de administração: a sala de administração ABERTA 5 s. Cartão de morador: NEGADO · <b>somente administradores</b>, registrado como “sala de administração”. Afaste o leitor: o morador abre a porta da frente de novo.",
+        "fix": "Ainda ABERTO para um morador? Verifique qual bloco diz “leitor aqui”."
+      },
+      "12": {
+        "does": "Abre um cadeado do app ou serial, seja qual for o cartão próximo; <code>open</code> sozinha é a porta da frente.",
+        "see": "Esse ladrilho fica verde por 5 s; o log diz “aberto no aplicativo” com o cadeado.",
+        "fix": ""
+      },
+      "13": {
+        "does": "Apenas cartões de manutenção e administração abertos. O LED brilha em âmbar enquanto está inativo.",
+        "see": "LOCKDOWN na tela, todo morador e convidado que toca recebe NEGADO · bloqueio.",
+        "fix": ""
+      },
+      "14": {
+        "does": "Escreve o nome no bloco 4 e a função no bloco 5 desse cartão (chave de fábrica, somente setor 1) e depois os lê de volta.",
+        "see": "“etiqueta escrita”. Leia o cartão no leitor: o bloco 4 mostra o seu nome.",
+        "fix": "A porta ainda ignora o rótulo: ela decide a partir da sua própria lista. Escreva qualquer nome lá e nada muda."
+      },
+      "15": {
+        "does": "Segundo clique para confirmar. Os blocos 4-6 e 8-10 voltam a zeros onde os bits de acesso permitem (o rótulo, os créditos de R5). Chaves, trailers e bloco 0 nunca são tocados.",
+        "see": "“6 de 6 blocos de dados apagados”.",
+        "fix": ""
+      },
+      "16": {
+        "does": "Segundo clique para confirmar. A placa esquece o cartão; o cartão em si não é tocado.",
+        "see": "Seu próximo toque: NEGADO · cartão desconhecido.",
+        "fix": ""
+      },
+      "17": {
+        "does": "Preenche o formulário com a função, horário, data de término e usos de outro cartão (não seu nome, nem seu bloco). Salvar envia o que mudou.",
+        "see": "Ambos os cartões agora têm a mesma linha de regra.",
+        "fix": ""
+      },
+      "18": {
+        "does": "Lê os blocos 4-6 e 8-10 com a chave de fábrica e os mantém na placa como um instantâneo nomeado (até 8, em NVS). Série: <code>save White</code>, <code>saved</code>.",
+        "see": "“6 de 6 blocos salvos como…” e um instantâneo com suas seis células: texto, valores (créditos de R5), zeros.",
+        "fix": "“nenhum bloco de laboratório abre”: os setores 1-2 desse cartão usam outra chave: nada para salvar."
+      },
+      "19": {
+        "does": "Baixa o instantâneo como um arquivo JSON no seu Mac; A importação coloca esse arquivo de volta na placa (somente blocos de laboratório, verificados duas vezes: pelo aplicativo e pela placa).",
+        "see": "Um arquivo <code>card-data-….json</code>; após a importação, um instantâneo “de um arquivo”.",
+        "fix": ""
+      },
+      "20": {
+        "does": "Lê o cartão no leitor, a tela mostra COPY: 2ND CARD e o LED pisca em violeta. Levante-o e coloque o outro cartão dentro de 20 s: cada bloco é escrito e lido novamente. Série: <code>copy</code>, <code>cancel</code>.",
+        "see": "“6 de 6 blocos copiados do cartão branco para 9C4F6A0D”, uma linha “dados copiados aqui” no log.",
+        "fix": "Colocar o mesmo cartão novamente não faz nada (espera um cartão diferente). Cancelar não escreve nada."
+      },
+      "21": {
+        "does": "Lê o cartão no leitor e o alinha com um instantâneo, bloco por bloco.",
+        "see": "<b>mesmo</b> para cada bloco copiado. Agora toque na key tag: ela ainda abre como <b>Key tag</b>.",
+        "fix": ""
+      },
+      "22": {
+        "does": "Segundo clique para confirmar. Um instantâneo de volta ao cartão de origem (restauração), por exemplo. depois que R5 gastou seus créditos ou em outro cartão. Série: <code>restore 1</code>.",
+        "see": "“…escrito em 9C4F2A1B (o cartão de onde veio)”.",
+        "fix": ""
+      },
+      "23": {
+        "does": "Para um cartão perdido ou quebrado: o próximo cartão novo que você tocar assume seu nome, função e regras; o antigo permanece na lista, bloqueado, renomeado como “… antigo”.",
+        "see": "Duas entradas: o novo cartão abre, o antigo mostra NEGADO · bloqueado se aparecer.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Qual regra decide?",
+        "intro": "A placa verifica as regras nesta ordem, e o primeiro que disser não vence. Configure um cartão, o relógio e o bloqueio e veja qual regra decide. É a mesma ordem que kit/lib/door-rules/src/access_rules.h (testado no Mac)."
+      },
+      "1": {
+        "title": "Siga um toque, um bloco, um novo cartão, uma cópia",
+        "intro": "O que atravessa os fios e o Wi-Fi: o app nunca fala diretamente com o leitor, e o cartão nunca decide nada."
+      },
+      "2": {
+        "title": "O que uma cópia se move",
+        "intro": "Salve os dados do cartão branco, copie-os no chaveiro e observe quais blocos se movem. O bloco 0 (o UID) e os trailers do setor (chaves, bits de acesso) nunca funcionam, e um setor que não abre com a chave de fábrica é ignorado, e não forçado."
+      }
+    },
+    "steps": [
+      "Mesma fiação que R1. Grave <code>rfid-lab-r7</code>. A placa precisa da rede Wi-Fi W1/W2 salva.",
+      "No monitor: <code>token</code>. Copie-o para <code>esp-labs/apps/door-app/.env</code> como <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> e <code>pnpm dev</code> em esp-labs/apps/door-app, abra <code>http://localhost:5174</code>. <b>Ponto de verificação:</b> ao vivo, chip B2h, um relógio.",
+      "Adicione o cartão branco como morador e o chaveiro como convidado. <b>Ponto de verificação:</b> ambos na lista, “abre agora”.",
+      "Toque em ambos algumas vezes: ABRIR, os usos do convidado diminuem, a cada toque no registro.",
+      "Bloqueie o cartão branco e toque nele (NEGADO · bloqueado), desbloqueie-o. Experimente as predefinições e o bloqueio e assista à seção “Qual regra decide?” painel concorda.",
+      "Escreva uma etiqueta em um cartão, leia-o e limpe-o. Em seguida, remova o key tag da lista e toque nele: cartão desconhecido.",
+      "Salve os dados do cartão branco, copie no chaveiro e compare. <b>Ponto de verificação:</b> mesmos dados em ambos, mas cada cartão ainda abre como ele mesmo.",
+      "Baixe o instantâneo, limpe o cartão branco, escreva o instantâneo de volta, compare: restaurado."
+    ],
+    "note": "Por que a placa decide e não o cartão: o UID de um cartão e os dados em um MIFARE Classic podem ser lidos por qualquer pessoa com um leitor, portanto, servem como crachá, não como prova. Os sistemas reais de acesso mantêm a decisão em um servidor e utilizam cartões com criptografia moderna (ex. MIFARE DESFire); este laboratório ensina o lado do servidor disso. A leitura da API é aberta no seu Wi-Fi; toda mudança precisa do token. A lista de cartões permanece no NVS da placa e sobrevive ao re-flashing; ele é separado dos laboratórios R1-R6. A cópia move apenas os dados: o bloco 0 é escrito uma vez na fábrica, portanto a cópia mantém seu próprio UID e a porta o trata como um cartão diferente. É também por isso que o acesso nunca depende dos dados: eles seriam copiados."
+  },
+  "R8": {
+    "title": "Amigos de cartão",
+    "heading": "Um amigo vive em cada cartão",
+    "goal": "Um laboratório para crianças, construído com peças do R7. Seu próprio firmware (rfid-lab-r8) faz de cada cartão a casa de um amigo: uma raposa, um robô, um dragão, um pinguim, um alienígena, um gato, um sapo ou um unicórnio. Toque em um cartão e seu amigo aparecerá na tela da placa com estrelas em suas cores, e em 3D em um pequeno aplicativo React (esp-labs/apps/friends-app), com seu próprio movimento, brilhos, céu e melodia. O cartão 1 e o cartão 2 mostram amigos diferentes; toque em ambos e eles brincam juntos. Um novo cartão é adicionado ao primeiro toque e você arrasta um amigo para ele. O aplicativo possui duas abas: Brincar para as crianças, Configurar para os adultos (placa real ou fingido, saúde do leitor, lista de cartões, som, movimento calmo, dia ou noite).",
+    "goalLine": "Dê o cartão branco e o chaveiro a um amigo cada, depois toque neles e veja os dois amigos jogarem.",
+    "goalCheck": [
+      "A guia Configuração do aplicativo mostra <b>ao vivo</b>, o chip do leitor B2h e a contagem de cartões aumentando conforme você toca em novos cartões.",
+      "Um novo cartão mostra um <b>?</b> oscilante na tela e \"Novo cartão! Quem mora aqui?\" no aplicativo.",
+      "Depois de arrastar um amigo para ele, o amigo aparece na tela e em 3D ao mesmo tempo.",
+      "Tocar no cartão 1 e depois no cartão 2 coloca dois amigos diferentes no palco 3D, cada um em sua próprio cartão numerada.",
+      "Cutucar um amigo no palco 3D faz com que ele execute seu movimento novamente."
+    ],
+    "learn": [
+      "UID como chave",
+      "inscrição automática",
+      "indique na placa, mostre no aplicativo",
+      "Envio de WebSocket",
+      "arrastar e soltar com eventos de ponteiro",
+      "sombreamento de desenho animado three.js",
+      "Áudio da Web",
+      "alternativas acessíveis (toque, teclado)"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "RC 3.3V"
+      },
+      "2": {
+        "role": "BLK"
+      },
+      "3": {
+        "role": "RES"
+      },
+      "4": {
+        "role": "DC"
+      },
+      "5": {
+        "role": "CS"
+      },
+      "6": {
+        "role": "SDA"
+      },
+      "7": {
+        "role": "SCL"
+      },
+      "8": {
+        "role": "GND"
+      },
+      "9": {
+        "role": "RC SDA"
+      },
+      "10": {
+        "role": "RC SCK"
+      },
+      "11": {
+        "role": "MOSI"
+      },
+      "12": {
+        "role": "MISO"
+      },
+      "13": {
+        "role": "RC RST"
+      },
+      "14": {
+        "role": "IRQ"
+      },
+      "15": {
+        "role": "RC GND"
+      },
+      "16": {
+        "role": "BTN"
+      },
+      "17": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Pisca o firmware dos amigos. Ele usa as bibliotecas web do R7 e a rede Wi-Fi W1/W2 salva.",
+        "see": "<b>etapa AMIGOS</b>, um contorno de cartão que pulsa e “Toque em um cartão!”, <code>http://bench.local</code> na parte inferior quando o Wi-Fi entrar.",
+        "fix": "“nenhum Wi-Fi salvo: execute W1 uma vez”: pisque W1, <code>join</code>, depois R8 novamente."
+      },
+      "1": {
+        "does": "Imprime o token de administrador (o mesmo usado por W2 e R7). Mover um amigo para um cartão precisa disso.",
+        "see": "<code>Admin token: 3f…</code>",
+        "fix": "Mantenha-o fora dos bate-papos e do git."
+      },
+      "2": {
+        "does": "<code>BENCH_URL=http://bench.local</code> (ou o IP de <code>status</code>), <code>BENCH_TOKEN=</code> o token.",
+        "see": "Um .env ignorado pelo git próximo a package.json.",
+        "fix": ""
+      },
+      "3": {
+        "does": "Inicia o aplicativo na porta 5175 (pode ser executado próximo ao aplicativo da porta). Vite encaminha /api e /ws para a placa e adiciona o token. Um tablet no mesmo Wi-Fi pode abri-lo no endereço do Mac.",
+        "see": "<code>http://localhost:5175</code>: Guias Play e Setup, “board live” na parte superior.",
+        "fix": "Nenhuma placa em mãos? Configuração → <b>Fingir placa</b> segue as mesmas regras no navegador."
+      },
+      "4": {
+        "does": "A placa adiciona-a como a próximo cartão (até 12) sem ninguém nela.",
+        "see": "Tela: uma oscilação? cartão, \"Novo cartão! Dê a um amigo\". App: um novo bloco chamando um amigo.",
+        "fix": "“12 cartões!”: esqueça um no Setup, ou serial <code>forget 3</code>."
+      },
+      "5": {
+        "does": "Ou toque no amigo e depois no cartão (ou Enter, Enter com o teclado). Envia <code>PUT /api/card?uid=… {\"character\":\"robot\"}</code> e depois mostra. Série: <code>give 2 robot</code>.",
+        "see": "O amigo aparece na tela e no palco 3D; o ladrilho mostra sua face.",
+        "fix": "401: BENCH_TOKEN está ausente ou antigo, reinicie <code>pnpm dev</code> após alterar .env."
+      },
+      "6": {
+        "does": "Cada toque: movimento do amigo, brilhos, céu e sintonia. Duos cartões em 30 segundos jogam juntas; três no máximo.",
+        "see": "Dois amigos no palco, cada um em cima de seu cartão numerado.",
+        "fix": "Sem som: toque na página uma vez (os navegadores precisam disso) ou verifique Configuração → Som."
+      },
+      "7": {
+        "does": "Um nome para esse amigo naquele cartão (até 15 caracteres simples). Serial: <code>name 1 Rusty</code>, <code>name 1 -</code> para voltar.",
+        "see": "\"Oi de novo! Rusty\" na tela e na bolha.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Lista todos os cartões com seus amigos e visitas, e os amigos que este firmware conhece.",
+        "see": "<code>1  9C4F2A1B  fox  Foxy  taps 5</code>",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Conheça o elenco",
+        "intro": "Os oito amigos, desenhados como a placa os desenha (círculos e triângulos, sem imagens em flash). Pressione um para ver o que ele faz. A placa armazena apenas seu id; o aplicativo conhece seu movimento, brilho, céu e melodia."
+      },
+      "1": {
+        "title": "Siga um toque e um novo cartão para conseguir um amigo",
+        "intro": "O cartão traz apenas seu UID. A placa decide quem mora lá, mostra em sua própria tela e avisa todos os aplicativos."
+      }
+    },
+    "steps": [
+      "Mesma fiação que R1. Grave <code>rfid-lab-r8</code>. A placa precisa da rede Wi-Fi W1/W2 salva.",
+      "No monitor: <code>token</code>, em <code>esp-labs/apps/friends-app/.env</code> como <code>BENCH_TOKEN=</code>.",
+      "<code>pnpm install</code> e <code>pnpm dev</code> em esp-labs/apps/friends-app, abra <code>http://localhost:5175</code>. <b>Ponto de verificação:</b> A configuração diz ao vivo, chip B2h.",
+      "Toque no cartão branco e no chaveiro uma vez cada. <b>Ponto de verificação:</b> duas peças em jogo, cada uma perguntando “Quem mora aqui?”.",
+      "Arraste um amigo para cada cartão. Assistam juntos à tela da placa e ao palco 3D.",
+      "Toque no cartão 1 e depois no cartão 2: dois amigos diferentes jogam juntos. Cutuque um no palco.",
+      "Experimente Configurar → Movimento calmo e Noite e depois entregue o tablet a uma criança."
+    ],
+    "note": "O amigo não está no cartão: a placa mantém uma lista (UID → ID do amigo) em seu NVS, namespace friends, separada da lista de portas do R7. Portanto, qualquer cartão funciona, mesmo aquele que você não consegue escrever, e mover um amigo é instantâneo. A mesma ideia do R7 (o cartão traz apenas seu UID) em uma fantasia mais amigável. As figuras 3D são construídas em código a partir de esferas, cones e caixas com sombreamento toon, portanto não há arquivos de modelo e a tela da placa desenha as mesmas formas em 2D."
+  }
+}

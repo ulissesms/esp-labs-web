@@ -6,7 +6,7 @@ import { FIXTURE } from "../../../../tools/reference/fixture";
 
 // The book through the real router and chip content, with the reference built from the fixture
 // and served by a fake fetch. Every observed element counts as on screen at once, so sections load.
-const LOAD = { timeout: 8000 };
+const LOAD = { timeout: 20_000 };
 const ref = buildReference(FIXTURE);
 
 function serve() {
@@ -20,7 +20,10 @@ function serve() {
         const doc = ref.section(id);
         return doc ? new Response(JSON.stringify(doc)) : new Response("not found", { status: 404 });
       }
-      return new Response(JSON.stringify({ overview: [], facts: [], entries: [] }));
+      const body = url.endsWith("/firmware/index.json")
+        ? { envs: [] }
+        : { env: "none", about: "", files: [] };
+      return new Response(JSON.stringify(body));
     }),
   );
 }

@@ -1,7 +1,7 @@
 // The languages the guide speaks. Pure data and rules, no i18next: the rest of i18n builds on it.
 // Adding a language = an entry here + a folder in src/locales/<code>/ (see docs/I18N.md).
 
-export const LOCALES = ["en", "fr", "es", "it", "de", "pl", "tr", "zh", "zh-TW", "ja", "ar", "fa"] as const;
+export const LOCALES = ["en", "fr", "es", "it", "de", "pl", "tr", "zh", "zh-TW", "ja", "ar", "fa", "pt"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const SOURCE_LOCALE: Locale = "en";
@@ -33,6 +33,7 @@ export const LOCALE_INFO: Readonly<Record<Locale, LocaleInfo>> = {
   ja: { nativeName: "日本語", englishName: "Japanese", short: "日本語", tag: "ja", dir: "ltr" },
   ar: { nativeName: "العربية", englishName: "Arabic", short: "عربي", tag: "ar", dir: "rtl" },
   fa: { nativeName: "فارسی", englishName: "Persian", short: "فارسی", tag: "fa", dir: "rtl" },
+  pt: { nativeName: "Português (Brasil)", englishName: "Portuguese (Brazil)", short: "PT", tag: "pt-BR", dir: "ltr" },
 };
 
 export const isLocale = (value: unknown): value is Locale =>

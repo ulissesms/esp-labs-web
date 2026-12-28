@@ -1,0 +1,1967 @@
+{
+  "S1": {
+    "title": "Ouça",
+    "heading": "Ouça o que os microfones realmente enviam",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span></span>Dois microfones, duas entradas. O <b>INMP441</b> é digital: seu próprio amplificador e conversor de 24 bits, números sobre I2S. O KY-037 possui duas saídas. <b>AO</b> é a voltagem do próprio microfone: uma pequena onda viajando em uma <i>polarização</i> constante. <b>DO</b> é um sim/não do comparador LM393, definido pelo potenciômetro azul. S1 amostra AO 16.000 vezes por segundo com o DMA do ADC (sem <code>analogRead()</code> em um loop), desenha-o como um osciloscópio, mostra onde ele está na faixa do ADC e permite ajustar o potenciômetro. A visualização de <b>microfones</b> coloca ambos lado a lado. Todos os outros laboratórios de som se baseiam nisso: o sampler, o anel de 4 segundos e o medidor de nível vivem em <code>kit/lib/sound-kit</code>.",
+    "goalLine": "Veja sua voz e uma palma como uma onda, compare os dois microfones, leia a polarização (ou os bits) e ajuste o comparador para que ele dispare apenas com sons altos.",
+    "goalCheck": [
+      "O <b>osciloscópio</b> mostra uma linha plana enquanto você está quieto e um aceno quando você fala; um apito pára (gatilho ligado).",
+      "A visualização <b>bias</b> mostra a polarização do seu módulo em mV e nenhum CLIPPING quando você bate palmas próximo a ele; você tentou <code>atten 6</code> e viu o tamanho do passo cair pela metade.",
+      "Na visualização do <b>comparador</b>, o DO acende com palmas e permanece apagado enquanto você fala normalmente: “sintonizado”.",
+      "<code>status</code> diz <code>16000 Hz measured</code> e <code>DMA overruns 0</code>.",
+      "Com ambos os microfones conectados, a visualização dos <b>mics</b> indica quantos dB com mais clareza o INMP441 ouve uma palavra."
+    ],
+    "learn": [
+      "microfone analógico vs digital",
+      "I2S",
+      "tensão de polarização",
+      "Atenuação ADC",
+      "ADC + DMA contínuo",
+      "buffer de anel",
+      "6 dB por bit, headroom",
+      "comparador e histerese",
+      "dBFS"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S1 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S1 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Qual microfone o shell usa. <code>auto</code> (o padrão) escuta um INMP441 por 0,3 s na inicialização. Salvo em NVS (namespace <code>sound</code>); a placa reinicia.",
+        "see": "<code>Microphone: INMP441 (I2S, digital) (mic setting: inmp441)</code>; canto superior direito da tela, um pequeno <b>D</b> em vez da lâmpada DO.",
+        "fix": "Permanece no KY-037: verifique SCK 40, WS 41, SD 42, L/R para GND."
+      },
+      "2": {
+        "does": "Abre o outro microfone também e mostra as duas pistas, INMP441 na parte superior: cada uma está silenciosa em dBFS e o quão acima você está.",
+        "see": "<code>INMP441 hears it 12 dB more clearly</code> (o número depende do seu quarto); a pista do KY-037 é mais granulada.",
+        "fix": "Apenas uma pista: o outro microfone não está conectado. Conecte-o e pressione RST: S1 procura por ele na inicialização."
+      },
+      "3": {
+        "does": "Com o INMP441 não há pino DO: a placa compara em software. thresh é a linha em dB acima do silêncio (padrão 15), com 3 dB de histerese.",
+        "see": "<code>- software comparator at 20 dB</code>; na visualização do comparador, apenas palmas o cruzam.",
+        "fix": ""
+      },
+      "4": {
+        "does": "A visualização <b>scope</b> desenha os últimos 20 ms. Falar faz um pequeno aceno vacilante, uma palma enche a caixa.",
+        "see": "Uma onda rosa; a escala à esquerda aumenta para ± 1-5 mV para voz, ± 100 mV e mais para palmas.",
+        "fix": "Linha reta, faça o que fizer: AO não está no GPIO 6 ou + não está no 3V3 (o LED de alimentação do módulo deve estar aceso)."
+      },
+      "5": {
+        "does": "O amostrador, o ADC e o nível em números.",
+        "see": "<code>sampler: 16000 Hz asked, 16000 Hz measured · frames dropped 0 · DMA overruns 0</code>, depois <code>ADC: attenuation 12 dB (0-3.1 V) · bias … mV</code>.",
+        "fix": "Ultrapassa a escalada: algo bloqueia o núcleo 0 por muito tempo; diga a Claude o que mais funciona."
+      },
+      "6": {
+        "does": "A régua de 0-3,3 V, sua polarização e a oscilação dos últimos 0,1 s.",
+        "see": "Uma linha de polarização em torno de 1-2 V e uma dica como <code>fits in 0-1.75 V: try atten 6 (2x finer)</code>.",
+        "fix": "Polarização próxima de 0 ou 3,3 V: o módulo está em 5 V ou um fio está solto. Utilize 3V3."
+      },
+      "7": {
+        "does": "Reduz a faixa do ADC para 0-1,75 V: cada etapa passa a ser 0,43 mV em vez de 0,76. (Clique duas vezes nas etapas de polarização de 12 → 6 → 2,5 → 0.)",
+        "see": "<code>- attenuation 6 dB (0-1.75 V)</code>; na régua, a faixa sombreada diminui, a onda parece mais alta no escopo.",
+        "fix": "<code>CLIPPING</code>: o viés ou a onda não cabe mais. Volte com <code>atten 12</code>."
+      },
+      "8": {
+        "does": "Imprime como ajustar o comparador e salta para a visualização do comparador.",
+        "see": "Três etapas: silêncio → gire até que o LED2 apague; bater palmas → pisca; ajustar.",
+        "fix": ""
+      },
+      "9": {
+        "does": "Move o limite do comparador. Observe a lâmpada DO (canto superior direito) e a faixa: volume em cima, DO em baixo.",
+        "see": "Sintonizado: <code>DO follows the loud moments: tuned</code>, LED2 pisca com palmas, escurece enquanto você fala.",
+        "fix": "<code>DO always on</code>: vire para o outro lado. Qual caminho é mais sensível difere entre os fabricantes."
+      },
+      "10": {
+        "does": "Imprime o nível como uma barra de texto a cada 50 ms (qualquer laboratório de som possui). <code>plot off</code> para.",
+        "see": "<code> 23.4 dB |#########          |   | DO 0</code> rolagem de linhas.",
+        "fix": ""
+      },
+      "11": {
+        "does": "Imprime as 64 amostras mais recentes como números (int16 após remover o viés; uma etapa ADC = 16).",
+        "see": "Quatro linhas de 16 números separados por vírgula, por ex. <code>-32,16,48,…</code>. Cole em uma planilha e desenhe um gráfico de linhas.",
+        "fix": ""
+      },
+      "12": {
+        "does": "Congelar mantém a imagem (clique duas vezes no escopo ou mantenha pressionado); span define o tempo na tela.",
+        "see": "<code>scope frozen (freeze again to go on)</code>; com <code>span 5</code> ondas únicas de apito tornam-se claras.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "O tema Som, laboratório por laboratório",
+        "intro": "Seis laboratórios, cada um com seu próprio firmware, todos lendo o mesmo microfone. Escolha um para ver no que ele transforma o som."
+      },
+      "1": {
+        "title": "Do ar aos números",
+        "intro": "Oito estágios entre sua voz e um número que o código pode usar. Passe por eles (ou deixe tocar); os botões à direita emitem sons e todos os valores abaixo da imagem estão ativos."
+      },
+      "2": {
+        "title": "Microfone analógico, microfone digital: como o I2S transporta uma amostra",
+        "intro": "O KY-037 entrega ao ESP32 uma tensão para medir; o INMP441 mede ele mesmo e envia o número. Abaixo: um quadro I2S em seus três fios. Passe passo a passo e observe a chegada de uma amostra de 24 bits e, em seguida, torne-se o número de 16 bits que todo laboratório usa."
+      },
+      "3": {
+        "title": "Onde a onda fica na faixa do ADC (KY-037)",
+        "intro": "Mova o viés e o volume, altere a atenuação. O ADC só pode medir dentro da faixa sombreada: fora dela a onda é cortada plana (recorte). Uma faixa menor proporciona passos mais finos, desde que a onda ainda caiba."
+      },
+      "4": {
+        "title": "O comparador e seu pote",
+        "intro": "O LM393 compara AO com a tensão que o potenciômetro define. Acima da linha, DO está alto (e o LED2 no módulo acende). Arraste a linha tracejada (ou o controle deslizante) e observe DO: muito baixo e ele vibra o tempo todo, muito alto e até mesmo uma palma é perdida."
+      },
+      "5": {
+        "title": "O que a tela mostra",
+        "intro": "Cinco visualizações. Clique = próxima visualização, clique duas vezes = a ação no canto inferior esquerdo, toque longo = congelar. Canto superior direito: a barra de nível, a lâmpada DO (ou <b>D</b> com o INMP441), ondas enquanto o alto-falante toca e um ponto vermelho sempre que alguma coisa grava (S4, S8)."
+      }
+    },
+    "steps": [
+      "Conecte o KY-037: + → 3V3 (o segundo pino), G → GND, AO → GPIO 6, DO → GPIO 21. A tela permanece como na lição 03. O LED de alimentação do módulo acende.",
+      "Grave <code>sound-lab-s1</code>, abra o monitor, fique quieto por um segundo. <b>Ponto de verificação 1:</b> a linha <code>Mic: AO on GPIO 6 …</code> e uma linha plana no osciloscópio.",
+      "Fale, assobie e bata palmas perto do microfone. <b>Ponto de Verificação 2:</b> três ondas diferentes; o apito pára.",
+      "Clique para <b>bias</b>, leia sua polarização em mV, tente a atenuação sugerida pela dica. <b>Ponto de verificação 3:</b> não há CORTE quando você bate palmas a 20 cm de distância.",
+      "Digite <code>pot</code> e ajuste o comparador. <b>Ponto de verificação 4:</b> “ajustado” na visualização do comparador.",
+      "Digite <code>status</code>. <b>Ponto de verificação 5:</b> 16.000 Hz medidos, 0 ultrapassagens."
+    ],
+    "note": "Com o INMP441, a escala do osciloscópio fica em % da escala total, a visão de polarização se torna uma escada de seus 24 bits (cada bit = 6 dB; quantos o som usa, a margem que sobra), o comparador é por software, e <b>números</b> acrescenta dB SPL. Expectativas honestas para o KY-037: ele não tem amplificador. Seu AO é a tensão bruta da cápsula, alguns milivolts para uma voz, então a fala usa só um punhado dos 4096 passos do ADC. Isso o torna um bom sensor de <b>intensidade sonora</b> (palmas, batidas, ruído, batidas de música) e apenas um microfone aproximado. DO é um único comparador: uma palma gera dezenas de transições nele enquanto a onda cruza a linha, então os laboratórios ouvem o AO e usam o DO para a luz de hardware e como segunda opinião. O ADC amostra pelo ADC1, que continua funcionando com o Wi-Fi ligado (o ADC2 não)."
+  },
+  "S2": {
+    "title": "Volume",
+    "heading": "Um medidor de nível sonoro para o seu quarto",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span><span class=\"opt\">MAX98357A + alto-falante (opcional)</span></span>Quão alto está? Com o <b>INMP441</b>, o S2 mostra <b>dB SPL</b> reais (a folha de dados diz −26 dBFS a 94 dB SPL, então dBFS RMS + 111): 30 sussurro, 60 conversa, 85 o limite de risco auditivo. Com o KY-037, ele mostra dB acima do silêncio do seu quarto. O S2 transforma as amostras em decibéis como um medidor de nível sonoro faz: suavização <b>rápida</b> (125 ms) ou <b>lenta</b> (1 s), retenção de pico e um piso de ruído que aprende o seu quarto. Depois, guarda um minuto de gráfico, um diário de ruído de dez minutos e um alarme que acende o LED da lição 02 no GPIO 4 quando continua alto demais.",
+    "goalLine": "Leia o nível do seu quarto (em dB SPL com o INMP441), veja a diferença entre rápido e lento, mantenha um diário e dispare (e silencie) o alarme.",
+    "goalCheck": [
+      "O <b>medidor</b> marca cerca de 0 quando está quieto, 15-25 quando você fala, 40+ para uma palma, e diz aproximadamente o que é isso.",
+      "Com <code>speed slow</code>, o número se acalma; o marcador de pico ainda captura uma palma.",
+      "Depois de alguns minutos, <code>diary</code> imprime linhas com baixo / médio / alto.",
+      "Música alta por um segundo deixa a visão do <b>alarme</b> vermelha, acende o LED, e uma pressão no botão o silencia."
+    ],
+    "learn": [
+      "decibéis (+6 = ×2)",
+      "RMS",
+      "dB SPL precisa de uma sensibilidade conhecida",
+      "não ponderado vs dBA",
+      "Linha de risco de 85 dB",
+      "suavização rápida/lenta",
+      "piso de ruído",
+      "guarda de eco"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S2 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S2 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "A visualização do <b>medidor</b>: o grande número é dB acima do silêncio da sua sala.",
+        "see": "Cerca de 15-25 enquanto você fala (“falando”), 40+ em uma palma (“grite, bata palmas, bata”). A marca branca é o pico de retenção.",
+        "fix": "Sempre 0: o silêncio foi aprendido enquanto você falava. Digite <code>quiet</code> e fique em silêncio por meio segundo."
+      },
+      "2": {
+        "does": "Muda o medidor, os gráficos e o alarme para suavização de 1 s (clique duas vezes no medidor para alternar).",
+        "see": "<code>- slow: 1 s smoothing</code>; o número se move com calma, uma palma mal o levanta.",
+        "fix": ""
+      },
+      "3": {
+        "does": "Alterna entre dB SPL (somente INMP441) e dB acima do nível de silêncio.",
+        "see": "<code>- units: dB above the quiet</code>; <code>units spl</code> no KY-037: <code>dB SPL needs the INMP441 (its sensitivity is known)</code>.",
+        "fix": ""
+      },
+      "4": {
+        "does": "A linha de alarme: 30-120 dB SPL (padrão 80) ou 3-60 dB acima do silencioso (padrão 35). Salvo em NVS (namespace <code>loud</code>).",
+        "see": "<code>- limit 75 dB SPL</code>; a linha vermelha pontilhada se move.",
+        "fix": ""
+      },
+      "5": {
+        "does": "A melodia do alarme toca uma vez por alarme no alto-falante (o botão também a interrompe). O protetor de eco evita que o S2 meça sua própria melodia.",
+        "see": "<code>- alarm sound off</code>.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Acima do limite de <code>hold</code> (1 s) dispara o alarme.",
+        "see": "<code>x too loud: 38 dB</code>; a visualização do <b>alarme</b> pulsa em vermelho, o LED no GPIO 4 acende (se conectado).",
+        "fix": "Sem alarme: <code>alarm on</code>, ou um <code>limit</code> inferior."
+      },
+      "7": {
+        "does": "Enquanto o alarme toca, qualquer pressão o silencia; ele é reativado quando a sala está calma (3 dB abaixo da linha).",
+        "see": "<code>- alarm silenced</code>, mais tarde <code>+ calm again</code>.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Imprime os últimos dez minutos, uma linha a cada 10 s: mais silencioso, médio, mais alto e ALARME.",
+        "see": "<code>  60s     2   11   34  |=====      |</code> linhas.",
+        "fix": "Vazio: o diário preenche uma linha a cada 10 s. Volte em alguns minutos."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "O que é um decibel",
+        "intro": "Nossos ouvidos ouvem proporções, não diferenças, então o volume é medido em decibéis: 20 × log10 (este ÷ o silêncio). Deslize o volume e observe a onda: cada +6 dB dobra sua altura, +20 dB é dez vezes."
+      },
+      "1": {
+        "title": "Rápido, lento e o chão",
+        "intro": "O mesmo som através das três lentes do medidor, reproduzido. Escolha uma cena. O piso segue o silêncio: ele cai imediatamente e sobe 0,5 dB por segundo, então um ventilador que continua funcionando se torna o novo silêncio."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visões. Clique = próxima, clique duplo = a ação no canto inferior esquerdo (velocidade, silêncio, diário, alarme), pressão longa = reaprender o nível de silêncio. Enquanto o alarme toca, qualquer pressão o silencia."
+      }
+    },
+    "steps": [
+      "Mesma ligação do S1. Opcional: o LED da lição 02 no GPIO 4 através do seu resistor (a luz do alarme).",
+      "Grave <code>sound-lab-s2</code> e fique em silêncio por um segundo. <b>Ponto de verificação 1:</b> o medidor marca 0-3 dB, “silêncio”.",
+      "Fale em voz normal a 30 cm de distância. <b>Ponto de verificação 2:</b> 15-25 dB, “conversando”.",
+      "<code>speed slow</code>, depois <code>speed fast</code>. <b>Ponto de verificação 3:</b> você consegue descrever a diferença.",
+      "Toque música alta perto do microfone. <b>Ponto de verificação 4:</b> MUITO ALTO na visão do alarme, depois silencie com o botão.",
+      "Deixe por dez minutos, depois <code>diary</code>. <b>Ponto de verificação 5:</b> uma tabela dos dez minutos do seu quarto."
+    ],
+    "note": "dB SPL exige um microfone com sensibilidade conhecida: a do INMP441 está na sua folha de dados, então o S2 pode mostrá-la (sem ponderação, cerca de ±2 dB; medidores reais costumam mostrar dBA, que pondera as frequências como o ouvido e lê menos para um zumbido grave). Os números do KY-037 são dB acima do silêncio do <i>seu</i> quarto, não dB SPL (o número que um medidor calibrado mostra): isso exigiria um microfone de referência e a sensibilidade da cápsula. O piso é aprendido no primeiro meio segundo após o boot ou <code>quiet</code>, depois acompanha o silêncio (desce na hora, sobe 0,5 dB/s). As configurações (velocidade, limite, retenção, alarme) sobrevivem a um reset na NVS; o diário não."
+  },
+  "S3": {
+    "title": "Controle de palmas",
+    "heading": "Troque as coisas com as mãos",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span><span class=\"opt\">MAX98357A + alto-falante (opcional)</span></span>Uma palma alterna o LED, duas mudam a cor RGB, três colocam a tela no modo de suspensão, quatro dão uma festa. Uma voz, um assobio ou uma música nunca contam: uma palma não é apenas alta, ela tem uma <b>forma</b> (um salto em 4 ms, um salto em 160 ms). Palmas juntas formam um padrão; uma pausa de 0,65 s encerra. O que cada padrão faz é um mapa no NVS que você pode alterar, e cada ação responde com seu próprio som no alto-falante.",
+    "goalLine": "Faça 1, 2, 3 e 4 palmas fazerem quatro coisas diferentes, provar que falar não as aciona e sintonizar o detector para suas próprias palmas.",
+    "goalCheck": [
+      "Uma palma alterna o LED no GPIO 4 (ou imprime <code>LED on</code>), duas alteram a cor RGB.",
+      "Na <b>linha do tempo</b>, uma palma ganha uma bandeira verde-azulada, uma palavra falada uma barra <i>longa</i> âmbar e nada acontece.",
+      "<code>learn</code> + 5 palmas definidas <code>sens</code> a partir de suas palmas mais suaves.",
+      "Você remapeou um padrão com <code>map</code> e ele sobreviveu a uma redefinição."
+    ],
+    "learn": [
+      "detecção de início",
+      "formato de palmas",
+      "histerese",
+      "agrupamento no tempo",
+      "calibrando a partir de dados",
+      "Mapa NVS",
+      "soar como feedback",
+      "guarda de eco"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S3 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S3 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Uma palmas = <code>led</code>, duas = <code>colour</code> (os padrões; três = <code>screen</code>, quatro = <code>party</code>).",
+        "see": "<code>- 1 clap -> led</code>, <code>+ LED on</code>; então <code>- 2 claps -> colour</code>, <code>+ colour: warm white</code>. A visualização da <b>lâmpada</b> mostra ambos.",
+        "fix": "Nada: palmas muito suaves para <code>sens</code> 18 dB. Tente <code>learn</code>."
+      },
+      "2": {
+        "does": "Imprime todas as palmas, sons longos e grupos à medida que acontecem.",
+        "see": "<code>  clap at 5120 ms: 31.0 dB, 48 ms long</code>, <code>  LONG (not a clap) at …: 22.0 dB, 380 ms long</code>, <code>  group of 2: gaps 290 ms</code>.",
+        "fix": "<code>test off</code> para parar."
+      },
+      "3": {
+        "does": "Salta para a <b>música</b>: bata palmas 5 vezes como faria normalmente. sens torna-se 60% do mais suave (entre 8 e 40 dB), salvo.",
+        "see": "<code>- clap 1 of 5: 29 dB</code>… <code>+ learnt: sens 17 dB (saved)</code>; cinco barras com seus dB e ms.",
+        "fix": "Falar durante o aprendizado é contado como <i>longo (voz?)</i>, não como palmas."
+      },
+      "4": {
+        "does": "Três palmas agora brilham no alto-falante. Ações: LED colorido tela escura visualização música de festa nenhuma.",
+        "see": "<code>+ 3 claps -> tune (saved)</code>; <code>maps</code> imprime todos os quatro.",
+        "fix": ""
+      },
+      "5": {
+        "does": "Cada ação responde com um som: LED para cima/para baixo, um arpejo colorido, um clique para tela e visualização, uma fanfarra para a festa, um Não baixo quando um padrão não está mapeado. <code>sound off</code> os silencia (salvo).",
+        "see": "<code>+ pattern sounds off (saved)</code>.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Uma pausa mais curta encerra um padrão: badalos mais rápidos, mas lentos, divididos em dois padrões.",
+        "see": "<code>+ pause 400 ms ends a pattern (saved)</code>.",
+        "fix": ""
+      },
+      "7": {
+        "does": "Executa uma ação sem bater palmas (para testar a fiação).",
+        "see": "<code>+ party!</code>, 2 s de arco-íris no LED RGB.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "É uma palmada? O detector, 4 ms por vez",
+        "intro": "As mesmas regras do kit/lib/sound-kit/src/onsets.h são executadas no som que você escolher. Pise um quadro de cada vez ou reproduza, mova as linhas de subida e liberação. Armado → alto (ONSET) → silencioso (CLAP se for curto, LONG se não) → armado novamente após 40 ms de silêncio."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Clique = próximo, clique duplo = a ação no canto inferior esquerdo (teste, cor, mapas, aprender), toque longo = aprender."
+      }
+    },
+    "steps": [
+      "Mesma fiação que S1. Opcional: LED da lição 02 no GPIO 4.",
+      "Grave <code>sound-lab-s3</code>, fique quieto por um segundo. <b>Ponto de verificação 1:</b> a <b>linha do tempo</b> mostra uma linha plana com as linhas de subida e liberação.",
+      "Bata palmas uma vez e depois duas vezes. <b>Ponto de verificação 2:</b> LED alterna, RGB muda de cor.",
+      "Fale normalmente próximo ao microfone. <b>Ponto de verificação 3:</b> barras <i>longas</i> âmbar, sem ação.",
+      "<code>learn</code>, bata palmas 5 vezes. <b>Ponto de verificação 4:</b> um novo <code>sens</code>, salvo.",
+      "<code>map 1 party</code>, bater palmas uma vez, zerar a placa, bater palmas mais uma vez. <b>Ponto de verificação 5:</b> ainda é uma festa."
+    ],
+    "note": "Os próprios sons da placa nunca contam como palmas: enquanto o alto-falante toca (e 200 ms depois) o detector não recebe nenhum quadro — é a proteção de eco. Cinco ou mais palmas seguidas contam como aplausos e não fazem nada. Três palmas apagam a luz de fundo: ela volta após 30 s ou com qualquer pressionamento de botão, para que a tela não se perca. O detector escuta AO através do medidor de nível, não DO: uma palma produz dezenas de arestas de DO."
+  },
+  "S4": {
+    "title": "Gravador",
+    "heading": "Um gravador ativado por voz",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span><span class=\"opt\">Wi-Fi (W1) (opcional)</span><span class=\"opt\">MAX98357A + alto-falante (opcional)</span></span>Armada, a placa espera por um som mais alto que o gatilho e depois grava na PSRAM, começando por meio segundo <i>antes</i> do trigger (o ring buffer ainda o possui), até 1,2 s de silêncio. Até 12 clipes, 6 MB, redefinidos. Ouça no seu telefone em <code>http://bench.local</code> (a rede Wi-Fi W1 ​​salva, mais o token de administrador), ou puxe um WAV via USB com <code>tools/sound_pull.py</code>, ou reproduza no próprio alto-falante da placa (<code>play 3 0.7</code>: mais lento e mais profundo). A placa sempre mostra REC e um LED vermelho enquanto grava, seja quem for que a iniciou.",
+    "goalLine": "Grave uma frase com as mãos livres, veja o anúncio precedente, reproduza-a no seu telefone e extraia um clipe para o seu Mac como um arquivo WAV.",
+    "goalCheck": [
+      "<code>arm</code>, então fale: a visualização do <b>gravador</b> vai para ARMED → REC → ARMED e <code>clips</code> lista um clipe de voz.",
+      "Uma batida na porta ou uma única palma inicia uma gravação, mas é interrompida (muito curta).",
+      "A página do telefone em <code>http://bench.local</code> é desbloqueada com o token, desenha o clipe e o reproduz.",
+      "<code>tools/sound_pull.py</code> escreveu um .wav que pode ser reproduzido no Mac.",
+      "<code>play</code> (ou um clique duplo em <b>clips</b>) reproduz o clipe escolhido no alto-falante da placa; <code>play 1 2</code> é um esquilo."
+    ],
+    "learn": [
+      "pré-rolo de um anel",
+      "gatilho + segurar",
+      "Loja de clipes PSRAM",
+      "Formato WAV",
+      "respostas de streaming",
+      "base64 + CRC-32",
+      "velocidade de reprodução = tom",
+      "tokens e gravação visível"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S4 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S4 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Ativado por voz: mais alto que <code>trigger</code> (15 dB acima do silêncio) inicia um clipe.",
+        "see": "<code>- armed: talk and it records</code>; a visualização do <b>gravador</b> diz ARMED (anel azul-petróleo).",
+        "fix": ""
+      },
+      "2": {
+        "does": "Grava desde meio segundo antes da sua primeira palavra até 1,2 s após o último momento alto.",
+        "see": "<code>x REC clip 1 (voice)</code>; REC 2,4 s em vermelho, o ponto vermelho do cabeçalho, o LED RGB vermelho; então <code>+ clip 1: 3.1 s</code>.",
+        "fix": "Nunca começa: fale mais perto, ou <code>trigger 10</code>."
+      },
+      "3": {
+        "does": "Reproduz o clipe 1 no alto-falante da placa a uma velocidade de 0,7× (mais profundo, mais lento). Sem número: o clipe selecionado na visualização de <b>clipes</b>. Mais alto como o download, mas no máximo ×16. <code>stop</code> interrompe; <code>rec</code> interrompe antes de gravar; é recusado durante a gravação.",
+        "see": "<code>+ playing clip 1 (4.4 s) at x0.70</code>, então <code>- clip 1 played</code>; ondas no cabeçalho.",
+        "fix": "<code>recording: stop first (the microphone would hear the speaker)</code>."
+      },
+      "4": {
+        "does": "Lista os clipes: número, duração, voz ou mão, mais alto, quanto mais alto é enviado, quando.",
+        "see": "<code>    1    3.1s  voice  -38.2 dBFS  x23.4  2026-10-14 14:02:31</code>",
+        "fix": ""
+      },
+      "5": {
+        "does": "Imprime o token de administrador solicitado pela página do telefone (compartilhado com W2/R7/R8).",
+        "see": "<code>Admin token: 3f…</code> e onde colá-lo.",
+        "fix": "Mantenha-o fora dos chats e do git; <code>token new</code> o substitui."
+      },
+      "6": {
+        "does": "A própria página da placa: nível ao vivo, armar / gravar / parar, a lista de clipes com cada forma de onda, reproduzir e baixar, uma escolha de velocidade e <b>Play on board</b> / <b>Stop on board</b> por clipe. O token permanece apenas nessa guia.",
+        "see": "Um clip card com seu formato; play move um cursor de reprodução.",
+        "fix": "“nenhum Wi-Fi salvo”: atualize wifi-lab-w1 uma vez e entre. Página inacessível: mesma rede? Experimente o IP de <code>wifi</code>."
+      },
+      "7": {
+        "does": "Feche o monitor primeiro. Digita <code>send 1</code>, lê o WAV base64, verifica o CRC-32 e o tamanho, grava o arquivo.",
+        "see": "<code>Receiving clip 1: 99244 bytes as …</code>, depois <code>Saved … (3.1 s at 16000 Hz, 99244 bytes, CRC ok)</code>.",
+        "fix": "<code>Could not open … (is the serial monitor still open?)</code>: feche."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Gravação ativada por voz, passo a passo",
+        "intro": "Nove segundos: uma porta batendo, depois uma frase com uma pausa. Percorra ou jogue, mova o gatilho e segure. Âmbar = o pré-lançamento retirado do anel, vermelho = gravado, cinza = descartado."
+      },
+      "1": {
+        "title": "Tirando o áudio",
+        "intro": "Três caminhos: o telefone por Wi-Fi, o Mac pela porta serial USB ou o próprio alto-falante da placa. Abaixo: os 44 bytes com os quais cada arquivo WAV começa (para um clipe de 3,2 s a 16.000 Hz)."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Três visualizações. Clique = próximo, clique duplo = a ação no canto inferior esquerdo (braço, próximo, wi-fi), toque longo = rec / stop."
+      }
+    },
+    "steps": [
+      "Mesma fiação que S1. A placa precisa da rede Wi-Fi W1 ​​salva (somente para a página do telefone).",
+      "Grave <code>sound-lab-s4</code>. <b>Ponto de verificação 1:</b> DESLIGADO na visualização do gravador e <code>page: http://bench.local</code> quando o Wi-Fi entrar.",
+      "<code>arm</code>, diga uma frase. <b>Ponto de verificação 2:</b> um clipe; o anúncio precedente âmbar antes de sua primeira palavra.",
+      "Bata palmas uma vez. <b>Ponto de verificação 3:</b> <code>a bang, not a voice: clip 2 dropped</code>.",
+      "Abra a página no seu telefone, cole o <code>token</code>. <b>Ponto de verificação 4:</b> seu clipe é reproduzido.",
+      "Feche o monitor, execute <code>tools/sound_pull.py</code>. <b>Ponto de verificação 5:</b> um .wav no seu Mac."
+    ],
+    "note": "A privacidade é incorporada, não opcional: a gravação sempre mostra na placa (REC, ponto vermelho, LED vermelho) quem a inicia; toda rota de áudio na página precisa do token de administrador; os clipes ficam apenas na RAM e desaparecem na reinicialização. O som será fino e sibilante: os clipes são normalizados (feitos até 64 vezes mais alto) na saída, e isso aumenta o chiado junto com a voz. Este módulo é primeiro um sensor de volume e depois um microfone."
+  },
+  "S5": {
+    "title": "Espectro",
+    "heading": "Veja quais frequências estão em um som",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span><span class=\"opt\">MAX98357A + alto-falante (opcional)</span></span>Nosso próprio FFT (sem biblioteca) roda nos mais novos 512 samples cerca de 25 vezes por segundo: barras de 100 Hz a 8 kHz, uma cascata de rolagem, um afinador que nomeia a nota que você assobia ou hum, e um jogo que você dirige com o tom do seu apito. Com o alto-falante, a placa se verifica: <code>ref</code> toca uma nota de referência para o afinador, <code>sweep</code> sobe de 100 Hz a 8 kHz nas barras.",
+    "goalLine": "Encontre a frequência do seu apito, veja por que as caixas mais finas são mais lentas e marque pontos no jogo de direção.",
+    "goalCheck": [
+      "A visualização de <b>barras</b> mostra uma única barra alta quando você assobia e muitas barras baixas quando você fala.",
+      "O <b>afinador</b> nomeia sua nota e a agulha fica azul-petróleo dentro de ±5 centavos.",
+      "<code>fft 1024</code> e <code>fft 256</code>: você pode dizer o que mudou (Hz por bin, quão rápido ele reage).",
+      "<b>dirigir</b>: você acertou pelo menos 3 alvos."
+    ],
+    "learn": [
+      "Caixas FFT",
+      "Janela Hann e vazamento",
+      "Nyquist (8kHz)",
+      "resolução versus velocidade",
+      "frequência de registro",
+      "notas e centavos",
+      "tons de referência",
+      "varredura de log"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S5 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S5 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "A visualização das <b>barras</b>: uma barra alta para um apito (1-3 kHz), mais baixa e mais larga para um zumbido.",
+        "see": "<code>loudest 1.76 kHz (A6)</code> na parte superior; à direita: <code>N 512 - 31 Hz/bin - … us</code>.",
+        "fix": "Nada se move: assobie na largura de uma mão (sem amplificador no módulo)."
+      },
+      "2": {
+        "does": "Imprime as 5 frequências mais fortes com suas notas.",
+        "see": "<code>   1765.6 Hz   -31.2 dBFS  A6   +2 cents</code>…",
+        "fix": ""
+      },
+      "3": {
+        "does": "O dobro de amostras: intervalos de 15,6 Hz entre si, mas cada resposta tem 64 ms. <code>fft 256</code>: compartimentos de 62,5 Hz, 16 ms.",
+        "see": "<code>- FFT 1024: 15.6 Hz per bin, 64 ms window</code>.",
+        "fix": ""
+      },
+      "4": {
+        "does": "Um seno de 1 s no alto-falante: a nota mais próxima do que você assobiou nos últimos 2 s, caso contrário, A4. S5 lê o toque diretamente, então ouve seu próprio tom propositalmente. Clique duas vezes em <b>tuner</b> para fazer o mesmo.",
+        "see": "<code>- reference A4 = 440.0 Hz, 1 s</code>; o sintonizador mostra A4 com a agulha perto de 0.",
+        "fix": "Muitos centavos: o alto-falante e o microfone estão bons; verifique <code>a4</code>."
+      },
+      "5": {
+        "does": "Um tom de 4 s de 100 Hz a 8 kHz em uma escala logarítmica; a tela salta para a cachoeira.",
+        "see": "Uma linha diagonal subindo a cachoeira em declive uniforme: frequência logarítmica, como as barras.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Afina os nomes das notas em A4 = 442 Hz (algumas orquestras fazem isso).",
+        "see": "<code>- A4 = 442.0 Hz</code>; os centavos do sintonizador mudam cerca de 8.",
+        "fix": ""
+      },
+      "7": {
+        "does": "O ponto segue sua altura em uma escala logarítmica (600-2500 Hz); segure-o no anel por 1 s para marcar. O LED RGB assume a cor do ponto.",
+        "see": "<code>+ target 1!</code>, um novo anel em outro lugar.",
+        "fix": "Não consigo chegar ao topo: <code>range 500 2000</code>."
+      },
+      "8": {
+        "does": "O que esta FFT pode e não pode ver.",
+        "see": "Até 8.000 Hz (Nyquist), compartimentos separados por 31,2 Hz, 32 ms por resposta e aviso de falta de amplificador.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Construa um som, veja seu espectro",
+        "intro": "Até três tons mais ruído, os samples na parte superior e os compartimentos da FFT abaixo. Desmarque a janela para ver o vazamento; mude N para trocar caixas afiadas por uma resposta mais lenta."
+      },
+      "1": {
+        "title": "De um apito a uma nota",
+        "intro": "Seis passos, o mesmo que a visualização do sintonizador faz 25 vezes por segundo. Mova o controle deslizante do apito e observe a parábola encontrar a distância entre duas caixas."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Clique = próximo, clique duplo = a ação no canto inferior esquerdo (manter, segurar, picos, alvo), pressionar longamente = segurar."
+      }
+    },
+    "steps": [
+      "Mesma fiação que S1.",
+      "Grave <code>sound-lab-s5</code>. <b>Ponto de verificação 1:</b> os limites impressos na inicialização.",
+      "Assobie uma nota constante em <b>barras</b> e depois em <b>cachoeira</b>. <b>Ponto de verificação 2:</b> uma linha brilhante na cachoeira.",
+      "<b>sintonizador</b>: assobie até que a agulha fique azul-petróleo. <b>Ponto de verificação 3:</b> um nome de nota que você pode repetir.",
+      "<code>fft 256</code>, <code>fft 1024</code>, de volta para <code>fft 512</code>. <b>Ponto de verificação 4:</b> você viu a compensação.",
+      "<b>direção</b>: pontuação 3. <b>Ponto de verificação 5:</b> <code>target 3!</code>."
+    ],
+    "note": "Limites que vale a pena conhecer: a 16.000 amostras por segundo, nada acima de 8 kHz pode ser visto (Nyquist), e sons mais altos são reproduzidos como falsos. Cada banda aprende seu próprio silêncio (um ventilador zumbe baixo, um laptop zumbe alto), então as visualizações mostram dB acima do piso de cada banda. A fala tem muitos harmônicos e nenhum pico claro, e é por isso que o sintonizador deseja clareza ≥ 12 dB: assobio ou zumbido."
+  },
+  "S6": {
+    "title": "Jogos de som",
+    "heading": "Brinque com o que o microfone ouve",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">KY-037 ou INMP441</span><span class=\"opt\">MAX98357A + alto-falante (opcional)</span></span>Três jogos em um microfone, cada um ouvindo apenas enquanto sua visão está na tela. <b>knock</b>: uma fechadura que abre para o seu ritmo secreto, rápido ou lento. <b>pássaro</b>: Clap Bird, cada palmas é uma batida. <b>festa</b>: a placa encontra o ritmo da música e ilumina-o. Com o alto-falante: bips, dings e um crash em Clap Bird, a batida secreta foi reproduzida, uma melodia de desbloqueio.",
+    "goalLine": "Abra a fechadura com sua batida secreta (e falhe com a batida errada), passe 5 tubos em Clap Bird e faça a festa seguir o ritmo de uma música.",
+    "goalCheck": [
+      "<code>knock set</code> + um ritmo guardado em segredo; o mesmo ritmo mais lento ainda abre (LED no GPIO 4, RGB verde por 5 s).",
+      "Um ritmo diferente sacode o cadeado: <code>locked: the rhythm is off</code>.",
+      "Clap Bird: uma pontuação de 5 ou mais e <code>best</code> sobrevive a uma reinicialização.",
+      "<b>party</b> mostra um BPM próximo ao andamento da música."
+    ],
+    "learn": [
+      "ritmo sem tempo",
+      "tolerância",
+      "física do jogo de passo fixo",
+      "latência (início vs palmas)",
+      "detecção de batida",
+      "andamento médio",
+      "um sensor, muitos usos"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S6 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S6 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "O próximo padrão se torna o segredo (2-12 batidas; 1,5 s de silêncio encerra). Salvo em NVS.",
+        "see": "<code>- knock your new secret, then wait 1.5 s</code> e depois <code>+ secret saved: 5 knocks, 1.2 s</code>.",
+        "fix": "<code>a secret needs 2 knocks or more</code>."
+      },
+      "2": {
+        "does": "Cada padrão finalizado é comparado com o segredo.",
+        "see": "<code>+ OPEN (score 92)</code>: a manilha levanta, LED no GPIO 4 e LED RGB verde por 5 s. Errado: <code>x locked: the rhythm is off</code>.",
+        "fix": "Batidas perdidas: bata com firmeza, perto do microfone; <code>knock show</code> imprime ambos os ritmos."
+      },
+      "3": {
+        "does": "Reproduz o segredo como cliques nos horários exatos das batidas (um esp_timer verifica a cada 2 ms).",
+        "see": "<code>- playing the secret: 5 knocks</code> e seu ritmo no alto-falante.",
+        "fix": "<code>sound is off: sound on</code>."
+      },
+      "4": {
+        "does": "Cada lacuna pode estar desviada em 20% do padrão (padrão 12).",
+        "see": "<code>- tolerance 20%</code>.",
+        "fix": ""
+      },
+      "5": {
+        "does": "Clap Bird: uma nova rodada. Uma palma inicia; todas as palmas batem.",
+        "see": "<code>clap to fly!</code>; mais tarde <code>+ new best: 6</code>.",
+        "fix": "Flaps atrasados: palmas tipo knock (curtas e agudas) disparam mais rápido."
+      },
+      "6": {
+        "does": "Sons do jogo desligados no alto-falante (salvos em NVS, namespace <code>games</code>).",
+        "see": "<code>- game sounds off</code>.",
+        "fix": ""
+      },
+      "7": {
+        "does": "Um tique em cada batida. A placa não consegue ouvir por cerca de 200 ms após cada tique (o protetor de eco), então as batidas nessa janela são ignoradas. Desativado por padrão.",
+        "see": "<code>- a tick on every beat (the board can't hear for ~200 ms after it)</code>.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Na <b>festa</b>, cada batida pisca uma cor, emite um anel e acende o LED RGB.",
+        "see": "Um número BPM (por exemplo, 120) após algumas batidas.",
+        "fix": "Muitas batidas: <code>party sens 2.0</code>. Muito poucos: <code>party sens 1.3</code>."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "O matcher do knock lock",
+        "intro": "Bata com o botão (ou espaço). O primeiro padrão torna-se o segredo; os próximos são comparados intervalo por intervalo, cada intervalo como uma parte de todo o padrão, portanto a velocidade não importa. Mova a tolerância."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "Três visualizações. Clique = próximo, clique duplo = a ação no canto inferior esquerdo (knock set, bird, party reset), toque longo = knock show. Nesta prévia, um clique na tela (ou no espaço) é uma palma: Clap Bird é jogável."
+      }
+    },
+    "steps": [
+      "Mesma fiação que S1. Opcional: LED da lição 02 no GPIO 4 como ferrolho da fechadura.",
+      "Grave <code>sound-lab-s6</code>. Ao <b>knock</b>: <code>knock set</code> e bata um ritmo. <b>Ponto de verificação 1:</b> segredo salvo.",
+      "Bata novamente, um pouco mais devagar. <b>Ponto de verificação 2:</b> ABERTO. Depois, um errado: bloqueado.",
+      "Clique para <b>pássaro</b> e bata palmas. <b>Ponto de verificação 3:</b> após 5 tubos.",
+      "Clique para <b>festejar</b> e tocar uma música. <b>Ponto de verificação 4:</b> o BPM se estabiliza."
+    ],
+    "note": "Batidas são palmas no detector (batidas curtas, até 200 ms aqui). A fechadura compara o ritmo, não o volume ou a velocidade, por isso é um brinquedo, não uma segurança: qualquer pessoa que ouvir você bater pode copiá-la. Clap Bird executa sua física em passos fixos de 1/60 s, independentemente da tela, para que o jogo pareça o mesmo em qualquer taxa de quadros; ele bate palmas no início (imediatamente), não no final (160 ms depois)."
+  },
+  "S7": {
+    "title": "Alto-falante",
+    "heading": "Faça a placa tocar: um sintetizador em um alto-falante",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">MAX98357A + alto-falante</span></span>Os números vão por I2S para o <b>MAX98357A</b>, um amplificador classe D: ele liga e desliga totalmente o alto-falante cerca de 300.000 vezes por segundo, e a duração de cada pulso segue o número. O cone é muito lento para seguir, então ele se move com a média: a onda. O S7 faz anotações em cinco timbres, acordes, envelopes, melodias e sons de jogo, e desenha o que você ouve.",
+    "goalLine": "Ouça a diferença entre as cinco ondas, toque um acorde e uma melodia, mude o envelope até que uma nota seja tocada e dispare todos os sons do jogo.",
+    "goalCheck": [
+      "<code>beep</code> e o sinal sonoro de alô saem do alto-falante no <code>vol 20</code>.",
+      "Na <b>onda</b>, o espectro mostra uma linha para seno, harmônicos ímpares para quadrado, tudo para serra.",
+      "<code>adsr 1 300 0 50</code> faz com que o som do <code>note A4 600</code> seja arrancado; <code>adsr 300 80 65 300</code> macio.",
+      "<code>tune korobeiniki</code> toca e o piano rola; <code>fx explosion</code> ronca."
+    ],
+    "learn": [
+      "Saída I2S",
+      "amplificador classe D",
+      "timbre = harmônicos",
+      "alias em 16 kHz",
+      "ADSR versus cliques",
+      "semitons e acordes",
+      "tempo",
+      "som processual",
+      "volume quadrado"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S7 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S7 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Comece silenciosamente: o volume é elevado ao quadrado, 20 = 4% da potência total. Salvo em NVS (padrão 40).",
+        "see": "<code>- volume 20</code>; então <code>beep</code> reproduz 440 Hz.",
+        "fix": "Silencioso: VIN para 5V, DIN para 47, BCLK 39, LRC 38; o alto-falante no terminal."
+      },
+      "2": {
+        "does": "O timbre: senoidal, quadrado, triângulo, serra, ruído (<code>wave next</code> ou clique duplo em <b>onda</b>).",
+        "see": "<code>- wave square</code>; as linhas do espectro em 1, 3, 5… × a nota.",
+        "fix": ""
+      },
+      "3": {
+        "does": "Uma nota (um nome ou Hz) por 600 ms. Um clique duplo em <b>envelope</b> faz o mesmo.",
+        "see": "O ponto percorre a curva ADSR.",
+        "fix": "<code>close to 8 kHz: the limit at 16 kHz</code> acima de 7 kHz."
+      },
+      "4": {
+        "does": "O envelope: ataque ms, decaimento ms, sustentação%, liberação ms (padrão 6 80 65 90). O ataque 0 faz um clique.",
+        "see": "<code>- adsr 1 300 0 50</code>: uma corda dedilhada.",
+        "fix": ""
+      },
+      "5": {
+        "does": "Notas juntas em um alto-falante de uma só voz: a placa as adiciona em um buffer (30 s em PSRAM).",
+        "see": "<code>- Am = A4 C5 E5</code>; três teclas acendem nas <b>teclas</b>.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Notas uma após a outra em <code>bpm</code> (padrão 120): /4 quarto, /8 oitavo, r descanso, . pontilhado.",
+        "see": "As teclas acendem por sua vez.",
+        "fix": ""
+      },
+      "7": {
+        "does": "brilho ode feliz arpejo de escala korobeiniki. Clique duas vezes em <b>músicas</b> para reproduzir a escolhida; pressione e segure para escolher o próximo.",
+        "see": "O rolo do piano passa pelo indicador de reprodução âmbar.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Sons do jogo a partir de receitas: varreduras, ruído, filtro de fechamento.",
+        "see": "Toda a forma de onda em <b>fx</b>, um playhead cruzando-a.",
+        "fix": ""
+      },
+      "9": {
+        "does": "Silêncio.",
+        "see": "As ondas no cabeçalho param.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Dos números a um cone em movimento",
+        "intro": "O que acontece com uma amostra depois que a placa a calcula, por que o botão de volume está quadrado e a proteção de eco que impede o microfone de ouvir o alto-falante como palmas."
+      },
+      "1": {
+        "title": "Um sintetizador para brincar",
+        "intro": "As mesmas ondas e envelope da prancha. Escolha uma onda, pressione uma tecla para ouvi-la neste navegador (silenciosamente; nada será reproduzido até que você pressione) e arraste as alças do envelope. As barras vermelhas são harmônicos que a placa não consegue produzir em 16 kHz: elas se dobram como notas erradas."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Cinco visualizações. Clique = próximo, clique duas vezes = a ação no canto inferior esquerdo. Teclas: toque longo = próximo acorde. Músicas e efeitos: um toque longo seleciona o próximo. Em outros lugares, um toque longo interrompe o som."
+      }
+    },
+    "steps": [
+      "Conecte o MAX98357A: VIN → 5V, GND, BCLK → 39, LRC → 38, DIN → 47; o alto-falante em seu terminal de parafuso (vermelho para +). GAIN e SD permanecem desconectados. Não é necessário microfone.",
+      "Grave <code>sound-lab-s7</code>. <b>Ponto de verificação 1:</b> o sinal sonoro de olá e o <code>start quiet: vol 20, then raise it</code>.",
+      "<code>vol 20</code>, depois <code>wave next</code> cinco vezes com <code>note A4</code>. <b>Ponto de verificação 2:</b> cinco timbres, cinco espectros.",
+      "<code>adsr 1 300 0 50</code>, <code>note A4 600</code>; então <code>adsr 0 0 100 0</code>. <b>Ponto de verificação 3:</b> você ouve o clique que o envelope remove.",
+      "<code>chord Am</code>, <code>tune ode</code>, <code>fx coin</code>. <b>Ponto de verificação 4:</b> todos os três jogam."
+    ],
+    "note": "Um alto-falante, um stream: acordes e melodias são renderizados primeiro na PSRAM (até 30 s) e depois reproduzidos. A 16.000 amostras por segundo, nada acima de 8 kHz existe, então os harmônicos agudos de um quadrado ou serra se dobram novamente como frequências erradas: uma leve granulação nas notas altas, o limite honesto de um sintetizador simples. Todos os outros laboratórios de som usam o mesmo alto-falante para seus sinos, e o protetor de eco mantém seus detectores surdos enquanto toca."
+  },
+  "S8": {
+    "title": "Efeitos de voz",
+    "heading": "Um papagaio que repete você e uma voz de robô viva",
+    "goal": "<span class=\"snd-parts\"><span class=\"need\">INMP441</span><span class=\"need\">MAX98357A + alto-falante</span></span>Entrada de microfone, saída de alto-falante. Diga alguma coisa e o papagaio responderá: normal, como um <b>esquilo</b> (1,5× mais rápido), um <b>gigante</b> (0,7×), um <b>robô</b> (modulador de anel + crunch de 6 bits), com um <b>eco</b> ou <b>reverso</b>. Depois, efeitos ao vivo: um eco com o qual você fala, uma voz de robô. O papagaio é ativado por voz como o S4 (12 dB, 0,3 s de pré-rolagem, 0,7 s de espera, 6 s no máximo) e nunca se ouve.",
+    "goalLine": "Faça o papagaio repetir você em três vozes, fale através do eco ao vivo sem uivar e explique por que um esquilo fala rápido.",
+    "goalCheck": [
+      "Você disse uma palavra e o papagaio respondeu com voz de esquilo; <code>fx giant</code> + <code>again</code> respondeu profunda e lentamente.",
+      "Visualização de <b>eco</b>: <code>echo on</code>, um aplauso volta como repetições esmaecidas, latência de cerca de 60-80 ms.",
+      "Você provocou (e o guarda parou) um uivo apontando o alto-falante para o microfone: <code>Howl! Move the speaker away or turn it down</code>."
+    ],
+    "learn": [
+      "reamostragem = pitch + velocidade",
+      "modulação em anel f±c",
+      "bitcrush",
+      "atraso + feedback",
+      "ganho de loop <1",
+      "detecção de uivo",
+      "orçamento de latência",
+      "guarda de eco"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "MICS +"
+      },
+      "2": {
+        "role": "AO"
+      },
+      "3": {
+        "role": "BLK"
+      },
+      "4": {
+        "role": "RES"
+      },
+      "5": {
+        "role": "DC"
+      },
+      "6": {
+        "role": "CS"
+      },
+      "7": {
+        "role": "SDA"
+      },
+      "8": {
+        "role": "SCL"
+      },
+      "9": {
+        "role": "AMP VIN"
+      },
+      "10": {
+        "role": "GND"
+      },
+      "11": {
+        "role": "BTN"
+      },
+      "12": {
+        "role": "MICS G"
+      },
+      "13": {
+        "role": "SD"
+      },
+      "14": {
+        "role": "WS"
+      },
+      "15": {
+        "role": "SCK"
+      },
+      "16": {
+        "role": "BCLK"
+      },
+      "17": {
+        "role": "LRC"
+      },
+      "18": {
+        "role": "BOOT"
+      },
+      "19": {
+        "role": "DIN"
+      },
+      "20": {
+        "role": "DO"
+      },
+      "21": {
+        "role": "AMP G"
+      }
+    },
+    "wiring": {
+      "title": "Fiação: os microfones e o alto-falante (fie o que o laboratório precisa; a tela fica como na lição 03)",
+      "head": [
+        "Pino do módulo",
+        "ESP32-S3",
+        "Notas"
+      ],
+      "rows": [
+        [
+          "KY-037+·G",
+          "3V3",
+          "O microfone analógico. + no segundo pino 3V3 (a tela possui o primeiro), G no GND. <b>Nunca 5 V</b>: AO e DO oscilam até a alimentação do módulo, e os pinos do ESP32-S3 consomem no máximo 3,3 V."
+        ],
+        [
+          "KY-037 AO",
+          "GPIO 6",
+          "Saída analógica: a voltagem do microfone. GPIO 6 é o canal 5 do ADC1: o ADC1 continua funcionando enquanto o Wi-Fi está ligado, o ADC2 não."
+        ],
+        [
+          "KY-037 DO",
+          "GPIO 21",
+          "Saída digital: o comparador LM393 diz alto quando o som é mais alto do que a configuração do trim pot azul."
+        ],
+        [
+          "INMP441 VDD · GND",
+          "3V3",
+          "O microfone digital (I2S). VDD em 3V3 (compartilha o trilho da placa de ensaio com o KY-037), GND em GND. Somente 3,3 V."
+        ],
+        [
+          "INMP441 L/R",
+          "GND",
+          "Baixo = fala no slot esquerdo, aquele que a placa lê."
+        ],
+        [
+          "INMP441 SCK",
+          "GPIO 40",
+          "O relógio de bits. O ESP32 aciona: 16.000 × 64 = 1,024 MHz."
+        ],
+        [
+          "INMP441 WS",
+          "GPIO 41",
+          "Seleção de palavras: slot esquerdo/slot direito, vira a cada 32 tiques do relógio."
+        ],
+        [
+          "INMP441 SD",
+          "GPIO 42",
+          "Os dados, o bit mais significativo primeiro. Puxado para baixo, então um microfone perdido é lido como zeros."
+        ],
+        [
+          "MAX98357A VIN · GND",
+          "5V",
+          "O amplificador de alto-falante. 5V dá mais (cerca de 3 W em 4 Ω); 3V3 funciona, mais silencioso."
+        ],
+        [
+          "MAX98357A BCLK",
+          "GPIO 39",
+          "Bit clock da segunda porta I2S (I2S1; o microfone usa I2S0, então ambos funcionam ao mesmo tempo)."
+        ],
+        [
+          "MAX98357A LRC",
+          "GPIO 38",
+          "Seleção de palavras (esquerda/direita)."
+        ],
+        [
+          "MAX98357A DIN",
+          "GPIO 47",
+          "As amostras, 16 bits."
+        ],
+        [
+          "GANHO MAX98357A · SD",
+          "nada",
+          "Deixe ambos desconectados: ganho de 9 dB e toca (esquerda + direita) / 2."
+        ],
+        [
+          "alto-falante (4 Ω, 3 W)",
+          "amplificador + / −",
+          "No terminal de parafuso do amplificador: os dois fios do terminal JST-PH2.0, vermelho para +."
+        ],
+        [
+          "tela (8 fios)",
+          "como lição 03",
+          "Inalterado. O botão no GPIO 5 é opcional: ele faz o que o BOOT faz."
+        ]
+      ]
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório S8 e grava-o na placa, depois abre o monitor com <code>uv run pio device monitor</code>.",
+        "see": "<code>Listening for an INMP441 on the I2S pins...</code>, <code>Microphone: INMP441 (I2S, digital) (mic setting: auto)</code> (ou KY-037), depois <code>Sound lab S8 …</code>, a lista de comandos e um alô de três notas do alto-falante. Fique quieto por meio segundo: <code>- learning the quiet...</code>",
+        "fix": "Microfone errado escolhido: <code>mic inmp441</code> ou <code>mic ky037</code> (salvo, reinicia). Não, olá: o alto-falante é opcional; verifique VIN e DIN. “Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Mantenha o volume baixo: o microfone ouve o alto-falante.",
+        "see": "<code>- volume 25</code>.",
+        "fix": "Com o KY-037: <code>KY-037: it works, but an INMP441 sounds much clearer</code>."
+      },
+      "2": {
+        "does": "Mais alto que 12 dB acima do silêncio inicia uma gravação com 0,3 s de antes; 0,7 s de silêncio encerram tudo; então ele reproduz através da voz.",
+        "see": "A bolha: <code>I'm listening...</code>, REC, depois <code>Squawk!</code> com o bico em movimento; <code>+ chipmunk, 1.4 s, x9 louder</code>.",
+        "fix": "<code>too short: a bang, not a word</code>: fale um pouco mais. Nunca inicia: <code>trigger 8</code>."
+      },
+      "3": {
+        "does": "A voz do papagaio: robô gigante esquilo normal ecoa reverso. Clique duas vezes em <b>papagaio</b>.",
+        "see": "<code>- voice: robot (ring modulator + bitcrush)</code>.",
+        "fix": ""
+      },
+      "4": {
+        "does": "Diz a última gravação novamente com a voz atual (clique duas vezes em <b>escopo</b>).",
+        "see": "As mesmas palavras, outra voz.",
+        "fix": "<code>nothing recorded yet: say something first</code>."
+      },
+      "5": {
+        "does": "Ao vivo: microfone → linha de atraso → alto-falante. <code>delay 120</code> (20-500 ms), <code>feedback 60</code> (0-70%). Precisa do microfone em 16.000 Hz.",
+        "see": "<code>! live echo: speaker away from the mic, volume low</code>; os toques de uma palma na visualização <b>eco</b> e uma latência de aproximadamente 60-80 ms.",
+        "fix": "Um uivo: o guarda para com um Não baixo. Afaste o alto-falante, abaixe <code>vol</code> ou <code>feedback</code>."
+      },
+      "6": {
+        "does": "Ao vivo: sua voz × um seno lento (<code>carrier 50</code>, 10-300 Hz) + crunch. Cada frequência f torna-se f − c e f + c.",
+        "see": "A boca do robô se ilumina com o que sai. <code>carrier 200</code> soa como um sino.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "O papagaio, no seu navegador",
+        "intro": "Os mesmos efeitos de fx.h, nesta página. Um exemplo de voz é carregado; gravar a sua própria gravação é opcional e só começa quando você pressiona o botão (3 s, indicador vermelho enquanto grava, nada sai da página)."
+      },
+      "1": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Clique = próximo, clique duplo = a ação no canto inferior esquerdo (fx próximo, eco, robô, novamente), toque longo = gravar manualmente / parar."
+      }
+    },
+    "steps": [
+      "Conecte o INMP441 (VDD 3V3, GND, L/R → GND, SCK 40, WS 41, SD 42) e o alto-falante MAX98357A + como em S7. Aponte o alto-falante para longe do microfone.",
+      "Grave <code>sound-lab-s8</code>, <code>vol 25</code>. <b>Ponto de verificação 1:</b> <code>Microphone: INMP441</code> e o papagaio dizem “Diga alguma coisa!”.",
+      "Diga uma frase curta. <b>Ponto de verificação 2:</b> o esquilo responde.",
+      "<code>fx giant</code>, <code>again</code>; <code>fx reverse</code>, <code>again</code>. <b>Ponto de verificação 3:</b> você pode dizer por que o gigante é lento.",
+      "<code>echo on</code>, palmas. <b>Ponto de verificação 4:</b> repetições de desvanecimento; <code>echo off</code>.",
+      "<code>robot on</code>, fale. <b>Ponto de verificação 5:</b> uma voz de robô; <code>robot off</code>."
+    ],
+    "note": "Alterar a velocidade de uma gravação altera simultaneamente o tom e a duração: é por isso que o esquilo fala rápido. Manter a velocidade enquanto muda o tom requer muito mais DSP (grãos ou um vocoder de fase). Feedback: se o que o microfone ouve voltar mais alto do que saiu (ganho de loop acima de 1), ele gira e gira: o uivo. A proteção corta o efeito ao vivo quando o nível continua subindo (9 dB em 300 ms) ou permanece acima de -12 dBFS. Latência = um quadro de tela de processamento + a fila do locutor + seu bloco DMA de 16 ms."
+  }
+}

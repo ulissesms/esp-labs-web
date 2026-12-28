@@ -1,0 +1,89 @@
+{
+  "00": {
+    "title": "Configuração",
+    "heading": "Conecte e encontre a placa",
+    "goal": "Faça o conjunto de ferramentas se comunicar com o chip: um cabo de dados, a porta USB certa e o nome da porta serial no seu Mac.",
+    "learn": [
+      "Cabo USB-C de dados vs cabo de carga",
+      "Porta COM vs USB nativa",
+      "portas seriais",
+      "modo de inicialização"
+    ],
+    "steps": [
+      "Conecte um cabo USB-C de <b>dados</b> na porta identificada como <code>COM</code> (ou <code>UART</code>).",
+      "Verifique se um LED vermelho de energia acende.",
+      "Execute o comando acima. Uma nova <code>/dev/cu.usbmodem…</code> ou <code>/dev/cu.wchusbserial…</code> deve aparecer.",
+      "Diga ao Claude o nome da porta e se a sua placa tem uma ou duas portas USB."
+    ],
+    "note": "O gravador diz “Falha ao conectar”? Segure BOOT, toque em RST, solte BOOT e grave novamente."
+  },
+  "01": {
+    "title": "Olá",
+    "heading": "Conheça a placa",
+    "goal": "Grave seu primeiro programa. Ele imprime o cartão de identidade do chip e faz o LED RGB da placa percorrer um arco-íris.",
+    "learn": [
+      "setup() e loop()",
+      "Registro serial",
+      "millis()",
+      "LED RGB WS2812"
+    ],
+    "pins": {
+      "0": {
+        "role": "RGB"
+      }
+    },
+    "steps": [
+      "Nada para ligar. Mantenha o cabo na porta <code>COM</code>.",
+      "Execute o comando. Aguarde <code>Hard resetting via RTS pin…</code>.",
+      "Leia o cartão de identidade: o flash deve indicar <b>16 MB</b>, a PSRAM cerca de <b>8 MB</b>.",
+      "Observe o LED RGB ao lado do chip percorrer as cores.",
+      "Pressione <code>Ctrl+C</code> para sair do monitor."
+    ],
+    "note": "Sem cor no LED? Algumas placas o conectam ao GPIO 38. Altere PIN_RGB em kit/include/pins.h."
+  },
+  "02": {
+    "title": "Primeiro circuito",
+    "heading": "Um LED na placa de ensaio",
+    "goal": "Monte seu primeiro circuito e controle-o digitando comandos. O LED continua animando enquanto a placa escuta.",
+    "learn": [
+      "linhas da placa de ensaio",
+      "resistores",
+      "brilho por PWM",
+      "máquinas de estado"
+    ],
+    "pins": {
+      "0": {
+        "role": "LED +"
+      },
+      "1": {
+        "role": "LED −"
+      }
+    },
+    "wiring": {
+      "rows": [
+        [
+          "GPIO 4",
+          "resistor de 220–330 Ω",
+          "primeira perna"
+        ],
+        [
+          "resistor",
+          "perna longa do LED (+)",
+          "outra perna, na mesma linha"
+        ],
+        [
+          "perna curta do LED (−)",
+          "GND",
+          "trilho azul ou pino GND"
+        ]
+      ]
+    },
+    "steps": [
+      "Desconecte o USB antes de fazer as ligações. Encaixe a placa sobre o canal central da placa de ensaio.",
+      "Ligue GPIO 4 → resistor → perna longa do LED. Perna curta do LED → GND.",
+      "Conecte novamente e execute o comando. O LED começa a pulsar suavemente.",
+      "Digite <code>blink 200</code>, <code>sos</code>, <code>level 30</code>, <code>on</code>, <code>off</code>."
+    ],
+    "note": "Ainda não tem um resistor? O código configura o acionamento mais fraco do pino (cerca de 5 mA) como proteção. Mesmo assim, adicione um em breve."
+  }
+}

@@ -5,6 +5,7 @@ import { lessonPart, TRACK_PART } from "@/content/icons";
 import { TRACKS } from "@/content/tracks";
 import type { LessonEntry, TrackId } from "@/domain/lesson";
 import { neighbours } from "@/domain/progress";
+import { useTrackText } from "@/features/navigation/use-track-text";
 import { goToSection } from "@/lib/active-section";
 import { Icon } from "@/ui/Icon";
 import { PartIcon } from "@/ui/parts/PartIcon";
@@ -21,6 +22,7 @@ export function NextUp({
   trackId: TrackId;
 }) {
   const { t } = useTranslation("lesson");
+  const trackText = useTrackText();
   const { prev, next } = neighbours(lessons, currentId);
   const at = TRACKS.findIndex((t) => t.id === trackId);
   const nextTrack = TRACKS.slice(at + 1).find((t) => !t.planned);
@@ -44,7 +46,7 @@ export function NextUp({
         >
           <PartIcon name={TRACK_PART[nextTrack.id]} size={64} className={styles.part} />
           <span className={styles.kicker}>{t("next.theme")}</span>
-          <span className={styles.title}>{nextTrack.title}</span>
+          <span className={styles.title}>{trackText(nextTrack).title}</span>
           <Icon name="arrow" size={22} />
         </Link>
       ) : (

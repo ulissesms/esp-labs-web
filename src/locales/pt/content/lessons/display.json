@@ -1,0 +1,241 @@
+{
+  "03": {
+    "title": "Exibição",
+    "heading": "A tela IPS de 1,9″",
+    "goal": "Conduza o display ST7789 por SPI. Desenhe cada quadro na PSRAM e envie-o de uma só vez para que nada pisque.",
+    "learn": [
+      "Barramento SPI",
+      "Cor RGB565",
+      "buffer de quadros",
+      "PSRAM"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      }
+    },
+    "wiring": {
+      "head": [
+        "Pino de exibição",
+        "ESP32-S3",
+        "Função"
+      ],
+      "rows": [
+        [
+          "GND",
+          "GND",
+          "terra (pino inferior esquerdo)"
+        ],
+        [
+          "VCC",
+          "3V3",
+          "alimentação (pino superior esquerdo)"
+        ],
+        [
+          "SCL",
+          "GPIO 12",
+          "Relógio SPI"
+        ],
+        [
+          "SDA",
+          "GPIO 11",
+          "Dados SPI (MOSI)"
+        ],
+        [
+          "RES",
+          "GPIO 8",
+          "redefinir"
+        ],
+        [
+          "DC",
+          "GPIO 9",
+          "dados / comando"
+        ],
+        [
+          "CS",
+          "GPIO 10",
+          "seleção de fichas"
+        ],
+        [
+          "BLK",
+          "GPIO 7",
+          "luz de fundo"
+        ]
+      ]
+    },
+    "panels": {
+      "0": {
+        "title": "Como a tela está conectada"
+      }
+    },
+    "steps": [
+      "Desconecte o USB. Conecte os 8 pinos do display conforme mostrado na tabela (jumpers fêmea-macho).",
+      "Verifique novamente se o VCC vai para <b>3V3</b>, não para 5V.",
+      "Execute o comando. Você deverá ver barras vermelhas, verdes e azuis por 2,5 s.",
+      "Depois, o escopo da bancada: uma onda senoidal móvel, tempo de atividade e quadros por segundo.",
+      "Diga a Claude o fps do monitor e qualquer coisa que pareça errada."
+    ],
+    "note": "Tudo branco ou preto? Verifique BLK e RES. Cores invertidas? Mudamos inverterDisplay. Lixo? Reduza o SPI para 20 MHz."
+  },
+  "03b": {
+    "title": "Vitrine",
+    "heading": "Empurre a tela ainda mais",
+    "variants": {
+      "boot": {
+        "label": "Variação 1 · Botão BOOT",
+        "short": "nada para ligar",
+        "goal": "Mesma fiação da lição 03. Quatro cenas mostram o que o S3 pode desenhar: 3D em tempo real, efeitos por pixel, partículas e um painel ao vivo do seu chip. O botão BOOT integrado alterna cenas.",
+        "learn": [
+          "Projeção 3D",
+          "tabelas de pesquisa",
+          "sistemas de partículas",
+          "RAM interna vs PSRAM",
+          "medindo"
+        ],
+        "pins": {
+          "0": {
+            "role": "VCC"
+          },
+          "1": {
+            "role": "BLK"
+          },
+          "2": {
+            "role": "RES"
+          },
+          "3": {
+            "role": "DC"
+          },
+          "4": {
+            "role": "CS"
+          },
+          "5": {
+            "role": "SDA"
+          },
+          "6": {
+            "role": "SCL"
+          },
+          "7": {
+            "role": "GND"
+          },
+          "8": {
+            "role": "BOOT"
+          }
+        },
+        "steps": [
+          "Mantenha o display conectado exatamente como na lição 03. Nada de novo para conectar.",
+          "Grave com o comando acima (ou diga a Claude “vá” e ele será executado para você).",
+          "Observe o toro 3D e pressione <b>BOOT</b> para percorrer o Plasma, o Fireworks e o Dashboard.",
+          "Pressione BOOT longamente (0,6 s) para interromper ou reiniciar o ciclo automático de 12 segundos.",
+          "Abra <code>uv run pio device monitor</code> e digite <code>scene 2</code>, <code>hud</code>, <code>auto off</code>.",
+          "Anote fps, desenhe ms e envie ms para cada cena e conte para Claude. Eles alimentam a lição de velocidade."
+        ],
+        "note": "BOOT só importa na inicialização. Não segure enquanto pressiona RST ou conecta, ou o chip aguarda no modo flash. Se isso acontecer, basta pressionar RST."
+      },
+      "button": {
+        "label": "Variação 2 · Botão",
+        "short": "2 fios extras no GPIO 5",
+        "goal": "As mesmas quatro cenas, agora acionadas por seu próprio botão no GPIO 5: clique, clique duplo, toque longo. A tela é uma saída de 8 fios; o botão é uma entrada em 2. Esta variação mostra os dois juntos.",
+        "learn": [
+          "entradas versus saídas",
+          "resistores de pull-up",
+          "interrompe",
+          "desequilibrando",
+          "gestos"
+        ],
+        "pins": {
+          "0": {
+            "role": "VCC"
+          },
+          "1": {
+            "role": "BLK"
+          },
+          "2": {
+            "role": "RES"
+          },
+          "3": {
+            "role": "DC"
+          },
+          "4": {
+            "role": "CS"
+          },
+          "5": {
+            "role": "SDA"
+          },
+          "6": {
+            "role": "SCL"
+          },
+          "7": {
+            "role": "GND"
+          },
+          "8": {
+            "role": "BTN"
+          },
+          "9": {
+            "role": "BOOT"
+          }
+        },
+        "wiring": {
+          "title": "Fiação do botão (os 2 novos fios)",
+          "head": [
+            "De",
+            "Para",
+            "Onde"
+          ],
+          "rows": [
+            [
+              "botão perna A (qualquer canto)",
+              "GPIO 5",
+              "placa de expansão: o soquete identificado como 5 (4 e 5 ficam lado a lado, verifique a etiqueta). Placa em uma placa de ensaio: um furo livre no pino 5 linha"
+            ],
+            [
+              "perna de botão D (diagonal a A)",
+              "GND",
+              "qualquer tomada ou terminal GND"
+            ]
+          ]
+        },
+        "panels": {
+          "0": {
+            "title": "Fiação no ESP32: tela + botão"
+          },
+          "1": {
+            "title": "Tela vs botão"
+          },
+          "2": {
+            "title": "Como o botão está conectado"
+          }
+        },
+        "steps": [
+          "Desconecte o USB. Mantenha o display conectado exatamente como na lição 03.",
+          "Pressione o botão na placa de ensaio para que ele fique na abertura central, longe da placa.",
+          "Faça um jumper da perna A para o <b>pino 5</b> do ESP32. Em uma placa de expansão com soquete rotulado como 5, passe dois fios BLK do monitor em 7. Faça um jumper da perna <b>diagonal</b> D para qualquer <b>GND</b>. Os orifícios da placa de ensaio não estão conectados ao ESP32, portanto, ambos os fios devem terminar nos próprios soquetes do ESP32.",
+          "Conecte e atualize com o comando acima (ou diga a Claude “vá”).",
+          "Pressione o botão: <b>clique</b> = próxima cena, <b>clique duplo</b> = anterior, <b>pressione longamente</b> = ligar/desligar o ciclo automático. BOOT faz o mesmo.",
+          "Abrir <code>uv run pio device monitor</code>: cada clique registra quantos contatos foram rejeitados."
+        ],
+        "note": "Nunca reage? Verifique se o fio de sinal realmente termina em 5, não em seu vizinho 4, e se ambos os fios terminam no ESP32, e não nos orifícios da placa de ensaio. Sempre “pressionado”? Use pernas diagonalmente opostas."
+      }
+    }
+  }
+}

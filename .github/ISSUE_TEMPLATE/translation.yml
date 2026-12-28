@@ -23,6 +23,7 @@ body:
         - 日本語
         - العربية
         - فارسی
+        - Português (Brasil)
         - English (the source text)
         - A new language (name it below)
     validations:

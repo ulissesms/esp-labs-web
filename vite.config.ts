@@ -113,8 +113,20 @@ export default defineConfig(({ mode }) => ({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
-    // Route tests render whole pages and their lazy chunks; a cold run transforms them first.
-    testTimeout: 15_000,
+    // vite-plugin-pwa serves this virtual module in dev/build; tests use a service-worker-free stub.
+    alias: {
+      "virtual:pwa-register/react": fileURLToPath(
+        new URL("./src/test/pwa-register.ts", import.meta.url),
+      ),
+    },
+    // vmThreads builds jsdom once per worker instead of once per test file (the default forks
+    // pool rebuilt it 72 times, dominating a full run and starving route tests on slow machines).
+    // Half the cores keeps the test workers from starving each other's lazy route transforms.
+    pool: "vmThreads",
+    maxWorkers: "50%",
+    // Route tests render whole pages and their lazy chunks; a cold run on a busy machine can
+    // spend many seconds transforming and mounting before the first assertion runs.
+    testTimeout: 60_000,
     css: { modules: { classNameStrategy: "non-scoped" } },
   },
 }));

@@ -1,0 +1,125 @@
+{
+  "sections": {
+    "goal": {
+      "title": "Objetivo",
+      "short": "Objetivo"
+    },
+    "explain": {
+      "short": "Como funciona",
+      "shortNumbered": "Como {{number}}"
+    },
+    "wiring": {
+      "title": "Ligação",
+      "short": "Ligar"
+    },
+    "commands": {
+      "title": "Comandos, em ordem",
+      "short": "Comandos"
+    },
+    "steps": {
+      "title": "Passos",
+      "short": "Passos"
+    },
+    "preview": {
+      "title": "Prévia: o que você deve ver",
+      "short": "Prévia"
+    },
+    "board": {
+      "short": "Pinagem"
+    }
+  },
+  "nav": {
+    "label": "Nesta página"
+  },
+  "header": {
+    "lessonId": "Lição {{id}}",
+    "eyebrow": "{{track}} · lição {{index}} de {{total}}",
+    "goal": "Objetivo",
+    "doneWhen": "Você termina quando",
+    "onBoard": "Na placa",
+    "learn": "Você vai aprender",
+    "allTicked": "Todos os passos marcados",
+    "ticked_one": "{{ticked}} de {{count}} passo marcado",
+    "ticked_many": "{{ticked}} de {{count}} passos marcados",
+    "ticked_other": "{{ticked}} de {{count}} passos marcados"
+  },
+  "pins": {
+    "label": "Na placa",
+    "usb": "Porta COM"
+  },
+  "commands": {
+    "intro": "Digite estes comandos no monitor serial (<code>uv run pio device monitor</code>), a menos que a etiqueta cinza diga outra coisa. A etiqueta colorida diz o que deve estar perto da placa durante a execução.",
+    "does": "Faz",
+    "see": "Você deve ver",
+    "fix": "Se não",
+    "place": {
+      "mac": "Terminal do Mac",
+      "button": "botão de pressão / BOOT",
+      "hands": "com as mãos",
+      "app": "no app",
+      "phone": "no celular",
+      "serial": "monitor serial"
+    },
+    "state": {
+      "off": "cartão longe",
+      "any": "cartão: não importa",
+      "on": "cartão no leitor",
+      "both": "cartão + chaveiro juntos",
+      "still": "cartão encostado, parado",
+      "move": "cartão encostado, depois mova",
+      "bnone": "não precisa de celular",
+      "bscan": "celular: app de scanner aberto",
+      "bconn": "celular conectado",
+      "bpair": "celular pareado",
+      "bhost": "pareado como teclado/MIDI",
+      "bperiph": "seu teclado/mouse ligado",
+      "squiet": "sala em silêncio",
+      "ssound": "faça algum barulho",
+      "sany": "som: não importa",
+      "smusic": "música perto do microfone"
+    }
+  },
+  "steps": {
+    "complete": "Todos os passos marcados: esta lição está concluída. Agora ela conta como funcionando na sua placa.",
+    "status_one": "{{ticked}} de {{count}} marcado. As marcações são salvas neste navegador.",
+    "status_many": "{{ticked}} de {{count}} marcados. As marcações são salvas neste navegador.",
+    "status_other": "{{ticked}} de {{count}} marcados. As marcações são salvas neste navegador."
+  },
+  "wiring": {
+    "from": "De",
+    "to": "Para",
+    "notes": "Notas"
+  },
+  "variants": {
+    "label": "Variações"
+  },
+  "source": {
+    "title": "Abrir o código deste laboratório no GitHub",
+    "newTab": " (abre em uma nova aba)"
+  },
+  "tabs": {
+    "label": "Vistas da lição",
+    "lab": "Fazer o laboratório",
+    "labSub": "ligar · gravar · verificar",
+    "code": "Ler o código",
+    "stopsRead_one": "{{count}} parada lida",
+    "stopsRead_many": "{{count}} paradas lidas",
+    "stopsRead_other": "{{count}} paradas lidas",
+    "codeSub_one": "{{count}} arquivo · {{lines}} linhas · tour guiado",
+    "codeSub_many": "{{count}} arquivos · {{lines}} linhas · tour guiado",
+    "codeSub_other": "{{count}} arquivos · {{lines}} linhas · tour guiado",
+    "codeSubEmpty": "tour guiado · toque em qualquer linha"
+  },
+  "next": {
+    "label": "Próxima",
+    "lesson": "Próxima lição",
+    "theme": "Fim deste tema · próximo tema",
+    "last": "Essa foi a última lição",
+    "map": "Voltar ao mapa dos laboratórios",
+    "allLabs": "Todos os laboratórios",
+    "top": "Voltar ao topo"
+  },
+  "widget": {
+    "loading": "Carregando…"
+  }
+}

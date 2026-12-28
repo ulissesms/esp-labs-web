@@ -1,23 +1,40 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { QueryClient } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // End to end through the real router, loaders and query client (only the network is faked).
 // The first render waits for lazily loaded chunks, which a cold transform can make slow.
-const LOAD = { timeout: 5000 };
+const LOAD = { timeout: 20_000 };
+
+let activeClient: QueryClient | undefined;
 
 // resetModules gives each test a fresh i18n instance: load its catalogues like main.tsx does.
 async function loadApp() {
   await (await import("@/i18n/i18n")).initI18n();
+  activeClient = (await import("./query-client")).queryClient;
   return (await import("./App")).App;
 }
 describe("App", () => {
+  afterEach(async () => {
+    // Background track queries (useTracks) may still be resolving when a test ends; cancel them
+    // so they cannot log from a torn-down vmThreads context.
+    await activeClient?.cancelQueries();
+    activeClient = undefined;
+  });
+
   beforeEach(() => {
     localStorage.clear();
     vi.resetModules();
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response(JSON.stringify({ overview: [], facts: [], entries: [] }))),
+      vi.fn(async (input: string | URL | Request) => {
+        const url = String(input instanceof Request ? input.url : input);
+        const body = url.endsWith("/firmware/index.json")
+          ? { envs: [] }
+          : { env: "none", about: "", files: [] };
+        return new Response(JSON.stringify(body));
+      }),
     );
     vi.stubGlobal(
       "IntersectionObserver",
@@ -59,6 +76,16 @@ describe("App", () => {
     expect(screen.getByRole("link", { name: /Continue the lab/ }).getAttribute("href")).toBe(
       "#/lessons/02",
     );
+  });
+
+  it("opens a shared link in Portuguese (Brazil)", async () => {
+    window.location.hash = "#/?lang=pt";
+    const App = await loadApp();
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: "Todos os laboratórios" }, LOAD)).toBeTruthy();
+    expect(document.documentElement.lang).toBe("pt-BR");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(localStorage.getItem("esp-locale")).toBe('"pt"');
   });
 
   // Last: the language it switches to outlives the test (its router keeps the page URL).

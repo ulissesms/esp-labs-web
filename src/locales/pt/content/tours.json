@@ -1,0 +1,378 @@
+{
+  "01-hello": {
+    "bigPicture": "Este primeiro programa prova que a placa está viva. <code>setup()</code> é executado uma vez: abre o monitor serial e imprime a cartão de identidade do chip. Então <code>loop()</code> funciona para sempre, empurrando o LED RGB integrado um passo em torno de uma roda de cores a cada vez, para que você veja um arco-íris lento.",
+    "files": {
+      "labs/01-hello/src/main.cpp": {
+        "stops": {
+          "0": {
+            "title": "O que este programa faz",
+            "say": "Linhas que começam com <code>//</code> são comentários: notas para humanos que o compilador ignora. Este mostra o plano: imprimir uma cartão de identidade e, em seguida, alternar o LED. Ele também nomeia as duas funções que todo programa Arduino possui: <code>setup()</code> é executado uma vez, <code>loop()</code> é executado novamente e novamente.",
+            "deep": "Nos bastidores, o núcleo do Arduino tem seu próprio <code>main()</code>: ele inicia o FreeRTOS, cria uma tarefa que chama seu <code>setup()</code> uma vez e depois chama <code>loop()</code> em um loop infinito <code>for</code>."
+          },
+          "1": {
+            "title": "Pegue emprestada a caixa de ferramentas",
+            "say": "<code>#include</code> cola outro arquivo antes de compilar. <code>Arduino.h</code> traz ferramentas prontas como <code>Serial</code>, <code>delay()</code> e <code>millis()</code>. <code>pins.h</code> é nosso próprio arquivo que diz qual fio vai para onde.",
+            "deep": "Colchetes angulares pesquisam as pastas da biblioteca e da estrutura; citações pesquise o projeto primeiro. <code>pins.h</code> é encontrado através do sinalizador de construção <code>-Iinclude</code> em <code>platformio.ini</code>."
+          },
+          "2": {
+            "title": "Dois números que você pode ajustar",
+            "say": "Os números nomeados tornam o código mais fácil de ler e alterar. <code>kBrightness</code> escurece o LED muito brilhante para cerca de um sexto de sua potência; <code>kHeartbeatMs</code> diz com que frequência (5000 ms = 5 segundos) a placa imprime uma linha “ainda viva”.",
+            "deep": "<code>constexpr</code> significa que o valor é fixo em tempo de compilação, portanto não custa memória em tempo de execução. O <code>namespace { ... }</code> sem nome mantém esses nomes privados neste arquivo. <code>uint8_t</code> contém de 0 a 255; <code>uint32_t</code> detém cerca de 4 bilhões."
+          },
+          "3": {
+            "title": "A receita da roda de cores",
+            "say": "Dê-lhe uma posição de 0 a 255 e ele devolverá uma quantidade de vermelho, verde e azul. A roda tem três fatias: o vermelho se transforma em verde, o verde em azul e o azul novamente em vermelho. Suba a posição um degrau de cada vez e você obterá um arco-íris suave.",
+            "deep": "Cada fatia tem 85 passos de largura e <code>pos * 3</code> se estende de 0-84 a 0-252. O <code>&amp;</code> em <code>uint8_t &amp;r</code> significa que a função grava diretamente nas variáveis ​​do chamador em vez de retornar um valor."
+          },
+          "4": {
+            "title": "Imprima a cartão de identidade do chip",
+            "say": "Cada linha <code>Serial.printf</code> escreve uma linha do cartão que você vê no monitor serial: modelo do chip, tamanho do flash, tamanho da PSRAM e memória livre. As notas entre colchetes informam o que esperar de um N16R8: 16 MB de flash e cerca de 8 MB de PSRAM.",
+            "deep": "<code>printf</code> preenche cada <code>%s</code>, <code>%d</code> ou <code>%lu</code> com o próximo valor. Os tamanhos retornam em bytes, então dividir por <code>1024 * 1024</code> os transforma em megabytes. Heap é a memória restante para o programa pegar emprestado enquanto é executado."
+          },
+          "5": {
+            "title": "O endereço exclusivo da placa",
+            "say": "Cada chip sai de fábrica com seu próprio endereço MAC, ID que usará no Wi-Fi e no Bluetooth. Este loop imprime seus seis bytes como pares de letras e dígitos separados por dois pontos e, em seguida, a versão do kit de software contido nele.",
+            "deep": "O MAC de 48 bits reside em eFuses, bits programáveis ​​uma única vez dentro do chip. <code>(mac >> (8 * i)) &amp; 0xFF</code> desliza o byte <code>i</code> para baixo e mantém apenas ele; <code>%02X</code> imprime como dois dígitos hexadecimais maiúsculos."
+          },
+          "6": {
+            "title": "Grite se a placa estiver errado",
+            "say": "Se o chip não reportar PSRAM ou menos flash do que pagamos, ele imprimirá um erro vermelho ou um aviso amarelo. Silêncio aqui significa que o hardware corresponde ao rótulo.",
+            "deep": "<code>log_e</code> e <code>log_w</code> são as macros de registro do núcleo ESP32. <code>CORE_DEBUG_LEVEL=3</code> em <code>platformio.ini</code> mantém erros, avisos e linhas de informação; o filtro <code>colorize</code> do monitor os pinta por nível."
+          },
+          "7": {
+            "title": "Acorde o monitor serial",
+            "say": "Isso é executado uma vez, logo após ligar ou reiniciar. Ele abre o link serial a 115.200 bits por segundo, espera um momento, imprime a cartão de identidade e informa em qual pino o LED RGB está.",
+            "deep": "Na porta COM, um chip USB para serial transporta o UART0 do ESP32 para o seu computador; ambas as extremidades devem concordar com a velocidade, e é por isso que <code>monitor_speed</code> também é 115200. <code>log_i</code> adiciona o nível, arquivo e linha a cada mensagem.",
+            "quiz": {
+              "question": "O que provavelmente aconteceria se você excluísse <code>delay(1500)</code>?",
+              "options": [
+                "A placa se recusaria a começar",
+                "Você pode perder a parte superior da cartão de identidade",
+                "O arco-íris correria mais rápido"
+              ],
+              "why": "O cartão é impresso imediatamente, antes que o monitor do seu computador termine de se reconectar após a redefinição, para que as primeiras linhas possam passar despercebidas. A pausa dá tempo para ouvir."
+            }
+          },
+          "8": {
+            "title": "Um passo ao redor do arco-íris",
+            "say": "Cada passagem escolhe a cor na posição <code>hue</code>, move <code>hue</code> um passo, escurece a cor com <code>kBrightness</code> e a envia para o LED. Milhares de pequenos passos formam o arco-íris suave que você vê.",
+            "deep": "As variáveis ​​<code>static</code> mantêm seu valor entre chamadas de <code>loop()</code> em vez de recomeçarem. <code>rgbLedWrite</code> aciona o protocolo de temporização de um fio do LED WS2812 para nós, usando o periférico RMT do S3. <code>r * kBrightness / 255</code> escala de 0 a 255 até 0 a 40.",
+            "quiz": {
+              "question": "<code>hue</code> é um <code>uint8_t</code> (0 a 255). O que acontece depois que chega a 255?",
+              "options": [
+                "O programa trava",
+                "Ele volta para 0 e o arco-íris se repete",
+                "Permanece em 255 e o LED para de mudar"
+              ],
+              "why": "Um número não assinado de 8 bits não tem espaço para 256, então ele passa para 0, como o contador de viagem de um carro. É exatamente isso que queremos: a roda cromática inicia sua próxima volta."
+            }
+          },
+          "9": {
+            "title": "Um batimento cardíaco a cada cinco segundos",
+            "say": "<code>millis()</code> é um cronômetro que inicia quando é ligado. Quando cinco segundos se passaram desde o último batimento cardíaco, a placa imprime há quanto tempo está ativo e o matiz atual e, em seguida, redefine sua marca. O arco-íris nunca faz uma pausa enquanto espera.",
+            "deep": "Subtrair primeiro (<code>millis() - lastHeartbeat</code>) mantém o teste correto mesmo quando o contador de 32 bits é reiniciado após cerca de 49,7 dias. Esse padrão “verifique o relógio, aja se for a hora” é como você faz várias coisas ao mesmo tempo sem bloquear."
+          },
+          "10": {
+            "title": "O ritmo do arco-íris",
+            "say": "Uma pequena pausa antes de <code>loop()</code> começar novamente. 256 passos de 20 ms cada equivalem a cerca de cinco segundos para uma viagem completa ao redor da roda de cores.",
+            "deep": "Um <code>delay()</code> curto é bom aqui porque nada mais precisa de atenção. Por dentro, <code>delay()</code> permite que o FreeRTOS execute outras tarefas em vez de girar, o que também economiza um pouco de energia.",
+            "quiz": {
+              "question": "Se você alterasse para <code>delay(5)</code>, o que veria?",
+              "options": [
+                "O mesmo arco-íris, quatro vezes mais rápido",
+                "Um arco-íris mais escuro",
+                "O LED piscando ligando e desligando"
+              ],
+              "why": "Cada passo agora dura 5 ms em vez de 20, então uma volta completa leva cerca de 1,3 segundos. O brilho é definido por <code>kBrightness</code>, não pelo atraso."
+            }
+          }
+        }
+      },
+      "kit/include/pins.h": {
+        "stops": {
+          "0": {
+            "title": "Um arquivo para cada fio",
+            "say": "Todas as lições leem seus números de pinos aqui, então trocar um fio significa mudar um número. A lista avisa sobre os pinos que o chip já usa para inicialização, USB, memória flash e PSRAM.",
+            "deep": "<code>#pragma once</code> impede que o arquivo seja colado duas vezes se vários arquivos o incluírem."
+          },
+          "1": {
+            "title": "Onde mora o LED arco-íris",
+            "say": "<code>PIN_RGB</code> é 48 na maioria dos fóruns. Se a lição 01 não mostrar cor, sua placa pode ser v1.1 que usa 38: altere o número aqui.",
+            "deep": "O wrapper <code>#ifndef</code> ... <code>#endif</code> apenas define um padrão: um sinalizador de construção como <code>-DPIN_RGB=38</code> em <code>platformio.ini</code> vence sem editar este arquivo."
+          },
+          "2": {
+            "title": "Pins para as próximas lições",
+            "say": "O restante são botões, LED, tela, leitor RFID e partes sonoras de aulas posteriores. Cada comentário indica qual rótulo do módulo vai para qual pino ESP32."
+          }
+        }
+      }
+    }
+  },
+  "02-led": {
+    "bigPicture": "Este programa aciona um LED em sua placa de ensaio e escuta os comandos que você digita no monitor serial. <code>setup()</code> é executado uma vez para entregar o pino ao hardware PWM e iniciar um fade suave. <code>loop()</code> então roda para sempre, fazendo dois trabalhos rápidos em cada passagem: lê quaisquer letras digitadas e define o brilho do LED para o modo atual, para que ele nunca pare de animar enquanto escuta.",
+    "files": {
+      "labs/02-led/src/main.cpp": {
+        "stops": {
+          "0": {
+            "title": "O circuito e os comandos",
+            "say": "O pequeno desenho mostra o circuito: o pino 4, através de um resistor, na perna longa do LED, e da perna curta para o terra. Abaixo estão as duas novas ideias e os comandos que você pode digitar.",
+            "deep": "O resistor limita a corrente: com cerca de 3,3 V do pino, aproximadamente 2 V através de um LED vermelho e 220 Ω, ou seja, cerca de 5 mA, seguro tanto para o LED quanto para o pino."
+          },
+          "1": {
+            "title": "Ferramentas, além de um extra de baixo nível",
+            "say": "Igual à lição 01, com uma adição: <code>driver/gpio.h</code> dá acesso direto às configurações de pinos do chip, que usamos como rede de segurança em <code>setup()</code>.",
+            "deep": "<code>driver/gpio.h</code> vem do ESP-IDF, a estrutura Espressif na qual o núcleo do Arduino é construído, portanto, ambos os tipos de chamada podem residir em um programa."
+          },
+          "2": {
+            "title": "Fingindo meio brilho",
+            "say": "Um pino só pode estar totalmente ligado ou totalmente desligado. O PWM alterna 5.000 vezes por segundo; a parcela de tempo gasto (em serviço) define o brilho do LED. Com 8 bits, o duty vai de 0 (desligado) a 255 (sempre ligado).",
+            "deep": "O periférico LEDC do S3 gera o PWM em hardware, portanto a CPU fica livre. Seu contador funciona a partir do clock APB de 80 MHz: 5 kHz × 256 passos precisa de um divisor de 62,5, que ele suporta.",
+            "quiz": {
+              "question": "O LED funciona em 128 a 5000 Hz. O que você vê?",
+              "options": [
+                "Uma cintilação rápida e visível",
+                "Um brilho constante, mais fraco que completo",
+                "Nada: metade conta como desligado"
+              ],
+              "why": "5.000 interruptores por segundo são rápidos demais para os seus olhos, que transformam a luz em um brilho constante e mais fraco."
+            }
+          },
+          "3": {
+            "title": "A memória do LED",
+            "say": "<code>Mode</code> lista todos os comportamentos que o LED pode ter. <code>state</code> lembra o atual, o brilho para <i>ligado</i> e <i>piscar</i>, a velocidade do piscar e quando o modo atual começou.",
+            "deep": "Este é o coração de uma máquina de estados: tudo o que o programa precisa para decidir o próximo brilho reside em um pequeno <code>struct</code>, e os comandos apenas alteram esses campos.",
+            "quiz": {
+              "question": "Você pisca a placa e não digita nada. O que o LED faz?",
+              "options": [
+                "Fica desligado",
+                "Brilha totalmente",
+                "Aparece e desaparece"
+              ],
+              "why": "<code>mode</code> começa como <code>Mode::Fade</code>, e <code>setup()</code> define fade novamente, então o LED pulsa suavemente até você digitar algo."
+            }
+          },
+          "4": {
+            "title": "Transforme um modo em uma palavra",
+            "say": "Dá a cada modo um nome imprimível, para que o monitor possa mostrar <code>mode -> blink</code> em vez de um número simples.",
+            "deep": "O <code>return \"?\"</code> após o <code>switch</code> nunca é alcançado hoje, mas mantém o compilador feliz e seguro se alguém adicionar um modo e esquecer um nome."
+          },
+          "5": {
+            "title": "Faça com que os fades pareçam uniformes",
+            "say": "Seus olhos percebem mudanças na penumbra muito mais do que na luz forte. A quadratura do valor mantém o LED apagado por mais tempo e avança até a extremidade brilhante, de modo que o desbotamento parece suave em vez de saltar para o brilho imediatamente.",
+            "deep": "Esta é uma curva gama de 2: <code>x * x / 255</code>. Ampliar para <code>uint16_t</code> primeiro é importante, porque 255 × 255 = 65025 não cabe em 8 bits."
+          },
+          "6": {
+            "title": "Alterne os modos e reinicie o relógio",
+            "say": "O modo de alteração armazena o novo, anota a hora em que foi iniciado e registra a alteração no monitor.",
+            "deep": "Gravar <code>modeStartedAt</code> significa que cada animação mede o tempo desde o seu próprio início, então <i>sos</i> sempre começa com o primeiro ponto."
+          },
+          "7": {
+            "title": "Lembrá-lo dos comandos",
+            "say": "Imprime a lista de comandos e as configurações atuais. Ele é executado na inicialização e sempre que você digita <code>help</code>."
+          },
+          "8": {
+            "title": "Código Morse como uma string",
+            "say": "SOS é armazenado como uma linha de 1s e 0s: cada caractere é um intervalo de tempo de 150 ms, 1 para claro, 0 para escuro. As sequências curtas de 1s são pontos, as sequências longas são traços e os zeros no final são a pausa antes da repetição.",
+            "deep": "A string tem 33 caracteres, então um SOS completo leva 33 × 150 ms, pouco menos de 5 segundos. Armazenar um padrão como dados em vez de código mantém a lógica do desenho minúscula."
+          },
+          "9": {
+            "title": "A receita do brilho",
+            "say": "Considerando há quanto tempo o modo atual está em execução, isso responde a uma pergunta: qual deve ser o brilho do LED neste momento? <i>Desligado</i> é 0, <i>ligado</i> é o seu nível e <i>piscar</i> alterna entre o nível e 0.",
+            "deep": "Para piscar, <code>elapsed / blinkMs</code> conta quantos meios períodos se passaram; <code>% 2</code> mantém apenas se essa contagem é par (aceso) ou ímpar (apagado). Sem temporizadores, sem flags de ligado/desligado guardadas.",
+            "quiz": {
+              "question": "Você digita <code>blink 100</code>. Quantos flashes você vê por segundo?",
+              "options": [
+                "10",
+                "5",
+                "1"
+              ],
+              "why": "100 ms ligado e depois 100 ms desligado: um flash a cada 200 ms, ou seja, cinco por segundo."
+            }
+          },
+          "10": {
+            "title": "Pulsação e Morse",
+            "say": "<i>Fade</i> sobe do escuro para o claro em um segundo, depois desce no próximo e passa o resultado pela curva amigável aos olhos. <i>SOS</i> calcula em qual fatia da corda Morse estamos e acende o LED se for 1.",
+            "deep": "O fade é uma onda triangular com período de 2 s. <code>sizeof(kSos) - 1</code> é o comprimento da string sem seu marcador final oculto <code>'\\0'</code>; o <code>%</code> faz o padrão se repetir para sempre."
+          },
+          "11": {
+            "title": "Organize o que você digitou e aja",
+            "say": "Um comando chega como uma linha de texto. Ele corta espaços perdidos, diminui a caixa e divide-o no primeiro espaço em um comando e um número opcional. Os comandos de uma palavra simplesmente mudam de modo.",
+            "deep": "<code>String</code> é o tipo de texto expansível do Arduino. <code>indexOf(' ')</code> retorna -1 quando não há espaço, então <code>arg</code> fica vazio."
+          },
+          "12": {
+            "title": "Comandos que levam um número",
+            "say": "<code>blink</code> e <code>level</code> leem o número após o comando e verificam se ele faz sentido antes de usá-lo. Qualquer coisa que a placa não reconheça recebe um aviso educado em vez de uma surpresa.",
+            "deep": "<code>toInt()</code> retorna 0 quando o texto não é um número, então <code>level abc</code> silenciosamente define 0 (desativado). A verificação antecipada dos intervalos mantém valores ruins fora de <code>state</code>.",
+            "quiz": {
+              "question": "O LED está desaparecendo e você digita <code>blink 10</code>. O que acontece?",
+              "options": [
+                "Pisca muito rápido",
+                "Um aviso aparece e continua desaparecendo",
+                "A placa é redefinida"
+              ],
+              "why": "10 está abaixo do mínimo de 20 ms, então o código registra um aviso e retorna antes de chamar <code>setMode</code>. Nada muda."
+            }
+          },
+          "13": {
+            "title": "Ouça sem esperar",
+            "say": "Isso pega todas as letras que já chegaram, adiciona-as a um pequeno buffer e, quando vê Enter, passa a linha inteira para <code>handleCommand</code>. Se nada chegar, ele retorna imediatamente, então o LED continua animado enquanto você digita.",
+            "deep": "<code>Serial.available()</code> nunca espera. O monitor envia uma alimentação de linha no final (<code>monitor_eol = LF</code>); uma devolução de transporte também é aceita. O limite de 32 caracteres impede que uma linha descontrolada coma a memória."
+          },
+          "14": {
+            "title": "Passe o pino para PWM",
+            "say": "Executa uma vez. Ele abre o monitor serial, conecta o pino 4 ao hardware PWM, reduz a força de acionamento do pino como rede de segurança, desliga o LED arco-íris que sobrou da lição 01 e começa o fade suave.",
+            "deep": "<code>ledcAttach</code> escolhe um canal LEDC livre para o pino. <code>GPIO_DRIVE_CAP_0</code> é a força de unidade mais fraca (cerca de 5 mA), que protege o LED e o pino se o resistor estiver faltando; com um resistor adequado, você pode removê-lo para obter brilho total."
+          },
+          "15": {
+            "title": "Ouça, então acenda",
+            "say": "A cada 5 ms: verifique as letras digitadas, calcule o brilho do modo atual e escreva no LED. Como nenhuma etapa espera, a digitação nunca congela a animação.",
+            "deep": "<code>millis() - state.modeStartedAt</code> é o tempo desde o início do modo, que é tudo o que <code>dutyFor</code> precisa. <code>ledcWrite</code> apenas atualiza um registro; o hardware LEDC mantém o PWM funcionando entre as chamadas.",
+            "quiz": {
+              "question": "No meio de um SOS você digita <code>sos</code> novamente. O que acontece?",
+              "options": [
+                "Nada: já está em SOS",
+                "O padrão reinicia a partir do primeiro ponto",
+                "Ele desliga"
+              ],
+              "why": "<code>setMode</code> redefine <code>modeStartedAt</code>, então o tempo decorrido volta para 0 e o padrão começa novamente."
+            }
+          }
+        }
+      }
+    }
+  },
+  "03-display": {
+    "bigPicture": "Este programa ilumina a tela de 1,9″. <code>setup()</code> roda uma vez: liga a luz de fundo, configura o barramento SPI, mostra barras vermelhas, verdes e azuis para você verificar as cores e depois reserva um canvas do tamanho de uma imagem na PSRAM. <code>loop()</code> então roda para sempre, desenhando uma onda senoidal em movimento com a taxa de quadros e o tempo de atividade naquele canvas e enviando cada imagem finalizada para a tela de uma só vez.",
+    "files": {
+      "labs/03-display/src/main.cpp": {
+        "stops": {
+          "0": {
+            "title": "Fiação e o plano",
+            "say": "O comentário inicial lista qual pino da tela vai para qual pino da placa, o que você verá (barras coloridas, depois uma onda em movimento) e as duas novas ideias: o barramento SPI e o buffer de quadros.",
+            "deep": "ST7789 é o chip controlador do módulo de tela; ele guarda a imagem em sua própria memória e atualiza o vidro sozinho. Enviamos apenas novos pixels."
+          },
+          "1": {
+            "title": "Bibliotecas que conhecem a tela",
+            "say": "<code>Adafruit_GFX</code> sabe desenhar linhas, retângulos e texto. <code>Adafruit_ST7789</code> sabe como falar com esta tela. <code>SPI.h</code> é o ônibus que eles usam.",
+            "deep": "As versões exatas da biblioteca estão fixadas em <code>platformio.ini</code> em <code>lib_deps</code>, portanto, cada compilação usa o mesmo código."
+          },
+          "2": {
+            "title": "Tamanho da tela e velocidade do barramento",
+            "say": "O painel tem 170 × 320 pixels; viramos de lado para que tenha 320 de largura e 170 de altura. <code>kSpiHz</code> é a velocidade com que os bits viajam pelo fio: 40 milhões por segundo.",
+            "deep": "Uma imagem completa tem 320 × 170 × 16 bits ≈ 870 mil bits, portanto, a 40 MHz, o envio leva cerca de 22 ms. O <code>'</code> em <code>40'000'000</code> é apenas um separador de dígitos para facilitar a leitura.",
+            "quiz": {
+              "question": "Você reduz <code>kSpiHz</code> para 20 MHz. O que muda na tela?",
+              "options": [
+                "As cores ficam mais pálidas",
+                "O número de fps cai",
+                "A imagem encolhe"
+              ],
+              "why": "Cada imagem leva o dobro do tempo para ser enviada, portanto, menos quadros chegam à tela a cada segundo. A imagem em si é idêntica."
+            }
+          },
+          "3": {
+            "title": "A tela e a tela",
+            "say": "<code>tft</code> é o objeto que se comunica com a tela real. <code>frame</code> apontará para um canvas: uma imagem invisível na memória onde desenhamos cada quadro antes de mostrá-lo. Começa como <code>nullptr</code>, significando “nada ainda”.",
+            "deep": "O canvas precisa de 320 × 170 × 2 bytes ≈ 106 KB. Isso é demais para manter confortavelmente na RAM interna do S3, então vai para a PSRAM de 8 MB: o núcleo coloca grandes alocações lá automaticamente."
+          },
+          "4": {
+            "title": "Cores em 16 bits",
+            "say": "A cor de cada pixel cabe em 16 bits: 5 para vermelho, 6 para verde, 5 para azul (RGB565). <code>pal</code> contém as seis cores do nosso pequeno osciloscópio, cada uma com um nome que diz para que serve.",
+            "deep": "O verde ganha um pouco mais porque nossos olhos são mais sensíveis a ele. 16 bits por pixel reduzem pela metade os dados a serem enviados em comparação com cores de 24 bits, ao custo de pequenas faixas em gradientes suaves."
+          },
+          "5": {
+            "title": "Misture as cores do osciloscópio",
+            "say": "Preenche a paleta de quantidades amigáveis de 0 a 255 de vermelho, verde e azul: um fundo azul-preto profundo, uma grade tênue, um traço verde-ciano, números âmbar e duas cores de texto.",
+            "deep": "<code>color565</code> mantém os 5, 6 e 5 bits principais de cada canal e os agrupa em um número de 16 bits."
+          },
+          "6": {
+            "title": "Vermelho, verde, azul: um teste rápido",
+            "say": "Desenha três barras e as rotula. Se a barra esquerda estiver vermelha, a do meio verde e a direita azul, as configurações de fiação e cores estão corretas. Isso é desenhado diretamente na tela, sem o canvas.",
+            "deep": "<code>ST77XX_RED</code> e amigos são valores RGB565 prontos. Desenhar diretamente é adequado para uma imagem estática; para animação, você veria cada barra aparecer.",
+            "quiz": {
+              "question": "As barras aparecem em ciano, magenta e amarelo. Qual é a causa provável?",
+              "options": [
+                "Um fio solto",
+                "As cores estão invertidas",
+                "PSRAM está faltando"
+              ],
+              "why": "Ciano, magenta e amarelo são os opostos do vermelho, verde e azul. Como diz o comentário, <code>tft.invertDisplay(false)</code> depois de <code>tft.init()</code> corrige o problema."
+            }
+          },
+          "7": {
+            "title": "Desenhe a grade",
+            "say": "Desenha linhas verticais e horizontais tênues na parte inferior da tela, como a grade na tela de um osciloscópio.",
+            "deep": "<code>drawFastVLine</code> e <code>drawFastHLine</code> são mais baratos que o <code>drawLine</code> geral porque precisam apenas preencher uma sequência direta de pixels."
+          },
+          "8": {
+            "title": "Limpe a tela, escreva o cabeçalho",
+            "say": "Cada quadro começa pintando todo o canvas com a cor de fundo. Em seguida, escreve o grande título “hello, bench” e, no canto superior direito, o nome da placa e os quadros por segundo atuais.",
+            "deep": "<code>g</code> é o canvas passado por referência (<code>&amp;</code>), então desenhamos no real sem copiar 106 KB. <code>setCursor</code> coloca o texto; <code>setTextSize</code> dimensiona a fonte integrada."
+          },
+          "9": {
+            "title": "A onda viajante",
+            "say": "Para cada coluna de pixels calcula a altura de uma onda senoidal e a une à coluna anterior com uma linha curta. A posição da onda depende do tempo, então a cada quadro ela se moveu um pouco: esse é o movimento que você vê.",
+            "deep": "A onda principal tem cerca de 140 px de comprimento e flutua a cerca de 67 px por segundo. Um segundo seno lento faz sua altura oscilar entre 70% e 100%, e um pequeno e rápido adiciona uma ondulação. A linha central está em y = 102."
+          },
+          "10": {
+            "title": "Um relógio no canto",
+            "say": "Transforma os milissegundos desde a inicialização em horas, minutos e segundos e os imprime em âmbar no canto inferior direito.",
+            "deep": "<code>s / 60 % 60</code> é o total de minutos, menos horas inteiras. <code>%02lu</code> preenche cada número com dois dígitos com um zero à esquerda.",
+            "quiz": {
+              "question": "A placa está funcionando há 3.725 segundos. O que o relógio mostra?",
+              "options": [
+                "00:62:05",
+                "01:02:05",
+                "01:00:25"
+              ],
+              "why": "3725 s são 1 hora (3600 s) mais 125 s, e 125 s são 2 minutos e 5 segundos."
+            }
+          },
+          "11": {
+            "title": "Luz de fundo ligada primeiro",
+            "say": "Executa uma vez. Depois de abrir o monitor serial, ele liga a luz de fundo antes de mais nada. Se a tela brilhar, mas permanecer em branco, você sabe que a energia e a luz de fundo estão boas e que o problema está nos fios de dados.",
+            "deep": "A retroiluminação é um conjunto de LEDs atrás do painel; o pino BLK apenas os alterna. Também aceita PWM, como na lição 02, para escurecer a tela."
+          },
+          "12": {
+            "title": "Inicie o barramento, acorde a tela",
+            "say": "Inicia o SPI em nossos pinos, ativa a tela, define a velocidade, vira de lado e mistura a paleta. A linha de log confirma o tamanho e a velocidade, então o monitor deve indicar 320x170 a 40 MHz.",
+            "deep": "A tela nunca envia dados de volta, então MISO é <code>-1</code>. O objeto <code>SPI</code> padrão no S3 é o periférico SPI2 (FSPI). <code>setRotation(1)</code> troca largura e altura, e é por isso que o log imprime 320x170."
+          },
+          "13": {
+            "title": "Mostre as barras e depois crie o canvas",
+            "say": "Mostra as barras coloridas por dois segundos e meio e depois solicita o canvas de 106 KB. Se isso falhar, ele registra um erro e desiste, então você deve verificar a configuração PSRAM.",
+            "deep": "<code>new GFXcanvas16</code> é bem-sucedido mesmo que o buffer de pixel não possa ser alocado, então o código verifica o objeto e <code>getBuffer()</code>.",
+            "quiz": {
+              "question": "Se a PSRAM estivesse desligada e o canvas não pudesse ser criado, o que a tela mostraria?",
+              "options": [
+                "Uma tela preta",
+                "As barras coloridas, congeladas",
+                "Uma onda bruxuleante"
+              ],
+              "why": "As barras são desenhadas antes que o canvas seja solicitado e <code>loop()</code> então apenas espera, para que nada seja desenhado sobre elas."
+            }
+          },
+          "14": {
+            "title": "Meça a taxa de quadros",
+            "say": "Funciona para sempre. Se não houver canvas, ele apenas espera. Caso contrário, ele mede o tempo desde o último quadro e o transforma em quadros por segundo, suavizados para que o número na tela não trema.",
+            "deep": "A suavização mantém 90% do valor antigo e adiciona 10% do novo (uma média móvel exponencial). Variáveis ​​<code>static</code> mantêm seus valores entre passagens."
+          },
+          "15": {
+            "title": "Desenhe em segredo, mostre imediatamente",
+            "say": "Primeiro, a imagem inteira é desenhada no canvas e, em seguida, <code>drawRGBBitmap</code> a envia para a tela em uma longa sequência. A cada cinco segundos a taxa de quadros também é impressa no monitor.",
+            "deep": "Desenhar diretamente na tela mostraria cada etapa (fundo, grade, onda) conforme ela acontece, que pisca. Com um buffer de quadros a tela só recebe imagens finalizadas.",
+            "quiz": {
+              "question": "Por que a onda se move sem piscar?",
+              "options": [
+                "A tela atualiza muito rápido",
+                "Cada quadro é finalizado na memória antes de ser enviado",
+                "O barramento SPI é de 40 MHz"
+              ],
+              "why": "O canvas na PSRAM acumula todas as etapas intermediárias; a tela só recebe a imagem final."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ import { FIXTURE } from "../../../tools/reference/fixture";
 
 // The reader through the real router and chip content, with the reference documents built from
 // a fixture (never from docs-llm/) and served by a fake fetch.
-const LOAD = { timeout: 8000 };
+const LOAD = { timeout: 20_000 };
 const ref = buildReference(FIXTURE);
 
 function serve(withReference: boolean) {
@@ -21,7 +21,10 @@ function serve(withReference: boolean) {
         const doc = ref.section(id);
         return doc ? new Response(JSON.stringify(doc)) : new Response("not found", { status: 404 });
       }
-      return new Response(JSON.stringify({ overview: [], facts: [], entries: [] }));
+      const body = url.endsWith("/firmware/index.json")
+        ? { envs: [] }
+        : { env: "none", about: "", files: [] };
+      return new Response(JSON.stringify(body));
     }),
   );
 }

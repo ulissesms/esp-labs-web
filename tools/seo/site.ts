@@ -61,6 +61,7 @@ export const OG_LOCALE: Readonly<Record<Locale, string>> = {
   ja: "ja_JP",
   ar: "ar_AR",
   fa: "fa_IR",
+  pt: "pt_BR",
 };
 
 /** SITE_URL from the environment, as an absolute address ending in "/"; the default otherwise. */

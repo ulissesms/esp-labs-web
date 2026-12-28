@@ -1,0 +1,1041 @@
+{
+  "B1": {
+    "title": "Ouça",
+    "heading": "Ouça todos os dispositivos Bluetooth ao seu redor",
+    "goal": "Telefones, relógios, fones de ouvido, alto-falantes, teclados e beacons se anunciam o dia todo: pequenos pacotes de <b>publicidade</b> em três canais de rádio, muitas vezes por segundo, quer alguém ouça ou não. B1 transforma a placa em ouvinte. Ele os desenha em um radar, adivinha o que cada um é e desmonta um pacote byte por byte. O rádio usa NimBLE, uma pilha Bluetooth leve; o firmware é próprio (<code>ble-lab-b1</code>), com código compartilhado em <code>kit/lib/ble-kit</code>.",
+    "goalLine": "Encontre seu próprio telefone entre os dispositivos ao seu redor, leia seus pacotes byte por byte e meça a frequência com que ele é anunciado.",
+    "goalCheck": [
+      "A visualização do <b>radar</b> mostra blips e o <code>list</code> do monitor imprime uma tabela de dispositivos com um tipo (telefone, áudio, teclado…).",
+      "Você escolheu seu próprio telefone (aproxime-o: ele se torna o mais forte) e <code>bytes</code> mostra suas estruturas de anúncio: sinalizadores, depois dados do fabricante (Apple, Samsung, Google…).",
+      "<code>watch</code> imprime uma linha por pacote do seu telefone, e você pode ler seu intervalo de publicidade nas lacunas <code>+… ms</code>.",
+      "Alternar <code>mode passive</code> faz com que as respostas da varredura (e alguns nomes) desapareçam; <code>mode active</code> os traz de volta."
+    ],
+    "learn": [
+      "publicidade",
+      "canais 37 · 38 · 39",
+      "Estruturas de anúncio",
+      "varredura ativa vs passiva",
+      "RSSI → distância",
+      "endereços privados",
+      "ciclo de trabalho de digitalização"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B1 e escreve-o na placa. A primeira compilação baixa o NimBLE-Arduino 2.5.1 (a pilha Bluetooth).",
+        "see": "<code>Hard resetting via RTS pin…</code>. A tela mostra o radar com uma linha ampla.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial (a placa reinicia).",
+        "see": "<code>ble-lab-b1: NimBLE 2.5.1 up, address …</code>, <code>+ active scan, 100/100 ms (100% listening)</code>, depois a lista de comandos.",
+        "fix": "Nenhuma linha <code>NimBLE … up</code>: a pilha não começou; desconecte e reconecte a placa."
+      },
+      "2": {
+        "does": "Imprime todos os dispositivos ouvidos nos últimos 30 segundos, o mais forte primeiro: RSSI, uma estimativa de distância, tipo, endereço e seu tipo, pacotes, nome ou fabricante.",
+        "see": "Uma tabela como <code>1  -46  0.6  phone  5A:3C:…  private (RPA)  412  Apple</code>. De dez a cinquenta filas num apartamento, menos numa casa.",
+        "fix": "Vazio: o Bluetooth está ligado perto de você? Os telefones geralmente anunciam apenas quando a tela está ligada ou quando um aplicativo deseja."
+      },
+      "3": {
+        "does": "Seu telefone se torna o dispositivo mais forte. Desbloqueie: os iPhones anunciam com mais frequência com a tela ligada.",
+        "see": "No <b>radar</b>, um sinal se move para o centro; na <b>list</b> ele salta para a linha 1 com cerca de -40 dBm.",
+        "fix": "Os telefones Android podem ficar em silêncio: abra o nRF Connect e use a guia Anunciante ou ative o Compartilhamento nas proximidades / Compartilhamento rápido por um momento."
+      },
+      "4": {
+        "does": "Seleciona a linha 1 para a visualização <b>inspecionar</b> e imprime seu anúncio e resposta de varredura, estrutura por estrutura.",
+        "see": "<code>[02 01 | 1A] Flags</code>, <code>[0A FF | 4C 00 10 …] Manufacturer data</code> (Apple: informações próximas), talvez <code>[02 0A | 0C] TX power</code>.",
+        "fix": "<code>no scan response</code>: alguns dispositivos não enviam; no modo passivo ninguém pede isso."
+      },
+      "5": {
+        "does": "Imprime uma linha por pacote do dispositivo escolhido, com o tempo desde o anterior.",
+        "see": "<code>&lt; +  182 ms  -47 dBm  31 B</code> linhas. Algumas lacunas são pacotes perdidos (seu telefone o enviou em um canal que a placa não estava escutando); o intervalo de repetição mais curto é o seu intervalo.",
+        "fix": "<code>watch off</code> para. Muitas linhas: <code>near -60</code> primeiro."
+      },
+      "6": {
+        "does": "Passivo: a placa apenas escuta. Ativo: ele também envia uma solicitação de varredura para cada dispositivo escaneável e recebe um segundo pacote de volta, a resposta da varredura.",
+        "see": "No modo passivo, a visualização <b>inspecionar</b> perde sua linha <i>scan rsp</i> e alguns nomes se transformam em criadores. A visualização aérea mostra o modo.",
+        "fix": ""
+      },
+      "7": {
+        "does": "Ouça 30 ms em cada 100 (ciclo de trabalho de 30%) em vez do tempo todo.",
+        "see": "Os pacotes por segundo na visualização <b>aérea</b> caem para cerca de um terço. Os telefones fazem a varredura assim para economizar bateria. <code>timing 100 100</code> volta.",
+        "fix": "A janela deve ser ≤ intervalo."
+      },
+      "8": {
+        "does": "Toma o RSSI médio do dispositivo escolhido como referência de 1 m para as estimativas de distância.",
+        "see": "<code>+ 1 m = -58 dBm now: distances use it</code>. Afaste-se: o pontinho se espalha.",
+        "fix": "As distâncias aumentam ±1 m: isso é RSSI. Corpos, paredes e a orientação do telefone mudam de 5 a 10 dB."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "A faixa Bluetooth, desde ouvir até hospedar",
+        "intro": "Oito laboratórios, cada um com seu próprio firmware. A placa começa como um ouvinte puro e acaba hospedando seu teclado. Escolha um laboratório para ver a função da placa e de que forma os dados fluem; o cadeado marca os laboratórios onde o emparelhamento e a criptografia são importantes."
+      },
+      "1": {
+        "title": "Três canais, muitos gritos",
+        "intro": "O Bluetooth LE divide a banda de 2,4 GHz em 40 canais de 2 MHz. A publicidade utiliza apenas três deles, 37, 38 e 39, colocados nas lacunas entre os canais Wi-Fi habituais 1, 6 e 11. Cada evento publicitário envia o mesmo pacote em todos os três, um após o outro. O scanner escuta um canal por vez: um pacote só conta se chegar dentro de uma janela de escuta em seu canal. Mova o controle deslizante da janela e observe quantos pacotes a placa captura; mude para ativo para ver a solicitação e a resposta da verificação."
+      },
+      "2": {
+        "title": "Um pacote de publicidade, byte por byte",
+        "intro": "O que um rádio realmente envia, desde o primeiro bit até a soma de verificação. Escolha um dispositivo e percorra os campos com ◀ ▶. As estruturas AD no meio são exatamente o que a visualização <b>inspect</b> e o comando <code>bytes</code> mostram."
+      },
+      "3": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Um clique no botão (ou BOOT) vai para o próximo, um clique duplo executa a ação escrita no canto inferior esquerdo, um toque longo pausa ou retoma a varredura. O ícone no canto superior direito é o rádio: um radar de varredura enquanto faz a varredura."
+      }
+    },
+    "steps": [
+      "Mantenha a tela conectada como na lição 03 (botão opcional). Grave <code>ble-lab-b1</code> e abra o monitor. <b>Ponto de verificação 1:</b> <code>NimBLE 2.5.1 up</code> e a varredura do radar.",
+      "Digite <code>list</code>. <b>Ponto de verificação 2:</b> uma tabela de dispositivos com tipos; procure por <i>áudio</i> (sua JBL anuncia seu aplicativo), <i>teclado/mouse</i> e fabricantes da Apple ou Microsoft.",
+      "Segure seu telefone desbloqueado próximo aa placa, <code>pick 1</code>, clique para <b>inspecionar</b>. <b>Ponto de verificação 3:</b> seus bytes em estruturas AD coloridas, o tipo de endereço é <i>privado (RPA)</i>.",
+      "Digite <code>watch</code> por dez segundos e depois <code>watch off</code>. <b>Ponto de verificação 4:</b> você pode nomear o intervalo de publicidade do seu telefone.",
+      "Experimente <code>mode passive</code> / <code>mode active</code> e <code>timing 100 30</code> / <code>timing 100 100</code> enquanto observa a visualização <b>aérea</b>.",
+      "Opcional: <code>calib</code> com o telefone a 1 m de distância, depois caminhe até o outro lado da sala e observe o radar."
+    ],
+    "note": "Tudo aqui é o que os dispositivos transmitem para qualquer pessoa; a placa nunca se conecta a eles. Ainda assim, a lista são os gadgets dos seus vizinhos: não publique os endereços deles (eles ficam fora dos logs comprometidos). Os telefones mudam de endereço privado a cada 15 minutos, então o mesmo telefone pode aparecer duas vezes. As distâncias são estimativas da intensidade do sinal, boas para um fator de dois. O ESP32-S3 possui apenas Bluetooth LE: o Bluetooth clássico (a maioria dos streaming de áudio, teclados mais antigos) é invisível para ele."
+  },
+  "B2": {
+    "title": "Seja visto",
+    "heading": "A placa grita seus próprios dados",
+    "goal": "Em B1 a placa ouviu. Agora ele se torna um <b>beacon</b>: ele agrupa valores em tempo real (botões pressionados, temperatura do chip, tempo de atividade) em seu próprio anúncio de 31 bytes, para que qualquer telefone próximo possa lê-los <i>sem conexão</i>. O mesmo orçamento traz então um <b>iBeacon</b>, um <b>Eddystone-URL</b> ou apenas um nome. Você escolhe com que frequência ele grita (o intervalo) e quão alto (potência TX) e vê quanto custaria um farol de célula tipo moeda.",
+    "goalLine": "Faça com que a placa transmita ao vivo valores que seu telefone lê sem nunca se conectar.",
+    "goalCheck": [
+      "O nRF Connect lista o <b>Bench B2</b> e mostra os <b>dados do fabricante 0xFFFF</b> cujos bytes mudam a cada segundo (o tempo de atividade) e quando você clica duas vezes (as impressoras).",
+      "A visualização <b>pacote</b> mostra 24 dos 31 bytes em estruturas coloridas, e os bytes variáveis ​​piscam em branco.",
+      "<code>mode ibeacon</code> aparece como um iBeacon no Android (em aplicativos para iPhone não é possível ver iBeacons: isso é iOS, não você), <code>mode url</code> como um URL Eddystone no nRF Connect.",
+      "Com <code>connectable off</code> e <code>scanresp off</code> a visualização do pacote diz <b>ADV_NONCONN_IND</b>, o nRF Connect não oferece mais o Connect e o intervalo não pode ser inferior a 100 ms.",
+      "Você pode explicar na visualização do <b>orçamento</b> por que os beacons anunciam a cada 500-1000 ms e não a cada 20."
+    ],
+    "learn": [
+      "função de emissora",
+      "Orçamento de 31 bytes",
+      "Estruturas de anúncio",
+      "dados do fabricante",
+      "iBeacon e Eddystone",
+      "ADV_IND · SCAN_IND · NONCONN",
+      "intervalo e advDelay",
+      "Potência TX vs bateria"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B2 e escreve-o na placa.",
+        "see": "A visualização do <b>pacote</b>: <code>bench ADV_IND every 100 ms</code> e duas linhas de células coloridas.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial.",
+        "see": "<code>+ bench ADV_IND every 100 ms, 24+7 B</code> e a lista de comandos.",
+        "fix": ""
+      },
+      "2": {
+        "does": "O telefone é o scanner agora (uma placa não consegue se ouvir). Tocar na linha abre os detalhes do anúncio.",
+        "see": "Nome local completo <code>Bench B2</code>, Dados do fabricante <code>0xFFFF 0x01…</code>; os últimos dois bytes (tempo de atividade) mudam a cada segundo. Toque em BRUTO para ver todos os 24 bytes.",
+        "fix": "Não listado: puxe para baixo para atualizar; <code>adv on</code>. No iPhone, os dados do fabricante são exibidos como uma string hexadecimal: os mesmos bytes."
+      },
+      "3": {
+        "does": "Conta um pressionamento no pacote. A placa substitui os dados do an?ncio; o controlador envia os novos bytes a partir do pr?ximo evento.",
+        "see": "<code>- presses 1: in the next packet</code>; na visualização do pacote, duas células piscam em branco; no nRF Connect, o byte 4-5 dos dados do fabricante torna-se <code>01 00</code>.",
+        "fix": ""
+      },
+      "4": {
+        "does": "Imprime ambos os pacotes estrutura por estrutura.",
+        "see": "<code>[02 01 | 06] Flags</code>, <code>[09 09 | 42 65 6E 63 68 20 42 32] Name</code>, <code>[0A FF | FF FF 01 01 00 2E 10 2C 01] Manufacturer data</code>.",
+        "fix": ""
+      },
+      "5": {
+        "does": "Layout da Apple: 4C 00 02 15, um UUID de 16 bytes, maior, menor, potência de 1 m. 30 de 31 bytes: o nome passa para a resposta da varredura.",
+        "see": "<code>+ ibeacon ADV_IND every 100 ms, 30+10 B</code>. Android nRF Connect: “iBeacon”, UUID BA5E0000-B1E5-…, Major 1, Minor 2. B1 em outra placa mostraria o tipo de farol em violeta.",
+        "fix": "O iPhone não mostra nada de especial, ou não mostra o farol: o iOS filtra os quadros do iBeacon da varredura de cada aplicativo. Somente o Core Location (monitoramento de região) os vê."
+      },
+      "6": {
+        "does": "Eddystone-URL: dados de serviço FEAA com URL compactado (https:// = 1 byte, .com/ = 1 byte).",
+        "see": "nRF Connect mostra <b>URL Eddystone</b> https://github.com/. Uma URL muito longa: <code>x the URL doesn't fit…</code>, e a antiga permanece.",
+        "fix": "O Android costumava exibi-los como notificações (Web Física); isso acabou desde 2018. Os aplicativos ainda os decodificam."
+      },
+      "7": {
+        "does": "Primeiro ADV_SCAN_IND (pode ser escaneado, não conectado), depois ADV_NONCONN_IND: uma transmissão pura que não responde a ninguém.",
+        "see": "O título da visualização do pacote muda; O botão Conectar do nRF Connect desaparece; a linha de resposta da verificação é esvaziada.",
+        "fix": "<code>interval</code> aumentado para 100 ms: o piso para anúncios não conectáveis ​​(regra Bluetooth 4.x; 5.0 permite 20, beacons permanecem em 100+)."
+      },
+      "8": {
+        "does": "Quantas vezes a placa grita. Clique nas visualizações <b>transmissão</b> e <b>orçamento</b> de cada um.",
+        "see": "<code>+ … every 1000 ms</code>; A coluna de intervalo do nRF Connect (Android) ou o gráfico RSSI são atualizados mais lentamente; a vida útil da célula tipo moeda do orçamento salta de semanas para anos.",
+        "fix": "<code>interval 20</code> recusado com conectável desligado: ligue primeiro o conectável."
+      },
+      "9": {
+        "does": "Potência TX em dBm (o comando integrado do shell). Inferior = menor alcance e menos corrente.",
+        "see": "O RSSI do nRF Connect cai cerca de 20 dB na mesma distância; o campo de potência TX do modo de nome também muda.",
+        "fix": ""
+      },
+      "10": {
+        "does": "Interrompe a publicidade. A placa é invisível.",
+        "see": "<code>- advertising off: the board is invisible</code>; O nRF Connect fica cinza após alguns segundos.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Crie um anúncio",
+        "intro": "Cada campo adicionado custa seus dados mais 2 bytes (comprimento e tipo). Coloque cada um deles no anúncio, na resposta da varredura (enviada apenas quando um scanner solicitar), ou deixe-os de fora e observe o preenchimento do orçamento de 31 bytes. Os quatro modos da placa são predefinidos."
+      },
+      "1": {
+        "title": "Quando um scanner ouve isso?",
+        "intro": "A placa envia cada evento publicitário nos canais 37, 38 e 39 consecutivos, a cada intervalo mais 0-10 ms aleatórios. Um telefone escuta um canal por vez, durante uma janela de cada intervalo de varredura. Deslize os números e conte o que foi pego. Desligue o atraso aleatório para ver por que ele existe."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Um clique vai para o próximo; um clique duplo em qualquer lugar conta uma pressão no pacote; um toque longo ativa ou desativa a publicidade."
+      }
+    },
+    "steps": [
+      "Mesma fiação que B1. Grave <code>ble-lab-b2</code> e abra o monitor. <b>Ponto de verificação 1:</b> <code>bench ADV_IND every 100 ms, 24+7 B</code>.",
+      "Instale o nRF Connect (ou LightBlue) no seu telefone e encontre o <b>Bench B2</b>; toque para abrir, não conecte. <b>Ponto de verificação 2:</b> Dados do fabricante 0xFFFF com bytes que mudam a cada segundo.",
+      "Clique duas vezes no botão da placa algumas vezes. <b>Ponto de verificação 3:</b> o contador de pressões muda no telefone sem qualquer conexão.",
+      "Experimente <code>mode ibeacon</code> (o Android mostra) e <code>mode url</code>. Compare com o construtor acima: quais campos foram movidos para a resposta de varredura e por quê?",
+      "<code>connectable off</code>, <code>scanresp off</code>. <b>Ponto de verificação 4:</b> ADV_NONCONN_IND, nenhum botão Conectar no telefone.",
+      "Clique para <b>transmitir</b> e <b>orçamento</b>, depois tente <code>interval 1000</code> e <code>power -12</code>. <b>Ponto de verificação 5:</b> você pode dizer quanto custa cada um e quanto compra."
+    ],
+    "note": "Qualquer pessoa que esteja por perto pode ler o que a placa transmite: nunca coloque nada privado em um anúncio. 0xFFFF é o ID da empresa que o Bluetooth SIG reserva para testes, ótimo em uma bancada, não para um produto. Os aplicativos do iPhone não conseguem ver os frames do iBeacon (o iOS os remove das verificações), então teste esse modo no Android ou com B1 em uma segunda placa. A visão do orçamento é uma estimativa para um chip beacon de célula tipo moeda típico com suas suposições declaradas: esta placa ESP32-S3 consome cerca de 80 mA com a tela ligada, demais para uma célula tipo moeda. O único rádio que não consegue se ouvir, então o telefone é o scanner neste laboratório."
+  },
+  "B3": {
+    "title": "Conecte-se e converse",
+    "heading": "Seu telefone se conecta, lê e escreve",
+    "goal": "A publicidade está gritando; uma <b>conexão</b> é uma conversa privada. O telefone (o <i>central</i>) se conecta à placa (o <i>periférico</i>), e a partir daí eles se encontram em um ritmo fixo, o intervalo de conexão, saltando por 37 canais de dados. Na placa fica um pequeno banco de dados, a tabela <b>GATT</b>: o serviço Bench com LED, Mensagem, Botão, Temperatura e Tempo de Atividade. No nRF Connect ou LightBlue você escreve a cor do LED, coloca uma mensagem na tela, lê a temperatura do chip e assina o botão.",
+    "goalLine": "Controle a placa do seu telefone via Bluetooth e veja todas as operações chegarem no gatt view.",
+    "goalCheck": [
+      "nRF Connect (ou LightBlue) mostra o <b>Bench B3</b>, conecta e lista o serviço Bench com cinco características nomeadas, além de informações do dispositivo e bateria.",
+      "Escrever <code>FF5000</code> em <b>LED</b> deixa o LED integrado laranja, e a linha de LED pisca em azul na visualização gatt.",
+      "Escrever texto em <b>Message</b> mostra-o em grande escala na visualização da mensagem.",
+      "Depois de assinar o <b>Button</b>, cada clique na placa chega ao telefone como uma notificação; a temperatura notifica a cada 2 s.",
+      "A visualização do <b>link</b> mostra o intervalo de conexão, MTU e RSSI, e <code>params slow</code> altera visivelmente o intervalo."
+    ],
+    "learn": [
+      "central e periférico",
+      "GATT: serviços e características",
+      "UUIDs (16 e 128 bits)",
+      "ler · escrever · notificar",
+      "CCCD (assinatura)",
+      "MTU",
+      "intervalo de conexão"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B3 e escreve-o na placa.",
+        "see": "A visualização <b>gatt</b> com cinco linhas; o ícone do rádio mostra anéis: publicidade.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial.",
+        "see": "<code>- advertising as \"Bench B3\"</code>, depois a lista de comandos.",
+        "fix": ""
+      },
+      "2": {
+        "does": "Seu telefone se conecta. Instale o nRF Connect for Mobile (Nórdico, gratuito; iPhone e Android) ou LightBlue. No iPhone, nunca conecte em Ajustes → Bluetooth: os aplicativos fazem isso.",
+        "see": "Monitor: <code>+ connected: 5A:3C:…</code> e <code>- interval 30.00 ms …</code>, em breve <code>- MTU 255: 252 bytes of data per packet</code>. O ícone do rádio se transforma em dois anéis, o LED azul constante.",
+        "fix": "Bench B3 não listado: role ou filtre pelo nome “Bench”. Ainda nada: <code>adv on</code>."
+      },
+      "3": {
+        "does": "Grava 3 bytes: vermelho FF, verde 50, azul 00.",
+        "see": "<code>&lt; write LED FF 50 00</code>; o LED integrado brilha em laranja; a linha de LED pisca em azul e mostra a amostra de cores.",
+        "fix": "<code>LED wants 3 bytes, got 1</code>: escolha Byte Array, não Text ou UINT8."
+      },
+      "4": {
+        "does": "Grava texto UTF-8 (até 40 bytes).",
+        "see": "<code>&lt; write Message \"hello bench\"</code>; clique para visualizar a <b>mensagem</b>: texto grande, “escrito há 3s”.",
+        "fix": "Os acentos aparecem como caixas: a fonte da tela é ASCII simples."
+      },
+      "5": {
+        "does": "A assinatura grava 01 00 no CCCD do Button. Cada gesto envia um valor de 3 bytes: gesto, contagem (2 bytes).",
+        "see": "<code>&lt; subscribe Button (CCCD = 1)</code>, então por clique <code>&gt; notify Button: click #3</code>; o telefone mostra <code>01-03-00</code>. Um sino aparece na linha do botão.",
+        "fix": "<code>(nobody subscribed)</code> no monitor: inscreva-se primeiro."
+      },
+      "6": {
+        "does": "Lê 2 bytes (°C × 100, little-endian). O descritor 2904 informa aos aplicativos como mostrá-lo.",
+        "see": "nRF Connect mostra <code>41.42 °C</code> (bruto <code>2E-10</code>); inscrito, ele atualiza a cada 2 s.",
+        "fix": ""
+      },
+      "7": {
+        "does": "Solicita ao telefone um intervalo de 100 a 200 ms (e para deixar a placa pular 4 eventos) e depois de 15 a 30 ms. O telefone decide.",
+        "see": "<code>- new params: 112.50 ms, latency 4</code>; o ponto na visualização do <b>link</b> fica mais lento. As notificações agora chegam em rajadas.",
+        "fix": "<code>params</code> rejeitado ou ignorado: iPhones recusam alguns valores; tente novamente após alguns segundos."
+      },
+      "8": {
+        "does": "Desliga. A placa anuncia novamente sozinho.",
+        "see": "<code>! disconnected 0x16: we hung up</code>; a visualização do link mantém o motivo.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Do anúncio à conversa, passo a passo",
+        "intro": "O que acontece quando você toca em Conectar no nRF Connect, e quando você escreve o LED ou a placa notifica um clique. Cada etapa mostra os bytes ATT reais: o primeiro byte é o opcode, os próximos dois são o identificador (o número da linha na tabela da placa), o restante é o valor."
+      },
+      "1": {
+        "title": "O serviço Bench, ao vivo",
+        "intro": "A tabela GATT da placa conforme nRF Connect mostra isso. Pressione uma operação para enviá-lo: o pacote é cruzado, a linha da placa acende como na visualização gatt e os bytes são decodificados abaixo."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Quatro visualizações. Um clique vai para a próxima visualização; cada gesto (clique, clique duplo, toque longo) também é enviado para um telefone inscrito como uma notificação de botão. Um clique duplo nas visualizações gatt e mensagem envia um clique extra."
+      }
+    },
+    "steps": [
+      "Mesma fiação que B1. Grave <code>ble-lab-b3</code>, abra o monitor. <b>Ponto de verificação 1:</b> <code>advertising as \"Bench B3\"</code>.",
+      "No seu telefone, instale o nRF Connect (ou LightBlue), encontre o <b>Bench B3</b> e conecte-se. <b>Ponto de verificação 2:</b> <code>connected</code> no monitor e serviço de bancada com LED, mensagem, botão, temperatura e tempo de atividade no telefone.",
+      "Escreva <code>FF5000</code> para LED e um texto para Mensagem. <b>Ponto de verificação 3:</b> o LED está laranja, a mensagem está na tela.",
+      "Inscreva-se em Button e Temperature e clique no botão da placa. <b>Ponto de verificação 4:</b> os valores chegam pelo telefone; sinos na visualização gatt.",
+      "Clique na visualização do <b>link</b> e tente <code>params slow</code> / <code>params fast</code> e <code>phy 2m</code>. <b>Ponto de verificação 5:</b> o intervalo muda na tela.",
+      "Digite <code>led auto</code> para retornar o LED ao status do rádio e depois <code>disconnect</code>."
+    ],
+    "note": "Qualquer pessoa que esteja por perto pode se conectar ao Bench B3 e trocar o LED: ainda não há pareamento, tudo trafega em texto simples. Isso é B4. Os iPhones armazenam em cache a tabela GATT de um dispositivo: se um laboratório posterior alterar a tabela e o iPhone mostrar linhas antigas, desligue e ligue o Bluetooth. O ESP32-S3 possui um rádio: o B3 não utiliza Wi-Fi, então não há convivência com que se preocupar."
+  },
+  "B4": {
+    "title": "Emparelhe e confie",
+    "heading": "Torne o link privado e lembre-se de quem tem permissão",
+    "goal": "No B3, qualquer pessoa próxima poderia se conectar e ler cada byte. B4 adiciona uma característica de <b>Vault</b> que a placa só serve através de um link <b>criptografado e autenticado</b>. Toque nele no telefone e o <b>emparelhamento</b> será iniciado: a chave de acesso aparece grande no TFT ou ambas as telas mostram os mesmos seis dígitos e você confirma com o botão. Depois disso, a placa <b>liga-se</b>: ele mantém as teclas em flash, reconhece seu telefone por trás da mudança de endereço privado e pode recusar todos os outros.",
+    "goalLine": "Emparelhe seu telefone com cada um dos três métodos, leia o Vault e bloqueie a placa em seu telefone.",
+    "goalCheck": [
+      "Com <code>pair passkey</code>, a leitura do Vault no telefone traz um prompt de código, o TFT mostra seis dígitos, e após digitá-los o telefone lê <b>o segredo da bancada: 42</b>.",
+      "A visualização <b>cerimônia</b> é preenchida fase por fase até <b>vinculado</b>, e o cabeçalho mostra um cadeado violeta e uma chave âmbar.",
+      "Com <code>pair justworks</code> (depois de <code>forget all</code> e esquecendo a placa no telefone) o link é criptografado, mas o Vault ainda é recusado: você pode explicar o porquê.",
+      "Com <code>pair compare</code> você aceita os números correspondentes com um clique na placa e um toque no telefone.",
+      "Depois de <code>allow bonded</code>, seu telefone ainda se conecta, e um segundo telefone (ou o mesmo telefone depois de esquecer a placa) não consegue."
+    ],
+    "learn": [
+      "emparelhamento vs ligação",
+      "Capacidades de E/S",
+      "Simplesmente funciona · Chave de acesso · Comparação numérica",
+      "Conexões Seguras LE (ECDH)",
+      "Proteção MITM",
+      "LTK e IRK",
+      "endereços privados",
+      "filtrar lista de aceitação"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B4 e escreve-o na placa.",
+        "see": "A visualização da <b>cerimônia</b>: “Aguardando a conexão de um telefone...” e oito fases cinzas.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial.",
+        "see": "<code>- pairing: Passkey · lock off · anyone may connect</code>, depois a lista de comandos. O método é salvo em flash: ele sobrevive a um reflash de B4.",
+        "fix": ""
+      },
+      "2": {
+        "does": "O Vault recusa um link de texto simples com “Autenticação insuficiente”; o telefone reage iniciando o emparelhamento.",
+        "see": "O telefone pede um código; o TFT mostra <b>ENTRADA DE SENHA</b> e seis dígitos; o monitor <code>! passkey 482915: type it on the other device</code>. As fases 1 a 5 da visualização da cerimônia são preenchidas e “verificadas” pulsam em âmbar.",
+        "fix": "Nenhum aviso no iPhone: leia o Vault novamente. No Android, o prompt pode ser uma notificação."
+      },
+      "3": {
+        "does": "Ambos os lados verificam a chave de acesso bit a bit (20 rodadas de confirmação e valores aleatórios) e, em seguida, criptografam e trocam as chaves.",
+        "see": "<code>+ secured: authenticated, bonded, key 16 B</code>, <code>- identity: 4C:…</code>; o telefone lê <b>o segredo da bancada: 42</b>. Ícones de cadeado e chave no cabeçalho; a trilha da cerimônia está completa.",
+        "fix": "<code>x … confirm failed: wrong passkey</code>: um erro de digitação. Leia o Vault novamente para obter um novo código."
+      },
+      "4": {
+        "does": "Um telefone vinculado tem as chaves: sem cerimônia, a criptografia começa imediatamente.",
+        "see": "A visualização da cerimônia diz <b>chaves armazenadas: vinculadas antes, sem cerimônia</b> e salta da conexão para a criptografada.",
+        "fix": ""
+      },
+      "5": {
+        "does": "Lista os dispositivos vinculados por endereço de identidade (o IRK resolve o endereço privado do telefone para ele).",
+        "see": "<code>1 bonded device …</code> e <code>1  4C:…  random static</code> (iPhones e a maioria dos Androids usam uma identidade estática aleatória). A visualização <b>bonds</b> marca “&lt;- aqui”.",
+        "fix": ""
+      },
+      "6": {
+        "does": "Exclui os vínculos da placa. O telefone ainda tem sua metade: esqueça o dispositivo em Ajustes → Bluetooth (iPhone: ⓘ → Esquecer este dispositivo; Android: o equipamento → Desemparelhar; macOS: clique com o botão direito → Esquecer).",
+        "see": "<code>! forgot every bond</code>, <code>- now forget \"Bench B4\" on the phone too</code>. Se você pular a parte do telefone: <code>x ENC_CHANGE failed 0x206: key missing: one side forgot the bond</code>.",
+        "fix": ""
+      },
+      "7": {
+        "does": "A placa agora diz “sem entrada, sem saída”: ninguém pode verificar nada. O link é criptografado, mas não autenticado.",
+        "see": "<code>+ secured: Just Works, bonded</code>, um bloqueio violeta, mas a leitura do Vault falha novamente com autenticação insuficiente: o Vault exige proteção MITM.",
+        "fix": "Essa é a lição: Just Works impede os bisbilhoteiros, não um intermediário."
+      },
+      "8": {
+        "does": "Ambas as telas mostram os mesmos seis dígitos. Um clique na placa diz sim, um toque longo não; o telefone tem seu próprio botão.",
+        "see": "<b>COMPARAÇÃO NUMÉRICA</b> no TFT, mesmo número no telefone; depois de ambos sim: <code>+ secured: authenticated, bonded</code>.",
+        "fix": "Um toque longo (não) termina com <code>numbers didn't match: said no</code>."
+      },
+      "9": {
+        "does": "Somente identidades vinculadas vão para a lista de aceitação de filtros; o controlador resolve cada endereço privado com os IRKs armazenados e recusa o restante.",
+        "see": "<code>+ only bonded phones may connect (saved)</code>. Seu telefone se conecta; outro (ou o seu depois de esquecer) não consegue nenhuma conexão.",
+        "fix": "Bloqueou-se: <code>allow anyone</code> via serial."
+      },
+      "10": {
+        "does": "LED e Mensagem também precisam de um link criptografado. As permissões fazem parte da tabela GATT, construída uma vez na inicialização, para que a placa salve a configuração e reinicie.",
+        "see": "<code>lock on saved. … the board restarts now...</code>; depois, escrever o LED de um telefone não emparelhado também aciona o emparelhamento.",
+        "fix": "O iPhone mostra permissões antigas: desligue e ligue o Bluetooth (ele armazena a tabela em cache)."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Qual método de emparelhamento? Depende de ambos os lados",
+        "intro": "No início do emparelhamento, cada lado diz o que pode fazer: mostrar um número, digitar um, pressionar sim ou não, ou nada. As duas respostas decidem o método. Escolha as capacidades do telefone e da placa (a placa é o que <code>pair</code> define) e veja quem mostra e quem digita."
+      },
+      "1": {
+        "title": "Um emparelhamento, pacote por pacote",
+        "intro": "As mensagens do Security Manager Protocol (SMP) que cruzam o ar quando o telefone lê o Vault, com seus bytes reais. Cada método difere apenas no meio: como uma pessoa prova que ninguém fica no meio."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Cinco visualizações. Um clique vai para a próxima; um clique duplo executa a ação no rodapé (seguro, vínculos, pressão). Enquanto os números aguardam a comparação, o botão responde: clique = sim, toque longo = não."
+      }
+    },
+    "steps": [
+      "Mesma fiação que B3. Grave <code>ble-lab-b4</code> e abra o monitor. <b>Ponto de verificação 1:</b> <code>pairing: Passkey</code> nas linhas de inicialização.",
+      "Conecte-se a partir do nRF Connect e leia o <b>Vault</b>. Digite os seis dígitos do TFT. <b>Ponto de verificação 2:</b> o telefone lê o segredo; a visualização da cerimônia está completa; bloqueie e digite o cabeçalho.",
+      "Desconecte e reconecte. <b>Ponto de verificação 3:</b> “chaves armazenadas”: desta vez não há senha.",
+      "<code>forget all</code> e esqueça a placa do telefone. <code>pair justworks</code>, leia o Vault. <b>Ponto de verificação 4:</b> criptografado, mas recusado. Por que?",
+      "Esqueça os dois lados novamente, <code>pair compare</code>, leia o Vault e clique para confirmar. <b>Ponto de verificação 5:</b> autenticado e vinculado.",
+      "<code>allow bonded</code>. <b>Ponto de verificação 6:</b> seu telefone se conecta; depois de esquecer no telefone, não dá. Termine com <code>allow anyone</code>."
+    ],
+    "note": "O emparelhamento tem duas metades: sempre que você <code>forget</code> estiver na placa, esqueça a placa no telefone também (iPhone: Configurações → Bluetooth → ⓘ → Esquecer este dispositivo; Android: Bluetooth → equipamento → Desemparelhar; macOS: Configurações do sistema → Bluetooth → clicar com o botão direito → Esquecer), ou a próxima conexão falhará com “chave faltando”. Se o telefone esquecer, o NimBLE aceita o novo emparelhamento e substitui o antigo vínculo por si só (repetir emparelhamento). As configurações de método, bloqueio e permissão são salvas em flash (namespace b4) e sobrevivem às reinicializações. O NimBLE não relata os recursos, o método e as fases de troca de chaves um por um: a visualização da cerimônia os desenha como inferidos (um anel) assim que uma fase posterior prova que eles aconteceram. A prancha vem com o segredo “segredo da bancada: 42”; <code>vault &lt;text&gt;</code> altera até a próxima reinicialização."
+  },
+  "B5": {
+    "title": "Aplicativo de telefone",
+    "heading": "Seu próprio aplicativo, direto para a placa",
+    "goal": "nRF Connect é uma chave de fenda; agora você constrói a ferramenta. <b>esp-labs/apps/ble-app</b> é um pequeno aplicativo React que usa <b>Web Bluetooth</b>: o próprio navegador se torna o cliente GATT, então uma página da web no seu Mac ou telefone se comunica com a placa sem Wi-Fi, sem servidor e sem loja de aplicativos. O firmware mantém o serviço Bench da B3 e adiciona quatro características: uma <b>Tela</b> que você desenha no telefone, <b>Sensores</b> que transmitem cinco vezes por segundo, um teste de <b>Velocidade</b> que envia notificações tão rápido quanto o rádio permite e controles de <b>Link</b> para alterar a conexão enquanto você observa a velocidade se mover.",
+    "goalLine": "Controle e desenhe na placa a partir de uma página da web e meça quantos bytes por segundo seu link realmente carrega.",
+    "goalCheck": [
+      "A guia Conectar do aplicativo lista o serviço Bench com LED… Uptime mais Canvas, Sensores, Velocidade e Link (ba5e0010-0013), e seu log de bytes mostra cada operação.",
+      "Um traço desenhado na aba Esboço aparece na visualização do <b>esboço</b> da placa em uma fração de segundo.",
+      "A guia Ao vivo representa quatro linhas; tocar em um fio jumper no GPIO 1 faz com que a linha de toque salte.",
+      "Uma corrida de velocidade de 50 kB termina com um valor de kB/s no aplicativo e a mesma corrida como uma barra na visualização de <b>velocidade</b> da placa; após <b>Intervalo rápido</b> ou <b>2M PHY</b> a próxima execução é visivelmente mais rápida (ou você pode dizer por que não)."
+    ],
+    "learn": [
+      "Rede Bluetooth",
+      "Cliente GATT em JavaScript",
+      "escreva sem resposta",
+      "protocolos binários",
+      "fluxos de notificação",
+      "taxa de transferência = MTU × pacotes ÷ intervalo",
+      "2M PHY e pacotes longos"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B5 e escreve-o na placa.",
+        "see": "A visualização do <b>esboço</b>: “Abra o ble-app, conecte”. O ícone do rádio mostra anéis: anunciando como <b>Bench B5</b>.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Instala o aplicativo uma vez (React, Vite, TypeScript, versões exatas) e o veicula em <code>http://localhost:5177</code>. Sem código de servidor: Vite apenas entrega a página ao navegador.",
+        "see": "<code>➜ Local: http://localhost:5177/</code>",
+        "fix": "Porta ocupada: o aplicativo de outro laboratório é executado; pare ou <code>pnpm dev --port 5178</code>."
+      },
+      "2": {
+        "does": "O próprio seletor de dispositivos do navegador é aberto (uma página nunca pode se conectar sozinha). Ele lista placas com o serviço Bench, nomes começando com “Bench”, ou instrumentos BLE-MIDI.",
+        "see": "Escolha o <b>Bench B5</b>. A guia Conectar mostra o explorador GATT; o monitor imprime <code>+ connected: …</code>. Na primeira vez, o macOS pede para permitir que o Chrome use Bluetooth.",
+        "fix": "“Web Bluetooth não está disponível aqui”: use Chrome ou Edge e localhost (não 127.0.0.1 ou o IP do Mac)."
+      },
+      "3": {
+        "does": "Cada movimento grava 3 bytes no LED (acelerado para uma gravação a cada 80 ms); Send grava até 40 bytes de UTF-8 em Message.",
+        "see": "O LED segue seu dedo; <code>&lt; write LED 1F 5C 99</code> linhas no monitor e pacotes azuis cruzando a pista de pouso do aplicativo.",
+        "fix": "O LED permanece colocado após <code>led auto</code>: mova a roda novamente, a placa reivindica o LED de volta."
+      },
+      "4": {
+        "does": "Os traços vão para o Canvas (ba5e0010) conforme <b>grava sem resposta</b>: <code>02 cc cc w n</code> + 3 bytes por ponto, a cada 50 ms. A placa os coloca na fila da tarefa NimBLE e os desenha em loop().",
+        "see": "As mesmas linhas na visualização do <b>esboço</b> da placa; na parte inferior <code>412 cmds 96 writes 9120 B</code>.",
+        "fix": "<code>DROPPED</code> na placa: você desenhou mais rápido que 16 gravações na fila; nada quebra, faltam alguns golpes. <code>sketch: a command was cut off</code>: o aplicativo voltou para gravações de 20 bytes (MTU 23)."
+      },
+      "5": {
+        "does": "Assina sensores: 12 bytes a cada 200 ms (temperatura, toque, heap livre, RSSI, um número de sequência).",
+        "see": "Quatro linhas móveis no aplicativo e os mesmos quatro minigráficos na visualização <b>ao vivo</b> da placa; “notificando o app: 230 enviados”. Tocar na extremidade livre do fio faz com que o valor do toque salte em milhares.",
+        "fix": "Linha de toque plana: GPIO 1 não tem fio; qualquer jumper funciona, a extremidade de metal é o sensor."
+      },
+      "6": {
+        "does": "Assina o Speed ​​e escreve <code>01 50 C3 00 00</code>. Uma pequena tarefa na placa notifica 50.000 bytes em pacotes de (MTU - 3) bytes até que os buffers da pilha estejam cheios, espera e continua; em seguida, um resumo de 15 bytes.",
+        "see": "Monitorar: <code>&lt; write Speed: start 50000 bytes</code> e depois <code>+ speed: 50000 B in 2310 ms = 21.6 kB/s</code>. O aplicativo mostra uma barra com a mesma ordem de grandeza.",
+        "fix": "<code>speed: subscribe to Speed (ba5e0012) first</code>: abra a aba Velocidade uma vez antes de executar a partir do serial."
+      },
+      "7": {
+        "does": "Grava 1, 3 e 5 no Link: a placa solicita à central um intervalo de 7,5–15 ms, os pacotes de rádio 2M PHY e 251 bytes.",
+        "see": "<code>- new params: 15.00 ms …</code>, <code>- PHY now 2M / 2M</code>; a próxima corrida é mais rápida. A visualização de <b>velocidade</b> da placa mantém uma barra por corrida com MTU, intervalo e PHY.",
+        "fix": "Sem mudança: a central decide. o macOS geralmente mantém 15 ms e permite 2M; alguns telefones recusam 7,5 ms ou 2M. Essa é a lição: o periférico só pode perguntar."
+      },
+      "8": {
+        "does": "Um túnel rápido cloudflared fornece ao aplicativo um endereço <code>https://…trycloudflare.com</code>, porque os telefones só permitem Web Bluetooth em https.",
+        "see": "Android: o Chrome abre e o mesmo seletor aparece. iPhone: abra-o no navegador <b>Bluefy</b> gratuito (o Safari não possui Web Bluetooth).",
+        "fix": "Bluefy diz que a página não é segura: use o endereço https, não http."
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Uma mudança de cor, de JavaScript para LED",
+        "intro": "O que acontece entre <code>navigator.bluetooth.requestDevice()</code> no aplicativo e a mudança de cor do LED e como uma notificação retorna a um gráfico. Cada etapa mostra a chamada real ou os bytes reais no ar. Escolha um fluxo e siga com ◀ ▶."
+      },
+      "1": {
+        "title": "Quão rápido isso pode ir?",
+        "intro": "A taxa de transferência é decidida por quatro números: quão grande pode ser cada pacote (MTU), com que frequência os dois rádios se encontram (o intervalo de conexão), quantos pacotes cabem em uma reunião e quão rápido os bits voam (PHY). Mova os controles deslizantes: a linha do tempo mostra três eventos de conexão com cada pacote desenhado em escala, e o resultado é a mesma fórmula que a guia Velocidade mede."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Seis visualizações. Clique para o próximo; clicar duas vezes no esboço o limpa, na velocidade ele inicia uma execução de 50 kB, no gatt ele envia um clique no botão. Cada gesto também chega ao app como uma notificação de botão, como no B3."
+      }
+    },
+    "steps": [
+      "Mesma fiação que B1 (tela, botão opcional). Opcional: um fio jumper no GPIO 1, extremidade livre solta: seu sensor de toque.",
+      "Grave <code>ble-lab-b5</code>. <b>Ponto de verificação 1:</b> a visualização do esboço e os anéis publicitários.",
+      "Inicie o aplicativo (<code>pnpm install</code> uma vez, depois <code>pnpm dev</code>), abra <code>http://localhost:5177</code> no Chrome e conecte-se ao Bench B5. <b>Ponto de verificação 2:</b> o explorador do GATT lista nove características do Banco.",
+      "Roda de cores, mensagem e desenhe algo no Sketch. <b>Ponto de verificação 3:</b> seu desenho está na placa.",
+      "Abra o Live e toque no fio. <b>Ponto de verificação 4:</b> a linha de toque salta no aplicativo e na placa.",
+      "Velocidade: execute 50 kB, depois intervalo rápido + 2M PHY + pacotes longos e execute novamente. <b>Ponto de verificação 5:</b> duas barras; anote os valores de kB/s e o intervalo usado por cada execução.",
+      "Opcional: <code>pnpm tunnel</code> e repita no seu telefone (Chrome no Android, Bluefy no iPhone). Compare sua velocidade com a do Mac."
+    ],
+    "note": "Ainda sem pareamento: qualquer pessoa próxima pode conectar, desenhar e ler os sensores. O bloqueio do B4 funciona da mesma forma aqui se você combiná-los. O aplicativo só vê os painéis que você escolhe no seletor do navegador, e o navegador oculta alguns serviços padrão das páginas da web propositalmente. iPhones e Macs armazenam em cache a tabela GATT de um dispositivo por seu endereço: se o explorador mostrar as linhas antigas do B3, desligue e ligue o Bluetooth. O rendimento depende principalmente da central: a mesma placa costuma ser 2 a 4 vezes mais rápida com um Mac do que com um telefone."
+  },
+  "B6": {
+    "title": "Teclado e mídia",
+    "heading": "Um teclado Bluetooth e um controle remoto para sua música",
+    "goal": "A placa se torna um verdadeiro teclado Bluetooth: o mesmo serviço HID que todo teclado sem fio possui, para que telefones, Macs e PCs o utilizem com seu próprio driver. Seu botão se transforma em um controle remoto: reproduzir/pausar e pular a música do seu celular (que pode estar tocando no seu alto-falante JBL), alterar o volume, clicar nos slides ou digitar o texto que você envia do monitor serial. Você escreve o Mapa de Relatório que informa ao computador o que nossos bytes significam e vê por que um teclado nunca envia letras, apenas números-chave.",
+    "goalLine": "Emparelhe a placa como um teclado, controle sua música com o botão e digite o texto no layout correto.",
+    "goalCheck": [
+      "Seu telefone ou Mac lista o <b>Bench B6</b> como um teclado conectado, e a barra de status da tela mostra o cadeado (criptografado) e a chave (ligada).",
+      "Um clique na visualização da mídia pausa e retoma sua música; um clique duplo pula a faixa; tocar no GPIO 2 aumenta o volume.",
+      "<code>type yes</code> digita “sim”, não “zes”: <code>layout</code> corresponde à configuração do teclado do computador.",
+      "Na visualização das teclas, você pode ler um pressionamento como bytes: bits modificadores, número da chave e a liberação totalmente zero depois dele."
+    ],
+    "learn": [
+      "HID sobre GATT",
+      "mapa de relatório",
+      "números-chave versus caracteres",
+      "layouts de teclado",
+      "controle do consumidor",
+      "ligação",
+      "mídia remota"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B6 e o ​​atualiza (sem novos downloads: NimBLE veio com B1).",
+        "see": "<code>ble-lab-b6: NimBLE 2.5.1 up</code>, <code>advertising as keyboard \"Bench B6\"</code>, a lista de comandos. A tela se abre na visualização de mídia: “pair me: Bluetooth settings &gt; Bench B6”.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Seu telefone ou Mac se conecta, lê o mapa de relatório, pede para emparelhar (o HID precisa de criptografia) e armazena um vínculo para que ele se reconecte sozinho na próxima vez.",
+        "see": "<code>+ connected</code>, depois <code>+ secured: Just Works, bonded, key 16 B</code>. A barra de status mostra os anéis vinculados, um cadeado violeta e uma chave. Um Mac pode abrir o Assistente de configuração do teclado: feche-o ou pressione a tecla solicitada e escolha ISO (Alemão) ou ANSI (EUA).",
+        "fix": "Listado, mas não conecta: <code>forget</code> aqui E “Esqueça este dispositivo” no telefone e emparelhe novamente. Um vínculo mantido apenas de um lado é a causa usual."
+      },
+      "2": {
+        "does": "Inicie música no telefone (no alto-falante, nos fones de ouvido ou no JBL). Clique = reproduzir/pausar, clique duas vezes = próxima faixa, segure por 2 s = mudo, toque no fio no GPIO 2/1 (após <code>touch on</code>) = aumentar/diminuir volume.",
+        "see": "O ícone ondula, um ponto passa pela placa → telefone → alto-falante e a música reage. O monitor imprime <code>&gt; media key: play/pause (usage 0CD)</code>.",
+        "fix": "Nada acontece? O aplicativo deve ter foco em áudio: toque algo primeiro. Em um Mac, o Music/Spotify reage; uma guia do navegador pode não."
+      },
+      "3": {
+        "does": "Abra Notas (ou qualquer campo de texto) no dispositivo emparelhado e digite isso no monitor. A placa enfileira 2 relatórios por caractere (pressione, solte) e envia 6 por placa, com intervalo de 8 ms.",
+        "see": "“hello bench” aparece no telefone ou Mac. A visualização do digitador preenche sua barra de progresso e diz <code>typed 11 keys</code>.",
+        "fix": "Apenas a linha diz <code>not paired yet</code>? Emparelhe primeiro. As letras saem erradas: veja <code>layout</code>."
+      },
+      "4": {
+        "does": "Informa aa placa para qual layout o COMPUTADOR está configurado, para que ele escolha a tecla certa para cada caractere. Salvo em NVS.",
+        "see": "<code>layout German (QWERTZ) (saved)</code>. Agora <code>type yes</code> dá “sim” em um Mac alemão. Os caracteres para os quais o layout precisa de AltGr/Option (@ [ ] { } \\ | ~) são ignorados com um aviso.",
+        "fix": "Ainda y/z trocado: o layout do computador é o outro. Verifique o menu de entrada na barra de menu do Mac."
+      },
+      "5": {
+        "does": "Uma tecla ou combinação: modificadores (cmd, ctrl, alt, shift) mais uma tecla (enter, tab, esc, setas, f1-f12, uma letra).",
+        "see": "O Spotlight abre no Mac (em um iPhone com teclado, a pesquisa também). A visualização das chaves mostra o byte modificador <code>08</code> (GUI esquerdo) e a chave <code>2C</code> (espaço).",
+        "fix": "Windows: <code>key win+r</code> abre Executar, <code>key ctrl+alt+delete</code> a tela de segurança."
+      },
+      "6": {
+        "does": "Salva um texto no NVS; um clique duplo na visualização do digitador (ou apenas <code>snippet</code>) digita-o. Um pequeno bloco macro.",
+        "see": "<code>snippet saved</code> e o texto na visualização do digitador.",
+        "fix": ""
+      },
+      "7": {
+        "does": "Abra uma apresentação (Keynote, PowerPoint, Google Slides no modo presente). Clique = seta para a direita (próximo), clique duplo = seta para a esquerda, segure por 2 s = b (tela preta).",
+        "see": "O slide na tela desliza do lado para o qual você se moveu; o deck no computador segue.",
+        "fix": ""
+      },
+      "8": {
+        "does": "O último informa, byte por byte: os bits modificadores, os números das teclas e o que cada prensa digita com o layout da placa.",
+        "see": "<code>down mod 02 key 04 types 'A'</code> então <code>up all zero</code> para A maiúsculo.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Um pressionamento de tecla, do botão à letra",
+        "intro": "Digite na caixa ou pressione uma tecla abaixo e siga: a placa transforma o caractere em um número-chave com configuração de layout ITS, envia 8 bytes e o computador transforma o número novamente em um caractere com layout ITS. Defina os dois layouts de forma diferente e digite <code>yes</code>: essa é a correção do bug <code>layout de</code>."
+      },
+      "1": {
+        "title": "Por que a placa não reproduz no seu alto-falante",
+        "intro": "Seu JBL reproduz música através de áudio Bluetooth clássico. O ESP32-S3 possui apenas Bluetooth LE, portanto não pode transmitir para ele, mas pode ser o controle remoto do telefone que possui. Pressione uma tecla de mídia para segui-lo ou tente o caminho direto para ver onde ele falha."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Seis visualizações. Mídia e slides são modos: aí o botão é o controle remoto (clique, clique duas vezes, segure) e uma espera de 2 segundos continua. Nas outras visualizações, um clique prossegue normalmente."
+      }
+    },
+    "steps": [
+      "Mesma fiação de tela. Opcional: dois fios jumper em GPIO 1 e GPIO 2 com as outras pontas soltas (toque nas teclas para volume). Grave <code>ble-lab-b6</code>.",
+      "No seu telefone ou Mac, abra as configurações de Bluetooth e emparelhe o <b>Bench B6</b>. <b>Ponto de verificação 1:</b> bloqueie e digite na barra de status, <code>secured: Just Works, bonded</code> no monitor.",
+      "Reproduza música no telefone (no JBL, se desejar). Na visualização de mídia: clique, clique duas vezes. <b>Ponto de verificação 2:</b> a música pausa, retoma e pula.",
+      "Digite <code>touch on</code> (tire as mãos dos fios) e toque no fio GPIO 2. <b>Ponto de verificação 3:</b> o volume aumenta.",
+      "Abra o Notes, defina <code>layout</code> para corresponder ao computador e <code>type yes, this is the bench</code>. <b>Ponto de verificação 4:</b> aparece exatamente esse texto.",
+      "Segure o botão por 2 segundos para acessar os slides, abra uma apresentação e clique nela.",
+      "Clique para visualizar as teclas e leia um toque: bits modificadores, número da chave e, em seguida, a liberação."
+    ],
+    "note": "Enquanto um iPhone ou iPad está conectado a um teclado de hardware, seu teclado na tela fica oculto: desconecte a placa (ou desligue o Bluetooth) para recuperá-la. Para desemparelhar, esqueça a placa em ambos os lados (<code>forget</code> aqui, “Forget This Device” ali). O ESP32-S3 possui apenas Bluetooth LE: ele não pode transmitir áudio para um alto-falante ou fones de ouvido (isso é Bluetooth clássico, A2DP), então a placa controla o telefone e o telefone reproduz no seu JBL. As teclas de volume e faixa vão para qualquer aplicativo com foco em áudio. Os hosts discordam sobre quais caracteres Option/AltGr residem e onde, portanto, a tabela alemã digita apenas o que pode digitar da mesma maneira no Mac e no Windows."
+  },
+  "B7": {
+    "title": "Música",
+    "heading": "Um instrumento MIDI Bluetooth",
+    "goal": "A placa se torna um instrumento MIDI via Bluetooth LE, usando o serviço BLE-MIDI padrão que o GarageBand, a configuração de áudio MIDI, os aplicativos de sintetizador Android e o Chrome entendem. MIDI carrega notas, não som: o sintetizador do outro lado emite o som (e pode enviá-lo para o seu JBL). Toque com o botão, cinco fios de toque, comandos seriais e uma bateria eletrônica de 16 passos; notas tocadas do outro lado iluminam a faixa de piano da prancha e seu LED. Você verá como as notas são compactadas com carimbos de data/hora e por que o intervalo de conexão define a latência.",
+    "goalLine": "Toque as notas da placa em um sintetizador e veja as notas do sintetizador na placa.",
+    "goalCheck": [
+      "O GarageBand (ou a guia Música do aplicativo ble) lista o <b>Bench B7</b> e emite um som quando você clica no botão.",
+      "<code>tune twinkle</code> toca a música; <code>beat house</code> + <code>seq on</code> toca bateria no canal 10.",
+      "As notas tocadas no teclado do sintetizador iluminam a faixa do piano da placa em azul e o LED assume a cor de cada nota.",
+      "A visualização do link mostra o intervalo de conexão e você pode dizer quanto tempo uma nota pode esperar pelo rádio."
+    ],
+    "learn": [
+      "Mensagens MIDI",
+      "Pacotes BLE-MIDI",
+      "carimbos de data/hora",
+      "status de execução",
+      "intervalo de conexão = latência",
+      "toque capacitivo",
+      "Bateria MIDI geral"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B7 e o atualiza.",
+        "see": "<code>advertising as MIDI instrument \"Bench B7\"</code>, a lista de comandos, a visualização das teclas com cinco teclas e uma faixa de piano.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "O macOS se conecta à placa como um dispositivo MIDI (pode pedir para emparelhar: aceitar). Em seguida, abra o GarageBand com um instrumento de software: ele ouve todos os dispositivos MIDI.",
+        "see": "<code>+ connected</code>, <code>asked for a 7.5-15 ms interval (low latency)</code>, <code>+ a synth is listening (subscribed)</code>. A visualização das teclas diz “escuta de sintetizador”.",
+        "fix": "iPhone/iPad: GarageBand → abrir um teclado → configurações (engrenagem) → Avançado → Dispositivos Bluetooth MIDI → Bench B7. Android: um aplicativo BLE-MIDI (por exemplo, “MIDI BLE Connect”) mais qualquer sintetizador. Chrome: a guia Música do aplicativo ble."
+      },
+      "2": {
+        "does": "Toca a próxima nota da escala (300 ms). Clique duplo = um acorde. Segure por menos de 2 s = todas as notas desligadas.",
+        "see": "Um som do GarageBand; a tonalidade acende em violeta na faixa do piano; o lançamento desenha uma barra violeta.",
+        "fix": "Sem som, mas “escuta de sintetizador”: no GarageBand, escolha uma faixa de instrumento de software (não áudio) e aumente o volume."
+      },
+      "3": {
+        "does": "Agenda toda uma música de domínio público no ritmo atual. loop() envia cada nota no momento devido.",
+        "see": "<code>tune twinkle: 14 notes, 8.4 s</code> e a melodia do sintetizador.",
+        "fix": ""
+      },
+      "4": {
+        "does": "A bateria eletrônica: 4 baterias x 16 passos no canal MIDI 10, onde o General MIDI mantém a bateria (36 bumbo, 38 caixa, 42 chimbal, 39 palmas).",
+        "see": "O playhead da visualização do sequenciador percorre a grade; O GarageBand toca bateria (escolha uma faixa de bateria para obter o som real).",
+        "fix": "A bateria soa como notas de piano: o instrumento da faixa não é uma bateria."
+      },
+      "5": {
+        "does": "Cinco fios jumper no GPIO 1, 2, 6, 13, 14 (pontas soltas) tornam-se chaves da escala pentatônica. Tire as mãos enquanto mede a linha de base.",
+        "see": "<code>touch on: 5 keys, pentatonic from C4</code>; tocar na extremidade de um fio acende sua tonalidade e toca a nota, um toque mais firme = mais alto.",
+        "fix": "GPIO 13 e 14 são os fios do RC522 da trilha RFID: desconecte o leitor ou use as três primeiras teclas."
+      },
+      "6": {
+        "does": "O GarageBand (ou o piano ble-app) envia MIDI de volta para a placa conforme a gravação.",
+        "see": "Teclas azuis na faixa do piano, barras azuis no rolo, LED na cor da nota, linhas <code>&lt; note E4 vel 96 ch 1</code>.",
+        "fix": "Em um Mac, o GarageBand não envia para dispositivos MIDI: use o piano ble-app ou um DAW com saída MIDI."
+      },
+      "7": {
+        "does": "Explica a latência: as notas aguardam o próximo evento de conexão.",
+        "see": "Seu intervalo (7,5-15 ms se o host concordar, geralmente 11,25 ou 15 em dispositivos Apple) e pressionar para passar para o próximo tique.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Uma nota, byte por byte",
+        "intro": "Toque o pequeno teclado (clique ou as teclas A a K no seu computador). As notas pressionadas em um evento de conexão compartilham um pacote. Observe o cabeçalho, os carimbos de data e hora, o byte de status e o status de execução, o truque que descarta bytes de status repetidos."
+      },
+      "1": {
+        "title": "Por que as notas esperam: o intervalo de conexão",
+        "intro": "Um dispositivo conectado só pode conversar em eventos de conexão, um a cada intervalo. Escolha um intervalo e toque: cada nota aguarda o próximo evento. Em seguida, compare um sintetizador que reproduz notas quando elas chegam com um que usa carimbos de data/hora."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Cinco visualizações. Nas teclas, sequenciador e rolagem, o botão é o instrumento (clique em uma nota, clique duas vezes em um acorde ou inicie/pare a bateria, segure para desligar todas as notas, segure 2 s para seguir em frente)."
+      }
+    },
+    "steps": [
+      "Mesma fiação de tela. Opcional: cinco fios jumper em GPIO 1, 2, 6, 13, 14 (desconecte o RC522 primeiro). Grave <code>ble-lab-b7</code>.",
+      "Conecte-se do GarageBand (iPhone/iPad), Configuração de áudio MIDI + GarageBand (Mac), um aplicativo BLE-MIDI (Android) ou a guia Música do aplicativo ble (Chrome). <b>Ponto de verificação 1:</b> “escuta do sintetizador” na visualização das teclas.",
+      "Clique no botão algumas vezes e depois clique duas vezes. <b>Ponto de verificação 2:</b> notas e um acorde do sintetizador.",
+      "<code>tune ode</code>, depois <code>beat funk</code> e <code>seq on</code>. <b>Ponto de verificação 3:</b> uma melodia e um ritmo de bateria.",
+      "Toque o teclado do sintetizador. <b>Ponto de verificação 4:</b> teclas azuis e um LED colorido na placa.",
+      "Abra a visualização do link e leia seu intervalo. Experimente <code>bpm 200</code> com a bateria e ouça: ainda parece apertado?"
+    ],
+    "note": "MIDI são instruções, não áudio: a placa nunca emite som (não tem alto-falante). O áudio do sintetizador pode ir a qualquer lugar onde possa ser reproduzido, incluindo seu JBL, através do telefone ou do próprio Bluetooth do Mac. Os hosts da Apple geralmente concedem intervalos de conexão de 11,25 a 15 ms para MIDI, portanto, uma nota aguarda até um intervalo; os carimbos de data e hora dentro de cada pacote permitem que um bom sintetizador mantenha o ritmo de qualquer maneira. Se o Mac solicitar o emparelhamento, aceite: a placa permite a ligação Just Works. Apenas músicas de domínio público são integradas."
+  },
+  "B8": {
+    "title": "Anfitrião",
+    "heading": "Troque funções: seus tipos de teclado na placa",
+    "goal": "Até agora um telefone ou um laptop era a central e a placa respondia. Aqui a placa é a central, assim como o seu notebook. Ele encontra dispositivos conectáveis, conecta e explora suas tabelas GATT (somente leitura: apenas os dados básicos públicos, como nome, fabricante e bateria). Em seguida, ele hospeda seu próprio teclado e mouse BLE: ele emparelha (a placa mostra uma chave de acesso, você a digita no teclado), lê a descrição do próprio teclado de seus relatórios (o Mapa de Relatório), assina e transforma os bytes brutos em texto e um cursor de pintura na tela.",
+    "goalLine": "Emparelhe seu teclado BLE com a placa, digite na tela e entenda cada byte que o teclado envia.",
+    "goalCheck": [
+      "<code>host</code> termina com <code>+ hosting: keyboard media keys</code> (ou <code>mouse</code>), depois de digitar a chave de acesso no teclado.",
+      "O que você digita aparece na visualização do <b>teclado</b>; Shift, Ctrl, Alt e Cmd acendem enquanto são pressionados; <code>layout de</code> troca Y e Z e mostra ä ö ü ß.",
+      "Na visualização de <b>relatórios</b> você pode nomear cada byte colorido: modificadores (âmbar), códigos de teclas (azul-petróleo), X do mouse (azul), Y (violeta), roda (coral).",
+      "Após um ciclo de energia, a placa se reconecta sozinha ao teclado vinculado, sem chave de acesso."
+    ],
+    "learn": [
+      "papel central",
+      "descoberta de serviço",
+      "HID sobre GATT (HOGP)",
+      "Análise do mapa de relatório",
+      "entrada de senha como central",
+      "Assinar CCCD",
+      "códigos-chave vs layouts",
+      "unir e reconectar"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "commands": {
+      "0": {
+        "does": "Constrói o laboratório B8 e escreve-o na placa. NimBLE-Arduino já foi baixado (B1).",
+        "see": "<code>ble-lab-b8: NimBLE 2.5.1 up, address …</code>, a lista de comandos e a visualização de <b>dispositivos</b> são preenchidas.",
+        "fix": "“Falha ao conectar”: segure BOOT, toque em RST, solte BOOT e execute-o novamente."
+      },
+      "1": {
+        "does": "Abre o monitor serial (e reinicia a placa).",
+        "see": "<code>Bluetooth lab B8 Host (ble-lab-b8)</code> e os comandos.",
+        "fix": ""
+      },
+      "2": {
+        "does": "Um teclado já emparelhado com o seu Mac só fala com o Mac. O modo de emparelhamento faz com que ele anuncie para qualquer pessoa: geralmente segure a tecla do Bluetooth ou do canal por 3s até que sua luz pisque rapidamente. Teclados multicanais: escolha um canal que seu Mac não esteja usando.",
+        "see": "A visualização de <b>dispositivos</b>: seu teclado próximo ao topo com um ícone de teclado e <b>HID</b>.",
+        "fix": "Não está lá: ele ainda está conectado ao Mac (mudar de canal ou removê-lo nas configurações de Bluetooth do Mac). Os teclados Apple Magic usam Bluetooth clássico e nunca aparecem aqui."
+      },
+      "3": {
+        "does": "Imprime os dispositivos conectáveis, primeiro os mais fortes. Os beacons são deixados de fora: eles não podem ser conectados.",
+        "see": "<code>  1   -48 dBm  keyboard/mouse  C4:7D:2A:91:0E:33  Bench Keys  [HID]</code>",
+        "fix": ""
+      },
+      "4": {
+        "does": "Envia CONNECT_IND para o dispositivo 1 (agora a placa escolhe o tempo de conexão), depois explora: descobre cada serviço, característica e descritor e lê os princípios públicos.",
+        "see": "<code>&gt; CONNECT_IND to Bench Keys</code>, <code>+ connected: we are the central</code>, <code>+ 5 services, 19 characteristics in 820 ms</code>, <code>- it is a keyboard/mouse (1812): type host</code>. A visualização <b>explorar</b> mostra a árvore; Os valores HID dizem “bloqueado até emparelhado”.",
+        "fix": "<code>no answer from …</code>: interrompeu a publicidade (o modo de emparelhamento expira após aproximadamente 60 s): inicie novamente."
+      },
+      "5": {
+        "does": "Pares (vínculo + senha + Conexões Seguras), lê o Mapa de Relatório, encontra cada relatório de entrada através de seu descritor 2908 e assina (grava 01 00 em seu CCCD).",
+        "see": "Seis dígitos grandes na tela e <code>! type 482915 on the keyboard, then Enter</code>. Digite-os no teclado e pressione Enter: <code>+ secured: passkey, bonded, key 16 B</code>, <code>&lt; Report Map: 72 bytes, 11 input fields</code>, <code>&gt; CCCD 01 00: report 1 (keyboard)</code>, <code>+ hosting: keyboard media keys</code>. A visualização salta para o <b>teclado</b>.",
+        "fix": "<code>pairing failed</code>: o teclado saiu do modo de emparelhamento, ou ainda tem um vínculo antigo com a placa: <code>forget</code>, remova-o do lado do teclado (modo de emparelhamento novamente), <code>connect</code>, <code>host</code>."
+      },
+      "6": {
+        "does": "Cada pressionamento de tecla é uma notificação: a placa compara com o anterior e adiciona as teclas recém-pressionadas. Backspace exclui, Enter inicia uma nova linha, Esc limpa.",
+        "see": "Seu texto na visualização do <b>teclado</b> com um cursor piscando; o modificador fica em âmbar claro enquanto você mantém pressionada Shift, Ctrl, Alt ou Cmd; as teclas de mídia mostram um brinde violeta.",
+        "fix": "Letras erradas (y e z trocadas)? Veja o próximo comando."
+      },
+      "7": {
+        "does": "Os códigos-chave são posições, não letras. A placa os transforma em personagens com o layout que você escolher: americano ou alemão.",
+        "see": "<code>- layout German (QWERTZ): the same keys, other letters</code>. Agora a chave impressa Z dá z, e ä ö ü ß aparece.",
+        "fix": ""
+      },
+      "8": {
+        "does": "Os relatórios de entrada brutos, os mais recentes na parte inferior, cada byte colorido pelo campo Mapa de Relatório ao qual pertence.",
+        "see": "<code>#1 kbd 02 00 0B 00 00 00 00 00</code> com 02 âmbar (Left Shift) e 0B verde-azulado (a tecla H), e a linha decodificada abaixo dele.",
+        "fix": ""
+      },
+      "9": {
+        "does": "Protocolo de inicialização: o formato fixo de 8 bytes que todo BIOS entende, sem ler o Report Map. Compare com o protocolo de relatório.",
+        "see": "Linhas <code>&gt; CCCD 01 00: report 0 (boot keyboard)</code> e <code>bootK</code> na visualização de relatórios. <code>boot off</code> volta.",
+        "fix": "<code>no Protocol Mode: this device has no boot mode</code>: alguns teclados não oferecem isso."
+      },
+      "10": {
+        "does": "Um mouse não tem teclas nem tela, então o emparelhamento volta ao Just Works (sem dígitos). Seu mapa de relatório descreve os botões X, Y e a roda com os tamanhos de bits que desejar.",
+        "see": "<code>+ secured: Just Works, bonded</code>, <code>+ hosting: mouse</code> e a visualização do <b>mouse</b>: o botão esquerdo desenha, o direito muda de cor, o meio limpa, a roda define o pincel.",
+        "fix": "O cursor passa por: aquele mouse reporta em passos largos; a placa já os divide pela metade."
+      },
+      "11": {
+        "does": "O vínculo (chaves) é salvo no NVS. Quando o teclado anunciar novamente (pressione uma tecla para ativá-lo), a placa reconhecerá seu endereço e se reconectará.",
+        "see": "<code>+ bonded Bench Keys is back: reconnecting</code>, depois <code>+ secured: …</code> sem senha e <code>+ hosting</code>.",
+        "fix": "Teclados que se escondem atrás de um endereço privado em mudança (RPA) podem não ser reconhecidos: <code>connect</code> + <code>host</code> manualmente."
+      },
+      "12": {
+        "does": "Explore um dispositivo que não seja um teclado. Apenas o básico público é lido, nada é escrito.",
+        "see": "Alguns serviços, principalmente um UUID de fornecedor longo e <code>- JBL app's own service only: audio uses Classic BT</code>. O áudio em si nunca passa por BLE neste alto-falante e este chip não possui Bluetooth clássico.",
+        "fix": "Não está na lista: ele anuncia BLE apenas enquanto o aplicativo JBL está sendo visualizado ou logo após ser ligado."
+      },
+      "13": {
+        "does": "Exclui todos os vínculos da placa.",
+        "see": "<code>- every bond deleted: pair again to use a keyboard</code>. Remova também a placa do lado do teclado (modo de emparelhamento), ou ela recusará o próximo emparelhamento.",
+        "fix": ""
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Da digitalização ao pressionamento de tecla, passo a passo",
+        "intro": "Tudo o que acontece entre a publicidade do seu teclado e um <b>h</b> aparecendo na placa, pacote por pacote. Escolha uma história: o primeiro emparelhamento, o retorno após desligar e ligar a energia ou explorar seu alto-falante JBL. Use ◀ ▶ ou deixe tocar; a caixa abaixo de cada etapa mostra os bytes reais."
+      },
+      "1": {
+        "title": "Decodifique você mesmo um relatório",
+        "intro": "Um teclado nunca envia letras, apenas posições-chave e bits. Escolha um Mapa de Relatório e pressione as teclas do pequeno teclado ou arraste no mouse pad: o relatório voa para a placa e cada campo acende por sua vez, com o item Mapa de Relatório que o definiu. Alternar US/DE: o mesmo código chave se transforma em outra letra."
+      },
+      "2": {
+        "title": "O que a tela mostra",
+        "intro": "Sete visualizações. Um clique vai para o próximo, um clique duplo executa a ação no canto inferior esquerdo, um toque longo dá o próximo passo: conectar, hospedar e desconectar."
+      }
+    },
+    "steps": [
+      "Mesma fiação de cada laboratório BLE (a tela; o botão é opcional). Grave <code>ble-lab-b8</code> e abra o monitor.",
+      "Coloque seu teclado BLE no modo de emparelhamento em um canal que o Mac não está usando. <b>Ponto de verificação 1:</b> aparece na visualização de <b>dispositivos</b> com <b>HID</b>.",
+      "<code>connect 1</code> (ou clique duas vezes para selecioná-lo e pressione longamente). <b>Ponto de verificação 2:</b> a visualização <b>explorar</b> lista os dispositivos de interface humana 1800, 180A, 180F e 1812 com suas características de relatório.",
+      "<code>host</code> (ou um toque longo). Digite os seis dígitos no teclado e pressione Enter. <b>Ponto de verificação 3:</b> <code>+ hosting: keyboard</code> e a visualização do <b>teclado</b>.",
+      "Digite uma frase, segure Shift, tente Backspace e Enter. Se você tiver um teclado alemão: <code>layout de</code>. <b>Ponto de verificação 4:</b> seu texto no TFT, incluindo tremas.",
+      "Clique em <b>relatórios</b> e nomeie cada byte colorido; compare com “Decodifique você mesmo um relatório” acima. Então <code>boot on</code>, <code>host</code>: 8 bytes fixos.",
+      "Opcional: <code>disconnect</code>, emparelhe o mouse da mesma maneira e pinte na visualização do <b>mouse</b>.",
+      "Desconecte e reconecte a placa e pressione uma tecla no teclado. <b>Ponto de verificação 5:</b> ele reconecta e hospeda sem uma chave de acesso.",
+      "Explore seu alto-falante JBL: <code>connect &lt;n&gt;</code>. Veja por que não mostra nada sobre áudio."
+    ],
+    "note": "O Explore se conecta apenas aos dispositivos que você escolhe e lê apenas os valores públicos padrão (nome, aparência, fabricante, modelo, firmware, bateria, ID PnP); ele nunca grava em um dispositivo, exceto as duas configurações HID padrão em um teclado ou mouse que você hospeda (o CCCD para assinatura, modo de protocolo para inicialização). Conecte-se apenas aos seus próprios dispositivos. Um link de cada vez: desconecte antes de conectar ao próximo dispositivo. Um teclado conectado à placa pode parar de funcionar com o Mac nesse canal até que você o emparelhe novamente. A visualização do teclado usa a fonte integrada da tela, que tem ä ö ü Ä Ö Ü ß mas não tem €. O BLE mantém o ID do relatório fora da notificação: ele reside no descritor de referência do relatório (2908), e é por isso que os bytes na visualização dos relatórios começam com os dados."
+  }
+}

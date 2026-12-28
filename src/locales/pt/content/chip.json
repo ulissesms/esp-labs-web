@@ -1,0 +1,1429 @@
+{
+  "headline": {
+    "cores": {
+      "unit": "núcleos",
+      "label": "Núcleos Xtensa LX7"
+    },
+    "cpu-mhz": {
+      "unit": "MHz",
+      "label": "Relógio superior da CPU"
+    },
+    "sram": {
+      "unit": "KB",
+      "label": "SRAM no chip"
+    },
+    "rom": {
+      "unit": "KB",
+      "label": "ROM de inicialização"
+    },
+    "gpio": {
+      "unit": "GPIOs",
+      "label": "Pinos programáveis"
+    },
+    "adc-channels": {
+      "unit": "canais",
+      "label": "Entradas ADC de 12 bits"
+    },
+    "wifi-rate": {
+      "unit": "Mbps",
+      "label": "Taxa de dados Wi-Fi máxima"
+    },
+    "deep-sleep": {
+      "unit": "μA",
+      "label": "Corrente de sono profundo"
+    }
+  },
+  "facts": {
+    "home-dual-core": {
+      "text": "Dois núcleos Xtensa LX7 de 32 bits em até 240 MHz, com unidade de ponto flutuante, barramento de dados de 128 bits e instruções SIMD."
+    },
+    "home-radio": {
+      "text": "Wi-Fi (802.11b/g/n, 2,4 GHz) e Bluetooth 5 LE compartilham uma antena, com mecanismo de coexistência integrado."
+    },
+    "home-matrix": {
+      "text": "Quase qualquer sinal periférico pode ir para quase qualquer pino: a matriz GPIO roteia 175 entradas e 184 saídas."
+    },
+    "home-psram": {
+      "text": "Até 32 MB de flash externo ou PSRAM são mapeados diretamente no espaço de endereço da CPU através dos caches."
+    },
+    "home-ulp": {
+      "text": "Dois pequenos coprocessadores (ULP-RISC-V e ULP-FSM) continuam lendo os sensores enquanto os núcleos principais dormem."
+    },
+    "home-3v3": {
+      "text": "Ele funciona de 3,0 a 3,6 V. Seus pinos não são tolerantes a 5 V."
+    }
+  },
+  "blocks": {
+    "cpu": {
+      "name": "CPU",
+      "short": "Dois núcleos Xtensa LX7 em até 240 MHz",
+      "facts": {
+        "cpu-cores": {
+          "text": "Xtensa LX7 dual-core de 32 bits, pipeline de cinco estágios, até 240 MHz, com unidade de ponto flutuante."
+        },
+        "cpu-reset-clock": {
+          "text": "Após o reset a CPU roda a partir do cristal de 40 MHz dividido por 2, ou seja, 20 MHz, até que o firmware mude para o PLL."
+        }
+      }
+    },
+    "ulp": {
+      "name": "Coprocessadores ULP",
+      "short": "Um minúsculo RISC-V e uma máquina de estado que funciona enquanto a CPU dorme",
+      "facts": {
+        "ulp-two": {
+          "text": "Dois coprocessadores, ULP-RISC-V e ULP-FSM, ambos em 17,5 MHz com 8 KB de memória lenta RTC. Apenas um pode correr por vez."
+        },
+        "ulp-reach": {
+          "text": "Eles podem ler os ADCs, tocar nos pinos e no sensor de temperatura, acionar RTC GPIOs e RTC I2C e, em seguida, ativar a CPU principal."
+        }
+      }
+    },
+    "gdma": {
+      "name": "GDMA",
+      "short": "Move dados entre memória e periféricos sem a CPU",
+      "facts": {
+        "gdma-channels": {
+          "text": "Cinco canais de transmissão e cinco canais de recepção, compartilhados por SPI2, SPI3, UHCI0, I2S0, I2S1, LCD/CAM, AES, SHA, ADC e RMT."
+        },
+        "gdma-reach": {
+          "text": "Atinge até 480 KB de RAM interna e 32 MB de RAM externa, mas não a SRAM usada como cache."
+        }
+      }
+    },
+    "gpio": {
+      "name": "GPIO e IO MUX",
+      "short": "45 pinos e uma matriz que roteia quase qualquer sinal para quase qualquer pino",
+      "spark": {
+        "unit": "pinos"
+      },
+      "facts": {
+        "gpio-count": {
+          "text": "45 GPIOs, numerados de 0 a 21 e 26 a 48. Cada um pode ser uma entrada ou uma saída."
+        },
+        "gpio-matrix": {
+          "text": "A matriz GPIO conecta 175 entradas periféricas e 184 saídas periféricas a qualquer pino. Sinais rápidos (SPI, JTAG, UART) podem passar pelo IO MUX para melhor tempo."
+        },
+        "gpio-drive": {
+          "text": "Cada pino aciona cerca de 5, 10, 20 ou 40 mA. O padrão é 20 mA (10 mA no GPIO17/18, 40 mA no GPIO19/20)."
+        },
+        "gpio-pulls": {
+          "text": "Os resistores pull-up e pull-down internos têm cerca de 45 kΩ: bom para um botão, muito fraco para um barramento I2C longo."
+        },
+        "gpio-5v": {
+          "text": "As entradas aceitam até a alimentação mais 0,3 V. Os pinos não são tolerantes a 5 V."
+        },
+        "gpio-hold": {
+          "text": "Um pino pode ser travado (mantido) para manter seu nível durante uma reinicialização do watchdog ou sono profundo."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Escreva 1 para definir a saída desse pino como alta (GPIO0-31). Os bits escritos 0 são deixados sozinhos."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Escreva 1 para transformar esse pino em uma saída (GPIO0-31)."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "O nível no GPIO0-31, um bit por pino: 1 alto, 0 baixo."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Qual sinal de saída periférica aciona o pino x. 256 significa saída GPIO simples."
+            },
+            "1": {
+              "does": "Inverta a saída."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "Pull-down interno ativado."
+            },
+            "1": {
+              "does": "Pull-up interno ativado."
+            },
+            "2": {
+              "does": "Entrada habilitada."
+            },
+            "3": {
+              "does": "Força da unidade: 0 é cerca de 5 mA, 3 é cerca de 40 mA."
+            },
+            "4": {
+              "does": "Qual função IO MUX o pino assume (a função 1 é GPIO na maioria dos pinos)."
+            }
+          }
+        }
+      }
+    },
+    "rtc": {
+      "name": "RTC e gerenciamento de energia",
+      "short": "O canto sempre ativo que executa os modos de suspensão e ativa o chip",
+      "facts": {
+        "rtc-modes": {
+          "text": "Quatro modos de energia predefinidos: Ativo, Suspensão de modem, Suspensão leve e Suspensão profunda. No sono profundo, apenas o RTC permanece ligado."
+        },
+        "rtc-memory": {
+          "text": "16 KB de memória RTC (8 KB rápido, 8 KB lento) mantém seu conteúdo durante o sono profundo."
+        },
+        "rtc-wake": {
+          "text": "Do sono profundo, apenas os GPIOs RTC (0-21), o temporizador RTC, o toque e o ULP podem ativar o chip."
+        }
+      }
+    },
+    "sram": {
+      "name": "SRAM",
+      "short": "512 KB de RAM rápida no chip para seu código e dados",
+      "facts": {
+        "sram-size": {
+          "text": "512 KB de SRAM no chip, mais 16 KB de SRAM RTC. Parte disso pode ser dada aos caches."
+        },
+        "sram-speed": {
+          "text": "A CPU geralmente lê SRAM dentro de um único ciclo de clock."
+        }
+      }
+    },
+    "rom": {
+      "name": "ROM",
+      "short": "384 KB de código de fábrica: o bootloader e o modo de download",
+      "facts": {
+        "rom-size": {
+          "text": "384 KB de memória somente leitura com código de inicialização e rotinas de baixo nível. Não pode ser alterado."
+        },
+        "rom-download": {
+          "text": "Com GPIO0 e GPIO46 baixos na reinicialização, a ROM aguarda um novo firmware via UART ou USB em vez de executar o seu."
+        }
+      }
+    },
+    "flash-psram": {
+      "name": "Grave e PSRAM",
+      "short": "O flash do módulo contém seu programa; PSRAM adiciona megabytes de RAM",
+      "facts": {
+        "flash-psram-size": {
+          "text": "Até 1 GB de flash externo e 1 GB de RAM externa, mapeados 32 MB por vez através dos caches."
+        },
+        "flash-psram-clock": {
+          "text": "O flash funciona em até 80 MHz por padrão; seus setores levam cerca de 100.000 ciclos de apagamento."
+        },
+        "flash-psram-pins": {
+          "text": "GPIO26-32 carrega o barramento flash e PSRAM octal também leva GPIO33-37."
+        }
+      }
+    },
+    "cache": {
+      "name": "Cache",
+      "short": "Mantém flash recente e PSRAM em SRAM rápida",
+      "facts": {
+        "cache-sizes": {
+          "text": "Um cache de instruções de 16 ou 32 KB e um cache de dados de 32 ou 64 KB, compartilhado por ambos os núcleos."
+        }
+      }
+    },
+    "efuse": {
+      "name": "eFuse",
+      "short": "4096 bits únicos: endereço MAC, chaves e configurações de inicialização",
+      "facts": {
+        "efuse-size": {
+          "text": "4.096 bits de memória programável única, 1.792 deles gratuitos para usuários (chaves, ID do dispositivo)."
+        },
+        "efuse-one-way": {
+          "text": "Uma vez gravado em 1, um bit eFuse nunca volta a 0."
+        }
+      }
+    },
+    "crypto": {
+      "name": "Aceleradores criptográficos",
+      "short": "Hardware SHA, AES, RSA, HMAC e assinaturas digitais",
+      "facts": {
+        "crypto-set": {
+          "text": "SHA (SHA-1 até SHA-512), AES-128/256, RSA, HMAC e um bloco de assinatura digital RSA, muito mais rápido que software."
+        },
+        "crypto-flash": {
+          "text": "Firmware e dados no flash externo e PSRAM podem ser criptografados e descriptografados instantaneamente com o XTS-AES."
+        }
+      }
+    },
+    "rng": {
+      "name": "Gerador de números aleatórios",
+      "short": "Números aleatórios verdadeiros de ruído térmico",
+      "facts": {
+        "rng-source": {
+          "text": "Cada leitura de 32 bits de RNG_DATA_REG é um número aleatório verdadeiro, propagado por ruído ADC e jitter de clock."
+        },
+        "rng-entropy": {
+          "text": "Para entropia total, mantenha uma fonte ADC em execução (o SAR ADC ou o ADC de alta velocidade do rádio); o jitter do relógio sozinho é mais fraco."
+        }
+      }
+    },
+    "uart": {
+      "name": "UART",
+      "short": "Três portas seriais, aquela que você vê no monitor serial",
+      "spark": {
+        "unit": "Mbps"
+      },
+      "facts": {
+        "uart-count": {
+          "text": "Três controladores UART (UART0, 1, 2) em até 5 Mbps, com modos RS485 e IrDA."
+        },
+        "uart-frame": {
+          "text": "5 a 8 bits de dados, paridade opcional e 1, 1,5 ou 2 bits de parada. (A folha de dados também lista 3 bits de parada; o TRM não.)"
+        },
+        "uart-fifo": {
+          "text": "Os três UARTs compartilham 1.024 bytes de RAM FIFO, podem detectar a taxa de transmissão e lidar com o controle de fluxo RTS/CTS no hardware."
+        },
+        "uart-boot": {
+          "text": "O UART0 fica no GPIO43 (TX) e 44 (RX), onde a ROM imprime seu log de inicialização."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Leia um byte recebido ou escreva um para enviar."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Parte inteira do divisor de taxa de transmissão."
+            },
+            "1": {
+              "does": "Parte fracionária do divisor."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Bytes aguardando no FIFO de recebimento."
+            },
+            "1": {
+              "does": "Bytes ainda no FIFO de transmissão."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Modo de paridade."
+            },
+            "1": {
+              "does": "Verificação de paridade ativada."
+            },
+            "2": {
+              "does": "Bits de dados (3 significa 8)."
+            },
+            "3": {
+              "does": "Comprimento do bit de parada."
+            },
+            "4": {
+              "does": "Faça um loop TX de volta ao RX para um autoteste."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "Fonte de relógio: 1 APB_CLK, 2 RC_FAST_CLK, 3 XTAL_CLK."
+            },
+            "1": {
+              "does": "Divisor na frente do gerador de baud."
+            }
+          }
+        }
+      }
+    },
+    "i2c": {
+      "name": "I2C",
+      "short": "Barramento de dois fios para sensores e pequenos displays",
+      "spark": {
+        "unit": "Mbps"
+      },
+      "facts": {
+        "i2c-count": {
+          "text": "Dois controladores I2C, cada um mestre ou escravo, com endereços de 7 e 10 bits."
+        },
+        "i2c-speed": {
+          "text": "Modo Padrão (100 kbit/s) e Rápido (400 kbit/s); a folha de dados soma 800 kbit/s se os pull-ups forem fortes o suficiente."
+        },
+        "i2c-commands": {
+          "text": "No modo master você enfileira até oito comandos (write, read, stop...) e o hardware executa toda a transação."
+        },
+        "i2c-pullups": {
+          "text": "SDA e SCL são dreno aberto: o barramento precisa de resistores pull-up e os internos de 45 kΩ são fracos."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Quanto tempo o SCL permanece baixo, em ciclos de clock do módulo."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "1 torna o controlador um mestre."
+            },
+            "1": {
+              "does": "Comece a executar os comandos na fila."
+            },
+            "2": {
+              "does": "0 para SDA de dreno aberto."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "O último bit ACK: 0 ACK, 1 NACK."
+            },
+            "1": {
+              "does": "O ônibus está ocupado."
+            },
+            "2": {
+              "does": "Outro mestre ganhou o ônibus."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Leia do RX FIFO, escreva para o TX FIFO."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "Primeiro comando: código de operação (1 WRITE, 2 STOP, 3 READ, 4 END, 6 RSTART) e contagem de bytes."
+            },
+            "1": {
+              "does": "Defina quando o comando foi executado."
+            }
+          }
+        }
+      }
+    },
+    "i2s": {
+      "name": "I2S",
+      "short": "Entrada e saída de áudio digital: microfones, amplificadores, codecs",
+      "spark": {
+        "unit": "MHz"
+      },
+      "facts": {
+        "i2s-count": {
+          "text": "Duas interfaces I2S (I2S0, I2S1) com unidades de transmissão e recepção separadas que funcionam ao mesmo tempo."
+        },
+        "i2s-format": {
+          "text": "Amostras de 8, 16, 24 ou 32 bits de 8 a 192 kHz, com bit clock de 10 kHz a 40 MHz."
+        },
+        "i2s-pdm": {
+          "text": "Somente o I2S0 converte microfones PDM em PCM e PCM em PDM."
+        },
+        "i2s-dma": {
+          "text": "O áudio passa por um DMA dedicado, sem que a CPU copie cada amostra."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Reinicialize a unidade receptora."
+            },
+            "1": {
+              "does": "Comece a receber."
+            },
+            "2": {
+              "does": "Pegue BCK e WS de fora (escravo)."
+            },
+            "3": {
+              "does": "Modo mono."
+            },
+            "4": {
+              "does": "Modo de recepção PDM."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Reinicialize a unidade de transmissão."
+            },
+            "1": {
+              "does": "Comece a enviar."
+            },
+            "2": {
+              "does": "Modo mono."
+            },
+            "3": {
+              "does": "Quais canais transportam dados."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Divisor de bit-clock (nunca 1)."
+            },
+            "1": {
+              "does": "Bits por amostra menos 1:15 para 16 bits."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Parte inteira do divisor do relógio."
+            },
+            "1": {
+              "does": "Receba o relógio ativado."
+            },
+            "2": {
+              "does": "Fonte de relógio: 0 XTAL, 1 PLL_D2, 2 PLL_F160M, 3 entradas MCLK."
+            }
+          }
+        }
+      }
+    },
+    "spi": {
+      "name": "SPI",
+      "short": "Barramento rápido de quatro fios para telas, leitores de cartão e flash",
+      "spark": {
+        "unit": "MHz"
+      },
+      "facts": {
+        "spi-count": {
+          "text": "Quatro controladores SPI: SPI0 e SPI1 conversam com flash e PSRAM; GP-SPI2 e GP-SPI3 são seus."
+        },
+        "spi-speed": {
+          "text": "Como mestre até 80 MHz, como escravo até 60 MHz, em todos os quatro modos de clock (0-3)."
+        },
+        "spi-lines": {
+          "text": "GP-SPI2 possui seis seleções de chip e vai até 8 linhas de dados; GP-SPI3 possui três seleções de chip e até 4 linhas."
+        },
+        "spi-dma": {
+          "text": "A CPU pode mover até 64 bytes por transferência; com DMA uma única transferência leva até 32 KB, as segmentadas não têm limite."
+        },
+        "spi-iomux": {
+          "text": "GP-SPI2 (FSPI) pode alcançar seus pinos através do IO MUX ou da matriz GPIO; GP-SPI3 sempre passa pela matriz."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Inicie uma transferência; limpa-se quando terminar."
+            },
+            "1": {
+              "does": "Copie as novas configurações no domínio do relógio SPI."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "1: Relógio SPI = relógio APB (80 MHz)."
+            },
+            "1": {
+              "does": "Pré-divisor."
+            },
+            "2": {
+              "does": "Divisor: f = APB / (PRE+1) / (N+1)."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Comprimento dos dados da transferência, em bits, menos 1."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "1 desativa o pino CS0."
+            },
+            "1": {
+              "does": "Nível do clock quando inativo (a polaridade, CPOL)."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "Primeiro de 16 buffers de dados (SPI_W0 a W15, 64 bytes) para transferências controladas por CPU."
+            }
+          }
+        }
+      }
+    },
+    "lcd-cam": {
+      "name": "LCD e câmera",
+      "short": "Barramento paralelo de 8 ou 16 bits para telas grandes e sensores de câmera",
+      "facts": {
+        "lcd-cam-bus": {
+          "text": "Saída paralela de 8 a 16 bits (RGB, I8080, MOTO6800) e entrada de câmeras DVP, em até 40 MHz."
+        }
+      }
+    },
+    "twai": {
+      "name": "TWAI (CAN)",
+      "short": "Barramento robusto de dois fios de carros e máquinas",
+      "facts": {
+        "twai-spec": {
+          "text": "Compatível com CAN 2.0 (ISO 11898-1), IDs de 11 ou 29 bits, de 1 kbit/s a 1 Mbit/s."
+        },
+        "twai-transceiver": {
+          "text": "Ele precisa de um chip transceptor externo para alcançar o barramento."
+        }
+      }
+    },
+    "usb-otg": {
+      "name": "USB OTG",
+      "short": "Host ou dispositivo USB de velocidade total: teclados, MIDI, armazenamento em massa",
+      "facts": {
+        "usb-otg-speed": {
+          "text": "USB 2.0 de velocidade total (12 Mbit/s) e baixa velocidade, como host ou dispositivo, com transceptor on-chip."
+        },
+        "usb-otg-shared": {
+          "text": "Ele compartilha o transceptor USB on-chip (GPIO19/20) com a porta USB Serial/JTAG."
+        }
+      }
+    },
+    "usb-serial-jtag": {
+      "name": "USB serial/JTAG",
+      "short": "Uma porta serial e um depurador em dois pinos, sem necessidade de adaptador",
+      "spark": {
+        "unit": "Mbps"
+      },
+      "facts": {
+        "usb-serial-jtag-what": {
+          "text": "Um dispositivo USB fixo: uma porta serial CDC-ACM mais um adaptador JTAG para o depurador, no GPIO19 (D-) e 20 (D+)."
+        },
+        "usb-serial-jtag-speed": {
+          "text": "Somente velocidade total USB 2.0: 12 Mbit/s, não a alta velocidade de 480 Mbit/s."
+        },
+        "usb-serial-jtag-reset": {
+          "text": "O host pode redefinir o chip e colocá-lo no modo de download via USB, portanto, nenhum botão BOOT é necessário."
+        },
+        "usb-serial-jtag-pins": {
+          "text": "Usar GPIO19/20 como GPIOs simples desativa essa porta."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Leia um byte do host ou grave um para enviar (até 64 por pacote)."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Envie o que foi escrito."
+            },
+            "1": {
+              "does": "Espaço para escrever."
+            },
+            "2": {
+              "does": "Bytes do host aguardando."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Um pacote chegou do host."
+            },
+            "1": {
+              "does": "O buffer de envio está vazio."
+            },
+            "2": {
+              "does": "O host reinicializou o barramento."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "0 PHY interno, 1 externo."
+            },
+            "1": {
+              "does": "Pull-up D+: informa ao host que um dispositivo está lá."
+            },
+            "2": {
+              "does": "Função USB nos pads."
+            }
+          }
+        }
+      }
+    },
+    "sdmmc": {
+      "name": "Anfitrião SD/MMC",
+      "short": "Fala com cartões SD e eMMC no modo de 1, 4 ou 8 bits",
+      "facts": {
+        "sdmmc-spec": {
+          "text": "Dois slots de cartão (não ao mesmo tempo), SD 3.0/3.01 e MMC até 4,51, em até 80 MHz."
+        }
+      }
+    },
+    "timers": {
+      "name": "Temporizadores",
+      "short": "Um temporizador de sistema de 52 bits e quatro temporizadores de uso geral de 54 bits",
+      "facts": {
+        "timers-systimer": {
+          "text": "O temporizador do sistema de 52 bits conta a 16 MHz do cristal e dá ao sistema operacional seu tique."
+        },
+        "timers-timg": {
+          "text": "Dois grupos de temporizadores com dois temporizadores de 54 bits cada, um pré-escalador de 16 bits, alarmes e recarga automática."
+        }
+      }
+    },
+    "wdt": {
+      "name": "Cães de guarda",
+      "short": "Reinicialize o chip quando o programa travar",
+      "facts": {
+        "wdt-three": {
+          "text": "Três watchdogs digitais (um por grupo de temporizador, um no RTC) mais um super watchdog analógico."
+        },
+        "wdt-boot": {
+          "text": "Durante uma inicialização flash, o watchdog RTC e o primeiro watchdog do grupo de temporizador são ativados sozinhos."
+        }
+      }
+    },
+    "ledc": {
+      "name": "LED PWM",
+      "short": "Oito canais PWM que diminuem e diminuem a intensidade dos LEDs por conta própria",
+      "spark": {
+        "unit": "canais"
+      },
+      "facts": {
+        "ledc-channels": {
+          "text": "Oito canais PWM acionados por quatro temporizadores. Vários canais podem compartilhar um temporizador."
+        },
+        "ledc-resolution": {
+          "text": "Até 14 bits de resolução de ciclo de trabalho (folha de dados: 14 bits em um período de 1 ms)."
+        },
+        "ledc-fade": {
+          "text": "Fading de hardware: o duty aumenta ou diminui sozinho, com uma interrupção quando o fade termina."
+        },
+        "ledc-sleep": {
+          "text": "Com clock de RC_FAST_CLK, ele mantém seu PWM funcionando em sono leve."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Qual dos quatro temporizadores este canal segue."
+            },
+            "1": {
+              "does": "Saída ativada."
+            },
+            "2": {
+              "does": "Aplique o novo dever e configurações."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Duty: a contagem na qual a saída cai."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Comece um fade."
+            },
+            "1": {
+              "does": "Fade up (1) ou down (0)."
+            },
+            "2": {
+              "does": "Número de etapas de fade."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Faixa do contador: a resolução de serviço em bits."
+            },
+            "1": {
+              "does": "Divisor de relógio; os 8 bits inferiores são a fração."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "Relógio para todos os temporizadores: 1 APB_CLK, 2 RC_FAST_CLK, 3 XTAL_CLK."
+            }
+          }
+        }
+      }
+    },
+    "mcpwm": {
+      "name": "Controle do motor PWM",
+      "short": "Pares PWM com tempo morto, para motores e estágios de potência",
+      "facts": {
+        "mcpwm-units": {
+          "text": "Duas unidades MCPWM, cada uma com três temporizadores, três operadores (duas saídas cada), entradas de falhas e um módulo de captura."
+        }
+      }
+    },
+    "rmt": {
+      "name": "RMT",
+      "short": "Reproduz e grava trens de pulso exatos: controles remotos IR, LEDs RGB",
+      "spark": {
+        "unit": "canais"
+      },
+      "facts": {
+        "rmt-channels": {
+          "text": "Oito canais: 0-3 transmissão, 4-7 recepção."
+        },
+        "rmt-ram": {
+          "text": "Cada pulso é um nível mais uma duração. Os canais compartilham palavras de RAM de 384 × 32 bits, 48 ​​palavras por canal por padrão."
+        },
+        "rmt-carrier": {
+          "text": "Ele pode adicionar uma onda portadora na transmissão e retirá-la na recepção, conforme a necessidade dos controles remotos IR."
+        },
+        "rmt-rgb": {
+          "text": "O LED RGB endereçável da placa é acionado por trens de pulso RMT; verifique se o seu está em GPIO38 ou GPIO48."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Comece a enviar."
+            },
+            "1": {
+              "does": "Divisor de relógio: o comprimento de um tick."
+            },
+            "2": {
+              "does": "Quantos blocos de RAM de 48 palavras o canal usa."
+            },
+            "3": {
+              "does": "Adicione uma onda portadora."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "O que o canal está fazendo."
+            },
+            "1": {
+              "does": "Ficaram sem dados (modo wrap desativado)."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Fonte de relógio: 1 APB_CLK, 2 RC_FAST_CLK, 3 XTAL_CLK."
+            },
+            "1": {
+              "does": "Parte inteira do divisor do relógio."
+            },
+            "2": {
+              "does": "Registre o relógio ativado."
+            }
+          }
+        }
+      }
+    },
+    "pcnt": {
+      "name": "Contador de pulso",
+      "short": "Conta bordas por si só: codificadores, medidores de vazão",
+      "facts": {
+        "pcnt-units": {
+          "text": "Quatro unidades contadoras com dois canais cada, filtros de falhas e pulsos de até 40 MHz."
+        }
+      }
+    },
+    "adc": {
+      "name": "SAR ADC",
+      "short": "Dois conversores de 12 bits que transformam uma tensão em um número",
+      "spark": {
+        "unit": "canais"
+      },
+      "facts": {
+        "adc-count": {
+          "text": "Dois ADCs SAR de 12 bits em 20 pinos: ADC1 em GPIO1-10, ADC2 em GPIO11-20."
+        },
+        "adc-atten": {
+          "text": "A referência é cerca de 1,1 V. A atenuação (0, 2,5, 6 ou 12 dB) amplia a faixa; calibrado, 12 dB lê até cerca de 2,9 V."
+        },
+        "adc-rate": {
+          "text": "Até 100 mil amostras por segundo e o DIG ADC1 pode transmitir amostras para a memória por meio de DMA."
+        },
+        "adc-accuracy": {
+          "text": "Após a calibração, o erro está entre 5 mV a 0 dB e 50 mV a 12 dB. A média ajuda."
+        },
+        "adc-wifi": {
+          "text": "O ADC2 não pode ser usado enquanto o Wi-Fi estiver ligado: coloque entradas analógicas no ADC1."
+        },
+        "adc-dig2": {
+          "text": "O controlador digital (DMA) do ADC2 não funciona corretamente, portanto a amostragem contínua usa ADC1."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "O resultado ADC1."
+            },
+            "1": {
+              "does": "Conversão concluída."
+            },
+            "2": {
+              "does": "Inicie uma conversão (início do software)."
+            },
+            "3": {
+              "does": "Qual pino medir, como bitmap."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "2 bits de atenuação por canal ADC1."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "1: inicie conversões do software."
+            },
+            "1": {
+              "does": "Divisor de relógio ADC."
+            },
+            "2": {
+              "does": "Quantas entradas da tabela de padrões devem ser verificadas."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Prioridade de uso do ADC2 pelo rádio."
+            },
+            "1": {
+              "does": "Prioridade de suas leituras ADC2."
+            }
+          }
+        }
+      }
+    },
+    "touch": {
+      "name": "Sensor de toque",
+      "short": "Quatorze pinos que sentem um dedo através da capacitância",
+      "spark": {
+        "unit": "canais"
+      },
+      "facts": {
+        "touch-pins": {
+          "text": "14 canais de toque, T1-T14 no GPIO1-14, além de um T0 interno que mede ruído."
+        },
+        "touch-hw": {
+          "text": "Uma máquina de estado verifica os pinos sozinha; o hardware pode decidir 'tocar' em relação a um limite, com filtros."
+        },
+        "touch-sleep": {
+          "text": "O Touch continua funcionando enquanto a CPU dorme e pode acordá-la do sono profundo."
+        },
+        "touch-water": {
+          "text": "Até três pinos podem fazer detecção de proximidade; tolerância à umidade e rejeição de água estão integradas."
+        },
+        "touch-cs": {
+          "text": "Ele não passou no teste de suscetibilidade conduzido, portanto, suprimentos barulhentos podem fingir toques."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "1: inicia varreduras a partir do software, 0: a partir do cronômetro."
+            },
+            "1": {
+              "does": "Inicie uma verificação (inicialização do software)."
+            },
+            "2": {
+              "does": "Toque em relógio ativado."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Quais canais de toque reportam."
+            },
+            "1": {
+              "does": "Leia dados brutos, de referência ou suavizados."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Limiar de dedo para toque no pino n."
+            }
+          }
+        },
+        "3": {
+          "fields": {
+            "0": {
+              "does": "Quais pinos são tocados, um bit cada."
+            },
+            "1": {
+              "does": "Medição feita."
+            }
+          }
+        },
+        "4": {
+          "fields": {
+            "0": {
+              "does": "A leitura do pino de toque n."
+            }
+          }
+        }
+      }
+    },
+    "temp-sensor": {
+      "name": "Sensor de temperatura",
+      "short": "Mede a própria temperatura da matriz",
+      "facts": {
+        "temp-sensor-range": {
+          "text": "Mede -40 a 125 °C dentro do chip. Parece mais quente que a sala, ainda mais sob carga."
+        }
+      }
+    },
+    "wifi": {
+      "name": "Wi-Fi",
+      "short": "2,4 GHz 802.11b/g/n, como estação, ponto de acesso ou ambos",
+      "spark": {
+        "unit": "Mbps"
+      },
+      "facts": {
+        "wifi-standard": {
+          "text": "802.11b/g/n em canais de 2,4 GHz (2.412-2.484 MHz), 20 ou 40 MHz, até 150 Mbps."
+        },
+        "wifi-modes": {
+          "text": "Station, SoftAP ou ambos ao mesmo tempo, com segurança WPA2 e WPA3 em hardware."
+        },
+        "wifi-power": {
+          "text": "Saída de até +21 dBm (802.11b). O envio consome até 340 mA, portanto a alimentação deve fornecer pelo menos 500 mA."
+        },
+        "wifi-adc2": {
+          "text": "Enquanto o Wi-Fi estiver ativado, o ADC2 (GPIO11-20) não estará disponível para suas leituras."
+        },
+        "wifi-pll": {
+          "text": "O rádio só funciona enquanto a CPU estiver com clock do PLL."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Fonte de clock da CPU: 1 (PLL) é necessário para Wi-Fi."
+            },
+            "1": {
+              "does": "A frequência do cristal em MHz (40)."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Entregue o ADC2 ao rádio."
+            },
+            "1": {
+              "does": "A prioridade do rádio no ADC2."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Fontes de despertar; o bit Wi-Fi (0x20) permite que o rádio desperte o chip do sono leve."
+            }
+          }
+        }
+      }
+    },
+    "ble": {
+      "name": "Bluetooth LE",
+      "short": "Bluetooth 5 Low Energy: beacons, telefones, teclados, MIDI",
+      "spark": {
+        "unit": "Mbps"
+      },
+      "facts": {
+        "ble-version": {
+          "text": "Bluetooth 5 LE e Bluetooth Mesh, a 125 kbps, 500 kbps, 1 Mbps ou 2 Mbps."
+        },
+        "ble-range": {
+          "text": "Saída de até 20 dBm, e o PHY codificado (125 kbps) ouve até -104,5 dBm para longo alcance."
+        },
+        "ble-features": {
+          "text": "Conjuntos de publicidade estendidos e múltiplos, várias conexões centrais e periféricas ao mesmo tempo, criptografia de camada de link."
+        },
+        "ble-antenna": {
+          "text": "Wi-Fi e Bluetooth compartilham uma antena; um mecanismo de coexistência integrado se reveza."
+        }
+      },
+      "registers": {
+        "0": {
+          "fields": {
+            "0": {
+              "does": "Relógio de baixa potência para o rádio ligado."
+            },
+            "1": {
+              "does": "Use o cristal de 32 kHz como clock."
+            },
+            "2": {
+              "does": "Use o RC_FAST_CLK dividido (o padrão)."
+            }
+          }
+        },
+        "1": {
+          "fields": {
+            "0": {
+              "does": "Fonte de clock da CPU: 1 (PLL) é necessário para Bluetooth."
+            }
+          }
+        },
+        "2": {
+          "fields": {
+            "0": {
+              "does": "Fontes de despertar; o bit BT (0x400) permite que o Bluetooth desperte o chip do sono leve."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pins": {
+    "0": {
+      "strapping": "Modo de inicialização: alto executa seu firmware, baixo (com GPIO46 baixo) entra no modo de download"
+    },
+    "3": {
+      "strapping": "Fonte JTAG, leia somente quando os eFuses solicitarem"
+    },
+    "41": {
+      "strapping": "Tensão do flash (VDD_SPI): baixa fornece 3,3 V, alta fornece 1,8 V"
+    },
+    "42": {
+      "strapping": "Modo de inicialização (com GPIO0) e mensagens de inicialização da ROM"
+    }
+  },
+  "gotchas": {
+    "strapping-pins": {
+      "title": "Quatro pinos são lidos na reinicialização",
+      "text": "GPIO0, GPIO3, GPIO45 e GPIO46 são amostrados no momento em que o chip sai do reset: eles escolhem o modo de inicialização, a tensão do flash, o log da ROM e a fonte JTAG. Qualquer coisa conectada a eles não deve puxá-los para o lado errado na inicialização. Após a reinicialização, eles voltam a ser pinos normais."
+    },
+    "gpio3-floating": {
+      "title": "GPIO3 não possui resistor de tração na reinicialização",
+      "text": "GPIO0 tem um pull-up fraco e GPIO45/46 pull-downs fracos, mas GPIO3 flutua. Quando os eFuses fazem com que ele escolha a fonte JTAG, um circuito externo deve mantê-lo em um nível claro."
+    },
+    "adc2-wifi": {
+      "title": "ADC2 para de funcionar enquanto o Wi-Fi está ligado",
+      "text": "Os canais ADC2 (GPIO11-20) não podem ser usados ao mesmo tempo que o Wi-Fi: o rádio compartilha o ADC2 através de um árbitro. Coloque sensores analógicos no ADC1 (GPIO1-10), como os laboratórios de som fazem com o GPIO6."
+    },
+    "flash-pins": {
+      "title": "GPIO26-32 pertence ao flash",
+      "text": "Esses sete pinos transportam o barramento SPI para o flash e PSRAM dentro do módulo. Espressif diz para não usá-los para mais nada, e o conector do DevKitC nem mesmo os traz à tona."
+    },
+    "octal-psram-pins": {
+      "title": "GPIO35-37 são obtidos em módulos PSRAM octais",
+      "text": "Nos módulos R8 e R16V (8 ou 16 MB de PSRAM octal, como o N16R8 desta bancada) GPIO35, 36 e 37 conversam com a PSRAM. Eles estão no conector, mas não são seus."
+    },
+    "r16v-1v8": {
+      "title": "GPIO47 e 48 funcionam a 1,8 V em módulos R16V",
+      "text": "Módulos com o chip ESP32-S3R16V ajustam a tensão do flash para 1,8 V e o GPIO47/48 compartilha essa alimentação. Uma parte de 3,3 V nesses pinos apresenta níveis errados."
+    },
+    "not-5v-tolerant": {
+      "title": "Os pinos não são tolerantes a 5 V",
+      "text": "Uma entrada alta pode ir até a alimentação do pino mais 0,3 V, ou seja, cerca de 3,6 V em uma placa de 3,3 V, e os pinos de alimentação são classificados para 3,6 V no máximo. 5 V de um sensor ou Arduino podem danificar o chip: use um deslocador de nível ou um divisor."
+    },
+    "usb-pins": {
+      "title": "GPIO19 e 20 são os fios USB",
+      "text": "Por padrão, GPIO19 (D-) e GPIO20 (D+) pertencem à porta USB serial/JTAG integrada. Transformá-los em GPIOs simples corta a porta USB."
+    },
+    "uart0-boot-log": {
+      "title": "GPIO43 e 44 carregam o log de inicialização",
+      "text": "TX 43 e RX 44 são UART0. A ROM imprime suas mensagens de inicialização lá e, no DevKitC, elas vão para a ponte USB para UART atrás da porta COM. Conecte outra coisa a eles e você perderá o monitor serial e o dispositivo verá as mensagens de inicialização."
+    },
+    "jtag-pins": {
+      "title": "GPIO39-42 pode ser JTAG",
+      "text": "MTCK, MTDO, MTDI e MTMS estão no GPIO39-42. Eles são gratuitos por padrão, já que o JTAG usa USB, mas um depurador externo precisa deles."
+    },
+    "power-up-glitch": {
+      "title": "Alguns pinos ficam baixos na inicialização",
+      "text": "O GPIO1-20 emite um nível baixo curto (cerca de 60 µs) enquanto o chip é ligado, e o GPIO18-20 também pisca alto. Não acione um relé ou driver de motor diretamente deles sem um resistor de tração."
+    },
+    "drive-17-18": {
+      "title": "GPIO17 e 18 contam a força da unidade de forma diferente",
+      "text": "Na maioria dos pinos, o nível de acionamento 1 significa cerca de 10 mA e 2, cerca de 20 mA. No GPIO17 e 18, os dois são trocados, portanto, o padrão (nível 2) fornece cerca de 10 mA, não 20."
+    },
+    "deep-sleep-wake-pins": {
+      "title": "Apenas GPIO0-21 pode despertar o chip do sono profundo",
+      "text": "No sono profundo, apenas o domínio RTC permanece ativado, portanto, apenas os GPIOs RTC (0-21) podem ativar o chip. Um botão no GPIO38 não."
+    },
+    "rgb-led-pin": {
+      "title": "O LED RGB está em GPIO38 ou GPIO48",
+      "text": "O guia DevKitC-1 v1.1 coloca o LED RGB endereçável no GPIO38; muitas placas conectam-no ao GPIO48. Se o LED permanecer escuro, tente o outro pino."
+    },
+    "wifi-needs-pll": {
+      "title": "O rádio precisa do relógio PLL",
+      "text": "Wi-Fi e Bluetooth LE só funcionam enquanto o clock da CPU vem do PLL. Executar a CPU a partir do cristal ou do oscilador RC para economizar energia interrompe o rádio."
+    },
+    "efuse-one-way": {
+      "title": "eFuses só podem ser queimados uma vez",
+      "text": "Um bit eFuse definido como 1 nunca volta a 0. Queimar a voltagem errada do flash ou o fusível JTAG é permanente, então leia duas vezes antes de queimar."
+    },
+    "touch-not-cs-tested": {
+      "title": "O toque não passou no teste de ruído conduzido",
+      "text": "A Espressif observa que o sensor de toque não passou no teste de suscetibilidade conduzido, portanto, energia barulhenta ou cabos longos podem desencadear toques falsos. Tudo bem em uma bancada, pense duas vezes em um produto."
+    }
+  },
+  "memory": {
+    "dcache": {
+      "name": "Memória externa, lado de dados",
+      "note": "Janela de 32 MB para PSRAM (leitura e gravação) e flash (somente leitura), através do cache de dados. Grandes buffers, como um quadro ou um clipe de som, ficam aqui."
+    },
+    "sram1-data": {
+      "name": "SRAM interna 1 (barramento de dados)",
+      "note": "416 KB, a mesma memória da SRAM 1 no barramento de instruções. Suas variáveis, heap e pilhas."
+    },
+    "sram2": {
+      "name": "SRAM interna 2",
+      "note": "64 KB no barramento de dados. 32 ou 64 KB dele podem se tornar o cache de dados e a CPU não poderá usar essa parte."
+    },
+    "rom1-data": {
+      "name": "ROM interna 1 (barramento de dados)",
+      "note": "128 KB, as mesmas palavras da ROM 1 no barramento de instruções."
+    },
+    "rom0": {
+      "name": "ROM interna 0",
+      "note": "256 KB de inicialização e código de baixo nível, corrigidos de fábrica."
+    },
+    "rom1-instr": {
+      "name": "ROM interna 1 (barramento de instruções)"
+    },
+    "sram0": {
+      "name": "SRAM interna 0",
+      "note": "32 KB no barramento de instruções. 16 ou 32 KB dele podem se tornar o cache de instruções."
+    },
+    "sram1-instr": {
+      "name": "SRAM 1 interna (barramento de instruções)",
+      "note": "Os mesmos 416 KB da SRAM 1 no barramento de dados, visto como memória de instruções: o código colocado na RAM interna é executado a partir daqui."
+    },
+    "icache": {
+      "name": "Memória externa, lado da instrução",
+      "note": "Janela de 32 MB na flash (ou PSRAM), através do cache de instruções, em páginas de 64 KB. O código armazenado em flash é executado a partir daqui."
+    },
+    "rtc-slow": {
+      "name": "Memória RTC LENTA",
+      "note": "8 KB que sobrevivem ao sono profundo e que o coprocessador ULP pode usar. O texto TRM também imprime 0x5000_E000 ~ 0x5001_FFFF; sua tabela e figura fornecem esse intervalo."
+    },
+    "peripherals": {
+      "name": "Registros periféricos",
+      "note": "Registradores de cada periférico, 4 KB cada: UART0 em 0x6000_0000, GPIO em 0x6000_4000, LED PWM em 0x6001_9000..."
+    },
+    "rtc-fast": {
+      "name": "Memória RTC RÁPIDA",
+      "note": "8 KB apenas para a CPU principal, mantidos durante o sono profundo."
+    }
+  },
+  "clocks": {
+    "nodes": {
+      "xtal": {
+        "name": "XTAL_CLK, cristal principal"
+      },
+      "pll": {
+        "name": "PLL_CLK"
+      },
+      "rc-fast": {
+        "name": "RC_FAST_CLK, oscilador RC rápido"
+      },
+      "rc-slow": {
+        "name": "RC_SLOW_CLK, oscilador RC lento"
+      },
+      "xtal32k": {
+        "name": "XTAL32K_CLK, cristal de 32 kHz"
+      },
+      "rc-fast-div": {
+        "name": "RC_FAST_DIV_CLK (RC_FAST ÷ 256)"
+      },
+      "cpu-clk": {
+        "name": "CPU_CLK"
+      },
+      "apb-clk": {
+        "name": "APB_CLK"
+      },
+      "pll-f160m": {
+        "name": "PLL_F160M_CLK"
+      },
+      "pll-d2": {
+        "name": "PLL_D2_CLK"
+      },
+      "crypto-pwm-clk": {
+        "name": "CRYPTO_PWM_CLK"
+      },
+      "rtc-slow-clk": {
+        "name": "RTC_SLOW_CLK"
+      },
+      "rtc-fast-clk": {
+        "name": "RTC_FAST_CLK"
+      },
+      "cpu": {
+        "name": "Núcleos de CPU"
+      },
+      "radio": {
+        "name": "Wi-Fi e Bluetooth LE"
+      },
+      "uart": {
+        "name": "UART"
+      },
+      "spi": {
+        "name": "SPI"
+      },
+      "i2c": {
+        "name": "I2C"
+      },
+      "i2s": {
+        "name": "I2S"
+      },
+      "ledc": {
+        "name": "LED PWM"
+      },
+      "rmt": {
+        "name": "RMT"
+      },
+      "saradc": {
+        "name": "SAR ADC"
+      },
+      "crypto": {
+        "name": "Aceleradores criptográficos"
+      },
+      "systimer": {
+        "name": "Temporizador do sistema"
+      },
+      "rtc": {
+        "name": "RTC: gerenciador de energia, cão de guarda RTC"
+      },
+      "ulp": {
+        "name": "Coprocessador ULP, sensores no chip"
+      }
+    },
+    "edges": {
+      "1": {
+        "label": "÷ (n+1), 20 MHz na reinicialização"
+      },
+      "2": {
+        "label": "÷ 2, 3, 4 ou 6"
+      },
+      "4": {
+        "label": "÷256"
+      },
+      "23": {
+        "label": "mantém o PWM funcionando em sono leve"
+      },
+      "32": {
+        "label": "÷2"
+      }
+    }
+  },
+  "power": {
+    "active-wifi-tx": {
+      "name": "Envio Wi-Fi ativo",
+      "keepsOn": [
+        "CPU",
+        "Circuitos RF",
+        "Wi-Fi",
+        "todos os periféricos"
+      ],
+      "note": "Corrente de pico durante transmissão ininterrupta: 340 mA para 802.11b a 21 dBm, cerca de 285 mA para 802.11g/n."
+    },
+    "active-ble-tx": {
+      "name": "Envio Bluetooth LE ativo",
+      "keepsOn": [
+        "CPU",
+        "Circuitos RF",
+        "Bluetooth LE",
+        "todos os periféricos"
+      ],
+      "note": "176 mA a 0 dBm; de 116 mA a -15 dBm até 335 mA a 21 dBm."
+    },
+    "active-rx": {
+      "name": "Ativo, ouvindo",
+      "keepsOn": [
+        "CPU",
+        "Circuitos RF",
+        "todos os periféricos"
+      ],
+      "note": "A recepção Wi-Fi leva 88 mA (91 mA em um canal de 40 MHz), a recepção Bluetooth LE leva 93 mA, com a CPU ociosa."
+    },
+    "modem-sleep": {
+      "name": "Suspensão do modem",
+      "keepsOn": [
+        "CPU",
+        "periféricos digitais",
+        "RTC"
+      ],
+      "note": "Rádio desligado, CPU funcionando a 240 MHz: 32,9 mA inativo, 66,2 mA com ambos os núcleos ocupados, até 107,9 mA com todos os clocks periféricos ligados. O chip inicia neste modo após uma reinicialização."
+    },
+    "light-sleep": {
+      "name": "Sono leve",
+      "keepsOn": [
+        "RTC",
+        "Conteúdo da RAM",
+        "periféricos digitais (opcional)"
+      ],
+      "note": "CPU pausada, fornecimento de flash e Wi-Fi desligado. Um cronômetro, um pino, UART ou rádio podem ativá-lo. Adicione cerca de 0,14 mA para 8 MB de PSRAM octal."
+    },
+    "deep-sleep-ulp": {
+      "name": "Dormir profundamente com o ULP em execução",
+      "keepsOn": [
+        "RTC",
+        "Memória RTC",
+        "Coprocessador ULP"
+      ],
+      "note": "0,17 mA com ULP-FSM ligado, 0,19 mA com ULP-RISC-V; 18 µA se o ULP ou um sensor de toque apenas ativar de vez em quando."
+    },
+    "deep-sleep": {
+      "name": "Sono profundo",
+      "keepsOn": [
+        "RTC",
+        "Memória RTC"
+      ],
+      "note": "Apenas o RTC permanece ligado: 8 µA com os periféricos RTC, 7 µA apenas com memória RTC."
+    },
+    "power-off": {
+      "name": "Desligar",
+      "keepsOn": [],
+      "note": "CHIP_PU (o pino EN) mantido baixo: o chip é desligado e consome cerca de 1 µA."
+    }
+  }
+}

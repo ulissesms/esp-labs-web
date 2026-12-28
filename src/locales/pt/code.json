@@ -1,0 +1,454 @@
+{
+  "reader": {
+    "label": "Código de {{env}}",
+    "loading": "Lendo o código…",
+    "noFiles": "nenhum arquivo",
+    "codeLabel_one": "{{name}}, {{count}} linha",
+    "codeLabel_many": "{{name}}, {{count}} linhas",
+    "codeLabel_other": "{{name}}, {{count}} linhas"
+  },
+  "modes": {
+    "tour": {
+      "label": "Tour guiado",
+      "hint": "Arquivo por arquivo, poucas linhas de cada vez"
+    },
+    "story": {
+      "label": "História",
+      "hint": "Acompanhe o programa enquanto roda, entre arquivos"
+    },
+    "explore": {
+      "label": "Explorar",
+      "hint": "Toque em qualquer linha ou palavra"
+    }
+  },
+  "toolbar": {
+    "back": "<wide>Voltar ao </wide>laboratório",
+    "howToRead": "Como ler",
+    "progress": "Código deste laboratório que você já leu",
+    "levelTitle": "Mudar o nível nas Configurações",
+    "moreTools": "Mais ferramentas",
+    "moreToolsTitle": "Mostrar todas as ferramentas: arquivos, mapa, palavras, progresso",
+    "simpleView": "Vista simples",
+    "simpleViewTitle": "Menos controles: um cartão, um botão",
+    "focus": "Foco",
+    "focusLabel": "Foco: o código ocupa a tela",
+    "focusTitle": "Foco: o código ocupa a tela (Esc para sair)",
+    "exitFocus": "Sair do foco"
+  },
+  "ring": {
+    "label": "{{label}}: {{value, percent}}",
+    "value": "{{value, percent}}"
+  },
+  "files": {
+    "toggle": "Arquivos",
+    "position": "{{index}}/{{count}}",
+    "lines_one": "{{count}} linha",
+    "lines_many": "{{count}} linhas",
+    "lines_other": "{{count}} linhas",
+    "linesAndStops_one": "{{lines}} linhas · {{done}}/{{count}} parada",
+    "linesAndStops_many": "{{lines}} linhas · {{done}}/{{count}} paradas",
+    "linesAndStops_other": "{{lines}} linhas · {{done}}/{{count}} paradas",
+    "thisLab": "Este laboratório",
+    "shared_one": "Nos bastidores · {{count}} arquivo compartilhado",
+    "shared_many": "Nos bastidores · {{count}} arquivos compartilhados",
+    "shared_other": "Nos bastidores · {{count}} arquivos compartilhados",
+    "sharedNote": "Código que vários laboratórios compartilham: a tela, os botões, os drivers. Leia quando tiver curiosidade."
+  },
+  "side": {
+    "label": "Explicação",
+    "title": "Explicação",
+    "tabs": "Painel lateral",
+    "tab": {
+      "guide": "Guia",
+      "map": "Mapa",
+      "words": "Palavras"
+    },
+    "hide": "Ocultar a explicação",
+    "show": "Mostrar a explicação"
+  },
+  "steps": {
+    "stop": {
+      "nav": "Paradas",
+      "mark": "Parada {{index}}: {{label}}",
+      "count": "Parada {{index}} de {{count}}"
+    },
+    "scene": {
+      "nav": "Cenas",
+      "mark": "Cena {{index}}: {{label}}",
+      "count": "Cena {{index}} de {{count}}"
+    },
+    "back": "← Voltar",
+    "next": "Próximo →",
+    "finish": "Concluir",
+    "allDone": "Tudo pronto"
+  },
+  "player": {
+    "start": "Linha por linha",
+    "startCount": "Linha por linha ({{lines}})",
+    "label": "Linha por linha",
+    "previous": "Linha anterior",
+    "next": "Próxima linha",
+    "pause": "❚❚ Pausar",
+    "play": "▶ Reproduzir",
+    "line": "linha {{line}}"
+  },
+  "lens": {
+    "label": "Linha {{line}}",
+    "eyebrow": "Linha {{line}}",
+    "back": "← voltar para a parada",
+    "empty": "Uma linha em branco: só dá espaço para o código respirar.",
+    "readFrom": "Ler a partir da linha {{line}}, onde começa →",
+    "definedAt": "Ver onde <code>{{name}}</code> é definido ({{file}}, linha {{line}}) →",
+    "words": "Palavras nesta linha"
+  },
+  "term": {
+    "label": "Palavra: {{term}}",
+    "library": "biblioteca",
+    "close": "Fechar palavra",
+    "precise": "A explicação precisa"
+  },
+  "book": {
+    "met_one": "<b>{{met}}</b> de {{count}} palavra conhecida",
+    "met_many": "<b>{{met}}</b> de {{count}} palavras conhecidas",
+    "met_other": "<b>{{met}}</b> de {{count}} palavras conhecidas",
+    "find": "Buscar uma palavra",
+    "scope": "Quais palavras",
+    "here": "Neste arquivo",
+    "all": "Todas",
+    "none": "Nenhuma palavra corresponde."
+  },
+  "map": {
+    "howItRuns": "Como roda",
+    "once": "uma vez, ao ligar",
+    "forever": "para sempre, milhares de vezes por segundo",
+    "shared": "O trabalho acontece no código compartilhado: <code>setup()</code> e <code>loop()</code> entregam para uma estrutura de laboratório pronta. Abra os arquivos em “Nos bastidores” para ver.",
+    "inFile": "Em {{name}}",
+    "empty": "Nenhuma função ou tipo aqui: só configurações e includes.",
+    "kind": {
+      "function": "função",
+      "struct": "struct",
+      "class": "classe",
+      "enum": "enum"
+    },
+    "lines_one": "{{count}} linha",
+    "lines_many": "{{count}} linhas",
+    "lines_other": "{{count}} linhas",
+    "calls": "Chama"
+  },
+  "fold": {
+    "text_one": "⋯ {{count}} linha de texto (uma página web ou mensagem) dobrada.",
+    "text_many": "⋯ {{count}} linhas de texto (uma página web ou mensagem) dobradas.",
+    "text_other": "⋯ {{count}} linhas de texto (uma página web ou mensagem) dobradas.",
+    "data_one": "⋯ {{count}} linha de dados dobrada.",
+    "data_many": "⋯ {{count}} linhas de dados dobradas.",
+    "data_other": "⋯ {{count}} linhas de dados dobradas.",
+    "show": "Mostrar"
+  },
+  "stop": {
+    "eyebrow": "Parada {{index}} de {{count}}",
+    "line": "linha {{line}}",
+    "lines": "linhas {{start}}–{{end}}",
+    "guessFirst": "Adivinhe primeiro",
+    "yourGuess": "Seu palpite",
+    "right": "Sim, boa!",
+    "wrong": "Quase.",
+    "readExplanation": "Ler a explicação",
+    "skip": "Pular o palpite",
+    "yourTurn": "Sua vez",
+    "readLit_one": "Leia primeiro a linha destacada. O que você acha que ela faz?",
+    "readLit_many": "Leia primeiro as linhas destacadas. O que você acha que elas fazem?",
+    "readLit_other": "Leia primeiro as linhas destacadas. O que você acha que elas fazem?",
+    "showMe": "Mostrar",
+    "note": "A nota do programador",
+    "precise": "A explicação precisa",
+    "newWords": "Palavras novas aqui",
+    "newWordsLabel": "Palavras novas nesta parada"
+  },
+  "explore": {
+    "eyebrow": "Explorar",
+    "title": "Toque em qualquer linha",
+    "intro": "Cada linha explica a si mesma: toque para ver o que faz. Palavras sublinhadas estão no glossário: toque para aprender. Mapa mostra o formato do programa.",
+    "hint": "Toque em qualquer linha ou palavra sublinhada.",
+    "takeTour_one": "Fazer o tour ({{count}} parada)",
+    "takeTour_many": "Fazer o tour ({{count}} paradas)",
+    "takeTour_other": "Fazer o tour ({{count}} paradas)"
+  },
+  "tour": {
+    "doneEyebrow": "Tour concluído",
+    "doneTitle": "Você leu {{name}}",
+    "doneRead": "Você percorreu <b>{{read}}</b> das <b>{{total}}</b> linhas do código deste laboratório.",
+    "nextFile": "Próximo arquivo: {{name}} →",
+    "followStory": "Agora acompanhe a história →",
+    "behind": "Nos bastidores: {{name}}",
+    "seeAll": "Ver todas as {{count}} paradas",
+    "backToLab": "Voltar ao laboratório",
+    "emptyEyebrow": "Nada para passear",
+    "emptyTitle": "Toque em qualquer linha",
+    "newWord": "Palavra nova",
+    "gotIt": "Entendi",
+    "tellMore": "Conte mais"
+  },
+  "story": {
+    "eyebrow": "História",
+    "emptyTitle": "Nenhuma história para acompanhar aqui",
+    "empty": "Este código não tem <code>setup()</code> e <code>loop()</code> para começar. Faça o tour em vez disso.",
+    "storyline": "Linha da história",
+    "end_one": "Essa é a história inteira: você acompanhou o programa por {{count}} arquivo.",
+    "end_many": "Essa é a história inteira: você acompanhou o programa por {{count}} arquivos.",
+    "end_other": "Essa é a história inteira: você acompanhou o programa por {{count}} arquivos.",
+    "endAtLevel_one": "Essa é a história inteira neste nível: você acompanhou o programa por {{count}} arquivo.",
+    "endAtLevel_many": "Essa é a história inteira neste nível: você acompanhou o programa por {{count}} arquivos.",
+    "endAtLevel_other": "Essa é a história inteira neste nível: você acompanhou o programa por {{count}} arquivos.",
+    "backToLab": "Voltar ao laboratório",
+    "explore": "Explorar por conta própria",
+    "acts": {
+      "start": {
+        "title": "Ligar",
+        "blurb": "O que roda uma vez, quando a placa inicia."
+      },
+      "forever": {
+        "title": "De novo e de novo",
+        "blurb": "O que o loop() repete, milhares de vezes por segundo."
+      },
+      "more": {
+        "title": "Quando chamado",
+        "blurb": "Código que roda quando algo o chama: uma vista, um comando, um handler."
+      }
+    },
+    "scene": {
+      "eyebrow": "Cena {{index}} de {{count}}",
+      "trail": "Como o programa chegou aqui",
+      "shared": "código compartilhado",
+      "thisLab": "este laboratório",
+      "lines": "{{where}} · linhas {{start}}–{{end}} ({{size}})",
+      "note": "A nota do programador",
+      "precise": "A explicação precisa",
+      "next": "Entrega o trabalho para",
+      "seen": "Também chama, visto antes:",
+      "helpers": "Pequenos auxiliares que usa:",
+      "helpersMore_one": "e mais {{count}}",
+      "helpersMore_many": "e mais {{count}}",
+      "helpersMore_other": "e mais {{count}}"
+    },
+    "title": {
+      "setup": "Ligar: setup()",
+      "loop": "Para sempre: loop()"
+    },
+    "lead": {
+      "setup": "A placa acabou de ligar. O primeiro código que roda é <code>setup()</code>, uma vez.",
+      "loop": "A configuração terminou. A partir de agora a placa roda <code>loop()</code> de novo e de novo, o mais rápido que consegue.",
+      "indirect_one": "Não é alcançado diretamente por <code>setup()</code> nem <code>loop()</code>: {{callers}} o usa.",
+      "indirect_many": "Não é alcançado diretamente por <code>setup()</code> nem <code>loop()</code>: {{callers}} o usam.",
+      "indirect_other": "Não é alcançado diretamente por <code>setup()</code> nem <code>loop()</code>: {{callers}} o usam.",
+      "handedOver": "Nada chama {{name}} pelo nome: ele é passado como valor (uma vista para desenhar, um comando para rodar, um handler) e roda quando esse momento chega.",
+      "calls": "{{caller}} chama {{callee}}.",
+      "callsAt": "{{caller}} chama {{callee}} na linha {{line}} de {{file}}.",
+      "moved": "{{lead}} Esse código vive em outro arquivo, {{file}}.",
+      "movedShared": "{{lead}} Esse código vive em outro arquivo, {{file}}, compartilhado por vários laboratórios."
+    }
+  },
+  "autoTour": {
+    "setup": "setup(): se preparando",
+    "loop": "loop(): de novo e de novo",
+    "destructor": "Arrumando a casa: ~{{name}}()",
+    "privatePart": "A parte privada do arquivo",
+    "libraries": "Bibliotecas que usa",
+    "setupLines": "Linhas de configuração",
+    "fixedSettings": "Configurações fixas",
+    "moreCode": "Mais código",
+    "aboutFile": "Sobre este arquivo",
+    "aboutSay": "Para que serve este arquivo, nas palavras do próprio programador.",
+    "includes_one": "Traz {{count}} arquivo de código pronto: {{names}}.",
+    "includes_many": "Traz {{count}} arquivos de código pronto: {{names}}.",
+    "includes_other": "Traz {{count}} arquivos de código pronto: {{names}}.",
+    "constants_one": "Dá nome a {{count}} valor fixo, para o código abaixo ser lido em palavras em vez de números soltos: {{names}}.",
+    "constants_many": "Dá nome a {{count}} valores fixos, para o código abaixo ser lido em palavras em vez de números soltos: {{names}}.",
+    "constants_other": "Dá nome a {{count}} valores fixos, para o código abaixo ser lido em palavras em vez de números soltos: {{names}}.",
+    "alongTheWay": "{{said}} Pelo caminho usa {{names}}."
+  },
+  "explain": {
+    "special": {
+      "setup": "Começa <code>setup()</code>: roda <b>uma vez</b>, logo depois de a placa ligar ou reiniciar. Preparar as coisas fica aqui.",
+      "loop": "Começa <code>loop()</code>: depois do setup, a placa o executa <b>de novo e de novo, para sempre</b>. Tudo o que o programa continua fazendo mora aqui.",
+      "main": "Começa <code>main()</code>: onde o programa tem início."
+    },
+    "close": {
+      "setup": "Fim de <code>setup()</code>: em seguida, a placa começa a rodar <code>loop()</code>.",
+      "loop": "Fim de <code>loop()</code>: a placa volta direto ao topo de <code>loop()</code> e o executa de novo.",
+      "function": "Fim de {{name}}: quando a placa chega aqui, volta para quem o chamou.",
+      "namespace": "Fim do grupo de nomes {{name}}.",
+      "privateNamespace": "Fim da seção privada deste arquivo.",
+      "class": "Fim da classe {{name}}.",
+      "struct": "Fim da descrição de {{name}}.",
+      "enum": "Fim da lista de valores de {{name}}.",
+      "if": "Fim das linhas que rodam só quando a verificação acima foi verdadeira.",
+      "else": "Fim da parte <code>else</code>.",
+      "for": "Fim do laço: volte para cima para a próxima volta.",
+      "while": "Fim do laço: volte para cima e verifique a condição de novo.",
+      "do": "Fim do corpo do laço.",
+      "switch": "Fim do <code>switch</code>.",
+      "case": "Fim deste case.",
+      "lambda": "Fim da pequena função inline.",
+      "try": "Fim do bloco protegido.",
+      "block": "Fecha o bloco aberto acima.",
+      "andVariable": "{{close}} E cria {{name}}, uma variável deste novo tipo, bem aqui.",
+      "doWhile": "Fim do corpo do laço: repita enquanto {{cond}}."
+    },
+    "params": {
+      "none": "não recebe nada",
+      "one": "recebe {{param}}",
+      "many_one": "recebe {{count}} coisa: {{list}}",
+      "many_many": "recebe {{count}} coisas: {{list}}",
+      "many_other": "recebe {{count}} coisas: {{list}}"
+    },
+    "type": {
+      "nothing": "nada",
+      "text": "um trecho de texto",
+      "bool": "verdadeiro ou falso",
+      "int": "um número inteiro",
+      "float": "um número decimal",
+      "char": "um único caractere",
+      "string": "texto",
+      "auto": "um valor cujo tipo o compilador descobre"
+    },
+    "types": {
+      "nothing": "nadas",
+      "text": "trechos de texto",
+      "bool": "valores verdadeiro-ou-falso",
+      "int": "números inteiros",
+      "float": "números decimais",
+      "char": "caracteres únicos",
+      "string": "textos",
+      "auto": "valores cujo tipo o compilador descobre"
+    },
+    "fn": {
+      "note": {
+        "const": "só lê o objeto, nunca o altera",
+        "static": "pertence ao próprio tipo, não a um objeto",
+        "iram": "fica na RAM interna rápida para uma interrupção executá-la na hora",
+        "override": "substitui uma função declarada pela classe pai"
+      },
+      "noteSeparator": "; ",
+      "destructor": "O destrutor de {{name}}: roda automaticamente quando um {{name}} é descartado, para arrumar o que ficou para trás.",
+      "constructor": "O construtor de {{name}}: roda quando um novo {{name}} é criado; ele {{params}}.",
+      "constructorInit": "O construtor de {{name}}: roda quando um novo {{name}} é criado; ele {{params}} e preenche seus membros com os valores depois dos dois-pontos.",
+      "define": "Define a função {{name}}: ela {{params}} e devolve {{returns}}.",
+      "defineNotes": "Define a função {{name}}: ela {{params}} e devolve {{returns}} ({{notes}})."
+    },
+    "block": {
+      "if": "Verifica {{cond}}: as linhas de dentro rodam só se for verdadeiro.",
+      "elseIf": "Senão, verifica {{cond}}: as linhas de dentro rodam só se for verdadeiro.",
+      "else": "Senão (quando a verificação acima foi falsa), roda estas linhas.",
+      "forever": "Repete as linhas de dentro para sempre (até algo sair do laço).",
+      "forEach": "Repete as linhas de dentro uma vez para cada item em {{list}}, chamando o item atual de {{name}}.",
+      "counting": "Um laço de contagem: começa com {{init}}, continua enquanto {{test}} e faz {{step}} depois de cada volta.",
+      "while": "Repete as linhas de dentro enquanto {{cond}} continuar verdadeiro.",
+      "do": "Roda as linhas de dentro uma vez e depois as repete enquanto a verificação no final for verdadeira.",
+      "switch": "Escolhe qual <code>case</code> abaixo executar, conforme o valor de {{cond}}.",
+      "namespace": "Agrupa os nomes abaixo em {{name}} para não colidirem com outros.",
+      "privateNamespace": "Abre uma seção privada: o que for definido até a chave de fechamento só pode ser usado dentro deste arquivo.",
+      "structMembers": "Descreve {{name}}, um conjunto de valores: {{members}}.",
+      "struct": "Descreve um novo tipo de valor, {{name}}: um conjunto de variáveis (seus membros) mantidas juntas.",
+      "classBase": "Define a classe {{name}}, construída sobre {{base}}: ela ganha tudo o que {{base}} tem, mais o que for adicionado aqui.",
+      "class": "Define a classe {{name}}: alguns dados mais as funções que trabalham com eles, empacotados juntos.",
+      "enumList": "Lista todos os {{name}} possíveis: {{list}}. Um {{name}} só pode ser um destes.",
+      "enum": "Começa a lista de todos os valores possíveis de {{name}}.",
+      "union": "Define {{name}}: várias visões dos mesmos bytes na memória.",
+      "try": "Roda as linhas de dentro e captura erros que elas lançam.",
+      "other": "Abre um bloco: as linhas até a chave de fechamento correspondente andam juntas.",
+      "default": "Quando nenhum case corresponde, comece aqui.",
+      "case": "Quando o valor é {{value}}, comece aqui."
+    },
+    "pre": {
+      "includeOwn": "Cola o nosso próprio arquivo {{file}}, para este arquivo poder usar o que ele define.",
+      "includeOwnKnown": "Cola o nosso próprio arquivo {{file}}, para este arquivo poder usar o que ele define. {{known}}",
+      "include": "Traz {{file}}, uma biblioteca que vem com as ferramentas, para este arquivo poder usar o que ela declara.",
+      "includeKnown": "Traz {{file}}: {{known}}",
+      "pragmaOnce": "Garante que este arquivo seja colado só uma vez por compilação, mesmo que vários arquivos o incluam.",
+      "macro": "Define a macro {{name}}: antes de compilar, cada uso é substituído por {{value}}.",
+      "define": "Dá o nome {{name}} a {{value}}: antes de compilar, cada {{name}} é trocado por ele.",
+      "ifdef": "As linhas até o próximo <code>#else</code> / <code>#endif</code> só são compiladas se {{name}} estiver definido.",
+      "ifndef": "As linhas até o próximo <code>#else</code> / <code>#endif</code> só são compiladas se {{name}} não estiver definido.",
+      "if": "As linhas até o próximo <code>#else</code> / <code>#endif</code> só são compiladas se {{cond}}.",
+      "elif": "Senão, as linhas até o próximo <code>#else</code> / <code>#endif</code> só são compiladas se {{cond}}.",
+      "else": "Senão, estas linhas são compiladas.",
+      "endif": "Encerra a seção <code>#if</code> acima.",
+      "error": "Interrompe a compilação com esta mensagem se esta linha for alcançada (uma proteção contra configuração errada).",
+      "other": "Uma instrução para o pré-processador, que edita o código antes de compilá-lo."
+    },
+    "short": {
+      "if": "Se {{cond}} for verdadeiro, ele {{then}}",
+      "while": "Enquanto {{cond}} for verdadeiro, ele continua: {{then}}",
+      "for": "Repete ({{cond}}): a cada volta, ele {{then}}",
+      "elseIf": "Senão, ele {{then}}",
+      "else": "Senão, ele {{then}}"
+    },
+    "jump": {
+      "break": "Sai do laço ou <code>switch</code> atual na hora.",
+      "continue": "Pula o resto desta volta e passa para a próxima.",
+      "return": "Para esta função aqui e volta para quem a chamou.",
+      "returnChoice": "Devolve um de dois valores, conforme a verificação antes do <code>?</code>: {{value}}.",
+      "returnValue": "Para aqui e devolve {{value}}."
+    },
+    "misc": {
+      "public": "Tudo abaixo pode ser usado de fora da classe.",
+      "private": "Tudo abaixo é interno: só as funções da própria classe podem mexer.",
+      "usingNamespace": "Permite que este arquivo use nomes de {{name}} sem escrever {{prefix}} toda vez.",
+      "using": "Dá um nome mais curto a {{type}}: {{name}}.",
+      "typedef": "Dá um novo nome a um tipo existente.",
+      "template": "Começa um template: o código a seguir funciona para qualquer tipo preenchido depois.",
+      "staticAssert": "Uma verificação feita ao compilar: a compilação falha com a mensagem se for falsa.",
+      "forward": "Anuncia que {{name}} existe; ele é descrito por completo em outro lugar.",
+      "delete": "Libera memória que foi reservada antes com <code>new</code>."
+    },
+    "decl": {
+      "enumValues": "Os valores possíveis de {{name}}: {{values}}. Cada nome representa um número escolhido pelo compilador.",
+      "several_one": "Cria {{count}} variável, {{names}}: cada uma é {{what}}.",
+      "several_many": "Cria {{count}} variáveis, {{names}}: cada uma é {{what}}.",
+      "several_other": "Cria {{count}} variáveis, {{names}}: cada uma é {{what}}.",
+      "severalArrays_one": "Cria {{count}} variável, {{names}}: cada uma uma lista de valores do tipo {{type}}.",
+      "severalArrays_many": "Cria {{count}} variáveis, {{names}}: cada uma uma lista de valores do tipo {{type}}.",
+      "severalArrays_other": "Cria {{count}} variáveis, {{names}}: cada uma uma lista de valores do tipo {{type}}.",
+      "arrayOf": "uma lista (array) de {{items}}",
+      "memberConstant": "Uma configuração fixa de {{owner}}: {{name}} = {{value}}, calculada ao compilar.",
+      "constant": "Um valor fixo, {{name}} = {{value}}, calculado ao compilar: nunca pode mudar enquanto a placa roda.",
+      "member": "Cada {{owner}} carrega seu próprio {{name}}: {{what}}.",
+      "const": "{{name}}: {{what}} que nunca muda depois desta linha.",
+      "constValue": "{{name}}: {{what}} que nunca muda depois desta linha, definido como {{value}}.",
+      "make": "Cria {{name}}, {{what}}.",
+      "makeFrom": "Cria {{name}}, {{what}}, construído a partir de {{value}}.",
+      "makeSet": "Cria uma variável {{name}} ({{what}}) e coloca {{value}} nela.",
+      "staticNote": "{{text}} Como é <code>static</code>, mantém o valor entre chamadas (e vive enquanto o programa viver)."
+    },
+    "assign": {
+      "plus": "Soma {{value}} a {{target}}.",
+      "minus": "Tira {{value}} de {{target}}.",
+      "times": "Multiplica {{target}} por {{value}}.",
+      "divide": "Divide {{target}} por {{value}}.",
+      "mod": "Mantém só o resto de {{target}} dividido por {{value}}.",
+      "or": "Liga, em {{target}}, os bits que estão ligados em {{value}}.",
+      "and": "Mantém, em {{target}}, só os bits que também estão ligados em {{value}}.",
+      "xor": "Inverte, em {{target}}, os bits que estão ligados em {{value}}.",
+      "shiftLeft": "Desloca os bits de {{target}} para a esquerda em {{value}}.",
+      "shiftRight": "Desloca os bits de {{target}} para a direita em {{value}}.",
+      "update": "Atualiza {{target}}.",
+      "store": "Guarda {{value}} em {{target}}.",
+      "increment": "Soma 1 a {{target}}.",
+      "decrement": "Tira 1 de {{target}}."
+    },
+    "call": {
+      "knownArgs": "{{known}} Aqui: {{args}}.",
+      "ask": "Pede a {{object}} para fazer {{method}}.",
+      "askWith": "Pede a {{object}} para fazer {{method}} com {{args}}.",
+      "own": "Roda nossa própria função {{name}}.",
+      "ownWith": "Roda nossa própria função {{name}} com {{args}}.",
+      "other": "Chama {{name}}.",
+      "otherWith": "Chama {{name}} com {{args}}."
+    },
+    "fallback": "Faz o trabalho escrito aqui: {{code}}. Toque nas palavras destacadas para aprendê-las.",
+    "then": "{{first}} Depois ele {{next}}",
+    "chapter": "Um título para a próxima parte do arquivo: <b>{{chapter}}</b>.",
+    "comment": "Uma nota para quem lê o código. O compilador a ignora, então ela não muda nada na placa.",
+    "continues": "Continua a instrução que começa na linha {{line}}."
+  }
+}

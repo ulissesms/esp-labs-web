@@ -1,0 +1,1034 @@
+{
+  "entries": {
+    "assign": {
+      "short": "Coloca o valor à direita no nome à esquerda.",
+      "simple": "É como escrever um novo número em uma caixa etiquetada: tudo o que estava dentro antes desapareceu.",
+      "deep": "Tarefa, não uma pergunta: comparar é <code>==</code>. Em uma declaração como <code>uint8_t r = 0;</code> o <code>=</code> dá à variável seu primeiro valor (inicialização)."
+    },
+    "arithmetic": {
+      "short": "Adicione, subtraia e divida, como em uma calculadora.",
+      "simple": "Matemática escolar, com uma surpresa: dividir dois números inteiros joga fora o resto, então <code>7 / 2</code> é <code>3</code>.",
+      "deep": "A divisão inteira trunca em direção a zero; escreva <code>7 / 2.0f</code> para obter <code>3.5</code>. Tipos pequenos como <code>uint8_t</code> são promovidos para <code>int</code> antes da matemática, então <code>pos * 3</code> não pode transbordar até que seja armazenado de volta."
+    },
+    "modulo": {
+      "short": "O restante após a divisão: <code>7 % 3</code> é <code>1</code>.",
+      "simple": "Como um mostrador de relógio: conte até 12 e você começa novamente a partir de 1. Isso torna <code>%</code> perfeito para coisas que giram e giram.",
+      "deep": "Funciona apenas em números inteiros (use <code>fmodf</code> para números flutuantes). Com um lado esquerdo negativo o resultado também é negativo, então <code>-1 % 6</code> é <code>-1</code>, não <code>5</code>."
+    },
+    "compound-assign": {
+      "short": "Abreviação que atualiza uma variável usando seu próprio valor: <code>x += 5</code> significa <code>x = x + 5</code>.",
+      "simple": "É como encher um pote: você não o esvazia e reabastece, apenas adiciona um pouco mais.",
+      "deep": "O lado esquerdo é avaliado uma vez, o que importa quando é algo como <code>buf_[i++]</code>. O resultado é convertido de volta para o tipo da variável, então um <code>uint8_t</code> passa silenciosamente de 255."
+    },
+    "increment": {
+      "short": "Adiciona um a (<code>++</code>) ou retira um de (<code>--</code>) uma variável.",
+      "simple": "Um contador de contagem em que você clica: um clique, mais um.",
+      "deep": "<code>i++</code> devolve o valor antigo e depois adiciona um; <code>++i</code> adiciona primeiro. Em um loop <code>for</code> por si só, eles se comportam da mesma forma. Um <code>uint8_t hue</code> não assinado vai de 255 a 0, do qual depende o arco-íris da lição 01."
+    },
+    "compare": {
+      "short": "Compare dois valores e responda <code>true</code> ou <code>false</code>; após um nome de tipo, &lt; &gt; mantém um tipo.",
+      "simple": "Perguntas com resposta sim/não: é igual? é menor? Observe o duplo <code>==</code>: um único <code>=</code> alteraria o valor em vez de perguntar.",
+      "deep": "Comparar assinado com não assinado converte o lado assinado em não assinado, então <code>-1 &lt; 1u</code> é falso; o compilador avisa sobre isso. Em <code>std::vector&lt;Card&gt;</code> ou <code>static_cast&lt;int&gt;</code> os colchetes angulares são colchetes de modelo, não comparações."
+    },
+    "logic": {
+      "short": "Combine respostas sim/não: <code>&amp;&amp;</code> significa e, <code>||</code> significa ou, <code>!</code> significa não.",
+      "simple": "\"Se estiver chovendo <b>e</b> eu estiver lá fora, abra o guarda-chuva.\" <code>!</code> responde: não está chovendo.",
+      "deep": "Curto-circuito: <code>a &amp;&amp; b</code> nunca olha para <code>b</code> quando <code>a</code> é falso, e é por isso que <code>queue_ &amp;&amp; xQueueReceive(queue_, ...)</code> é seguro com uma fila nula. Depois de um tipo (<code>T &amp;&amp;</code>) o e comercial duplo significa uma referência móvel."
+    },
+    "ternary": {
+      "short": "Um if/else de uma linha que escolhe um valor: <code>test ? this : that</code>.",
+      "simple": "\"O HUD está ligado? Então diga 'ligado', caso contrário diga 'desligado'.\" Uma pergunta com duas respostas possíveis.",
+      "deep": "Ambas as ramificações devem ser conversíveis em um tipo comum. Apenas o branch escolhido é avaliado, portanto é seguro guardar uma divisão ou um ponteiro com ele."
+    },
+    "shift": {
+      "short": "Deslize os bits de um número para a esquerda ou para a direita; um passo para a esquerda dobra, um passo para a direita divide pela metade.",
+      "simple": "É como mover os dígitos de um número ao longo de uma fileira de interruptores de luz: tudo desliza e um novo 0 aparece no final.",
+      "deep": "Usado para empacotar e descompactar bytes: <code>(r &amp; 0xF8) &lt;&lt; 8</code> coloca vermelho nos 5 bits superiores de uma cor RGB565. Mudar pela largura do tipo ou mais é um comportamento indefinido."
+    },
+    "bit-ops": {
+      "short": "Trabalhe nos bits únicos de um número: <code>|</code> define os bits, <code>^</code> os inverte, <code>~</code> inverte todos eles.",
+      "simple": "Pense em um número como uma fileira de 8, 16 ou 32 interruptores de luz. Esses operadores acionam os interruptores escolhidos sem tocar nos outros.",
+      "deep": "<code>flags |= bit</code> liga um pouco, <code>flags &amp;= ~bit</code> desliga, <code>flags ^= bit</code> alterna. Registre drivers como nosso MFRC522 ao vivo neles. ArduinoJson reutiliza <code>|</code> para um valor padrão: <code>in[\"type\"] | \"\"</code>."
+    },
+    "scope": {
+      "short": "Alcança dentro de um namespace, classe ou enum para encontrar um nome: <code>std::min</code> é o <code>min</code> que reside em <code>std</code>.",
+      "simple": "Como um endereço: <i>London::Baker Street</i>. Duas ruas podem ter o mesmo nome, desde que estejam em cidades diferentes.",
+      "deep": "O operador de resolução de escopo. <code>Button::Event::Click</code> percorre dois níveis; um <code>::</code> inicial (como em <code>::ble::activity()</code>) começa no namespace global, portanto, um nome local nunca pode ocultá-lo."
+    },
+    "arrow": {
+      "short": "Usa um membro da coisa para a qual um ponteiro aponta: <code>p->x</code> é o mesmo que <code>(*p).x</code>.",
+      "simple": "Um ponto (<code>.</code>) fala com um objeto que você segura; a seta fala com um objeto do qual você só tem o endereço.",
+      "deep": "Acesso de membro atrav?s de um ponteiro. Handlers da Web recebem <code>AsyncWebServerRequest *req</code>, ent?o ? <code>req->send(...)</code>. Seguir um <code>nullptr</code> derruba o ESP32 com um p?nico LoadProhibited ou StoreProhibited, por isso os ponteiros s?o verificados primeiro."
+    },
+    "maths": {
+      "short": "Ajudantes matemáticos da biblioteca C: seno, cosseno, raiz quadrada, arredondamento, valor absoluto e amigos.",
+      "simple": "Os botões científicos de uma calculadora, prontos para uso em código. Os ângulos estão em radianos: uma volta completa equivale a cerca de 6,283.",
+      "deep": "As versões <code>f</code> (<code>sinf</code>, <code>sqrtf</code>) funcionam em <code>float</code>, que a FPU de hardware do ESP32-S3 lida rapidamente; as versões <code>double</code> rodam em software e são várias vezes mais lentas. <code>lroundf</code> arredonda para o número inteiro mais próximo."
+    },
+    "snprintf": {
+      "short": "Constrói um pedaço de texto a partir de um padrão e valores em uma caixa de tamanho fixo.",
+      "simple": "Um formulário para preencher os espaços em branco: <code>\"%d/%d\"</code> tem dois espaços em branco e os números que você passa os preenchem em ordem.",
+      "deep": "<code>snprintf(buf, sizeof(buf), fmt, ...)</code> nunca escreve além do buffer e sempre termina o texto com um <code>'\\0'</code>; texto muito longo é cortado. Os mesmos códigos <code>%</code> que <code>Serial.printf</code>: <code>%d</code> int, <code>%u</code> unsigned, <code>%lu</code> unsigned long, <code>%.1f</code> float, <code>%s</code> text, <code>%02X</code> hex."
+    },
+    "void": {
+      "short": "Significa \"nada\": uma função <code>void</code> faz seu trabalho, mas não devolve nenhum valor.",
+      "simple": "Como uma campainha: você aperta e alguma coisa acontece, mas não dá nada para você segurar.",
+      "deep": "Como tipo de retorno, significa nenhum resultado. <code>void *</code> é um ponteiro para memória de tipo desconhecido, como no <code>void *arg</code> que as tarefas do FreeRTOS e os manipuladores de interrupção recebem; deve ser lançado antes do uso."
+    },
+    "bool": {
+      "short": "Um valor sim/não: <code>true</code> ou <code>false</code>.",
+      "simple": "Um interruptor de luz: ligado ou desligado, nada intermediário.",
+      "deep": "Ocupa um byte. Números e ponteiros são convertidos para <code>bool</code> automaticamente (zero e <code>nullptr</code> são falsos), e é por isso que <code>if (buf_)</code> funciona. O <code>boolean</code> do Arduino é do mesmo tipo."
+    },
+    "true-false": {
+      "short": "Os dois valores que um <code>bool</code> pode conter.",
+      "simple": "Sim e não, escrito da maneira que o compilador entende.",
+      "deep": "Palavras-chave do tipo <code>bool</code>; convertidos em números, eles se tornam 1 e 0. O FreeRTOS usa seu próprio <code>pdTRUE</code>/<code>pdFALSE</code> para a mesma ideia."
+    },
+    "int": {
+      "short": "Um número inteiro que pode ser negativo, o padrão diário para contagem.",
+      "simple": "Uma caixa para números inteiros como -3, 0 ou 42. Não são permitidas frações.",
+      "deep": "No ESP32, um <code>int</code> tem 32 bits: cerca de -2,1 bilhões a +2,1 bilhões. Seu tamanho difere entre os chips (16 bits em um Arduino Uno), e é por isso que o código de hardware geralmente prefere <code>int32_t</code> e amigos que dizem seu tamanho."
+    },
+    "long": {
+      "short": "Um tipo de número inteiro que é pelo menos tão grande quanto <code>int</code>; no ESP32 ambos são de 32 bits.",
+      "simple": "Outra caixa para números inteiros. Neste chip ele contém exatamente o que um <code>int</code> contém.",
+      "deep": "<code>long</code> tem 32 bits no Xtensa ESP32 e <code>long long</code> tem 64. <code>millis()</code> retorna <code>unsigned long</code>, então imprimi-lo precisa de <code>%lu</code>; o código geralmente é convertido com <code>static_cast&lt;unsigned long&gt;</code> para tornar a correspondência exata."
+    },
+    "unsigned": {
+      "short": "Um número inteiro que não pode ficar abaixo de zero, então chega ao dobro.",
+      "simple": "Como o hodômetro de um carro: ele só conta a partir de 0 e, após o último dígito, volta para 0.",
+      "deep": "A matemática não assinada envolve em vez de transbordar: <code>0u - 1</code> é o maior valor. Esse envoltório é exatamente o motivo pelo qual <code>now - last >= interval</code> continua funcionando quando <code>millis()</code> rola. <code>unsigned(x)</code> é uma conversão rápida, útil para <code>%u</code> em printf."
+    },
+    "float": {
+      "short": "Um número com ponto decimal, como <code>3.14</code> ou <code>-0.5</code>.",
+      "simple": "Uma régua com marcas finas: boa para medições, mas pequenos erros de arredondamento aparecem, portanto, nunca teste dois carros alegóricos para obter a igualdade exata.",
+      "deep": "32 bits, cerca de 7 dígitos significativos. O ESP32-S3 possui uma FPU de precisão única, então <code>float</code> a matemática é rápida; escreva constantes como <code>0.5f</code> para que o compilador não mude para lento <code>double</code>."
+    },
+    "double": {
+      "short": "Um número decimal com cerca de duas vezes a precisão de <code>float</code>.",
+      "simple": "A mesma régua de <code>float</code>, com marcas ainda mais finas, mas mais lenta para ler neste chip.",
+      "deep": "64 bits, cerca de 15 dígitos significativos. A FPU ESP32-S3 faz apenas precisão única, então <code>double</code> é feito em software: bom para um cálculo ocasional, muito lento para cada pixel ou amostra de áudio."
+    },
+    "char": {
+      "short": "Um caractere de texto, armazenado como um número pequeno; <code>const char *</code> é um pedaço inteiro de texto.",
+      "simple": "Uma peça de uma única letra de um jogo de palavras. Alinhe as peças, termine com uma peça invisível <code>'\\0'</code> e você terá uma palavra.",
+      "deep": "Um byte. Uma string C é uma matriz de <code>char</code> terminando em <code>'\\0'</code>; <code>char text[32]</code> comporta até 31 letras. <code>\"hello\"</code> é um <code>const char *</code> para texto mantido em flash, enquanto <code>'h'</code> (aspas simples) é um <code>char</code>."
+    },
+    "size-t": {
+      "short": "Um número inteiro não assinado criado para tamanhos e contagens de itens na memória.",
+      "simple": "O número em uma fita métrica para memória: quantos bytes, quantos itens. Nunca pode ser negativo.",
+      "deep": "32 bits no ESP32, o tipo <code>sizeof</code> dá e <code>malloc</code> leva. Imprima-o com <code>%u</code> após uma conversão ou <code>%zu</code>."
+    },
+    "uint8-t": {
+      "short": "Um número inteiro de 0 a 255: exatamente um byte.",
+      "simple": "A menor caixa: um byte, oito interruptores liga/desliga. Perfeito para um canal de cor, um número de pino ou brilho.",
+      "deep": "<code>u</code> = não assinado, <code>int</code>, <code>8</code> bits, <code>_t</code> = um tipo. Definido em <code>&lt;stdint.h&gt;</code> para que seu tamanho seja o mesmo em todos os chips. O <code>byte</code> do Arduino é do mesmo tipo. Depois de 255, ele chega a 0."
+    },
+    "uint16-t": {
+      "short": "Um número inteiro de 0 a 65.535: dois bytes.",
+      "simple": "Uma caixa com o dobro do tamanho de um byte. Cada cor de tela nesses laboratórios cabe em uma.",
+      "deep": "Não assinado, 16 bits. O ST7789 fala RGB565: 5 bits de vermelho, 6 de verde e 5 de azul agrupados em um <code>uint16_t</code>. Também usado para identificadores BLE e UUIDs de 16 bits."
+    },
+    "uint32-t": {
+      "short": "Um número inteiro de 0 a cerca de 4,29 bilhões: quatro bytes.",
+      "simple": "Uma caixa grande para grandes contagens, como milissegundos desde o início da placa.",
+      "deep": "Não assinado, 32 bits: o tamanho natural da palavra do ESP32, portanto, leituras e gravações são instruções únicas. Os tempos de <code>millis()</code> permanecem nele e terminam após cerca de 49,7 dias."
+    },
+    "uint64-t": {
+      "short": "Um número inteiro enorme, de 0 a cerca de 18 quintilhões: oito bytes.",
+      "simple": "Uma caixa tão grande que nunca fica cheia na prática. O endereço MAC de 48 bits do chip cabe facilmente.",
+      "deep": "Não assinado, 64 bits. Em uma CPU de 32 bits, cada operação requer algumas instruções, e a leitura de uma instrução compartilhada entre uma interrupção e o código principal não é uma etapa única, portanto, os laboratórios mantêm carimbos de data/hora compartilhados em 32 bits."
+    },
+    "int8-t": {
+      "short": "Um pequeno número inteiro de -128 a 127: um byte que pode ser negativo.",
+      "simple": "Uma caixa de um byte com espaço para um sinal de menos. Bom para coisas como intensidade do sinal Wi-Fi em dBm.",
+      "deep": "Assinado, 8 bits, complemento de dois. A potência de transmissão BLE e os valores RSSI são relatados como <code>int8_t</code>."
+    },
+    "int16-t": {
+      "short": "Um número inteiro de -32 768 a 32 767: dois bytes que podem ser negativos.",
+      "simple": "Uma caixa de dois bytes com um sinal de menos. As coordenadas da tela utilizam-no, para que as formas possam começar logo na borda.",
+      "deep": "Assinado, 16 bits. Adafruit GFX leva <code>int16_t</code> para x, y, largura e altura, e amostras de áudio de 16 bits do microfone também são <code>int16_t</code>."
+    },
+    "int32-t": {
+      "short": "Um número inteiro de cerca de -2,1 bilhões a +2,1 bilhões: quatro bytes que podem ser negativos.",
+      "simple": "A mesma caixa do <code>int</code> neste chip, mas seu nome promete o tamanho de cada chip.",
+      "deep": "Assinado, 32 bits. O microfone INMP441 envia amostras de 24 bits dentro de slots I2S de 32 bits, que são lidas como <code>int32_t</code> e depois deslocadas para baixo."
+    },
+    "int64-t": {
+      "short": "Um número inteiro enorme que pode ser negativo: oito bytes.",
+      "simple": "Uma caixa que nunca se esgota para relógios que contam microssegundos.",
+      "deep": "Assinado, 64 bits. <code>esp_timer_get_time()</code> retorna <code>int64_t</code> microssegundos desde a inicialização, o que levaria cerca de 292.000 anos para transbordar."
+    },
+    "string-class": {
+      "short": "Tipo de texto do Arduino: um pedaço de texto que pode aumentar, diminuir e ser pesquisado.",
+      "simple": "Uma página elástica de caderno para palavras: acrescente, recorte pedaços, procure uma palavra, sem contar as letras você mesmo.",
+      "deep": "Mantém suas letras na pilha (as curtas inline), então repetidas <code>+</code> em um loop ocupado agitam a memória. Os laboratórios usam <code>String</code> para comandos seriais e respostas da web e matrizes fixas <code>char</code> onde velocidade ou interrupções são importantes. <code>String(42)</code> transforma um número em texto."
+    },
+    "auto": {
+      "short": "Permite que o compilador determine o tipo a partir do valor que você atribui.",
+      "simple": "É como dizer “coloque em uma caixa do tamanho certo” em vez de nomear a caixa.",
+      "deep": "O tipo ainda é fixo em tempo de compilação, não dinâmico. <code>auto *self = static_cast&lt;Button *&gt;(arg);</code> evita escrever <code>Button</code> duas vezes; <code>auto</code> também é como os lambdas são armazenados, já que seu tipo não tem nome."
+    },
+    "nullptr": {
+      "short": "Um ponteiro que aponta para nada.",
+      "simple": "Uma etiqueta de endereço vazia: não há casa para visitar, então verifique antes de ir.",
+      "deep": "A constante de ponteiro nulo de tipo seguro (C++11), substituindo <code>NULL</code> e <code>0</code>. Funções de alocação como <code>heap_caps_malloc</code> retornam em caso de falha, e muitas chamadas ESP-IDF consideram \"Não preciso disso\"."
+    },
+    "if": {
+      "short": "Executa o próximo bloco somente quando o teste entre colchetes for verdadeiro.",
+      "simple": "\"Se estiver chovendo, leve um guarda-chuva.\" Quando não está chovendo, a etapa do guarda-chuva é ignorada.",
+      "deep": "A condição é convertida para <code>bool</code>, então números e ponteiros funcionam diretamente. Uma declaração no teste (<code>if (DeserializationError e = deserializeJson(...))</code>) mantém a variável dentro do if."
+    },
+    "else": {
+      "short": "O outro caminho: é executado quando o teste <code>if</code> era falso.",
+      "simple": "\"...caso contrário, use óculos escuros.\" Exatamente um dos dois caminhos acontece.",
+      "deep": "<code>else if</code> é apenas um <code>else</code> cujo bloco é outro <code>if</code>, então as cadeias são verificadas de cima para baixo e param no primeiro teste verdadeiro."
+    },
+    "for": {
+      "short": "Repete um bloco um número contado de vezes ou uma vez para cada item de uma lista.",
+      "simple": "\"Para cada um dos 6 bytes, imprima.\" Comece em 0, verifique se não terminou, faça o trabalho, conte, repita.",
+      "deep": "<code>for (init; test; step)</code>. O formato de intervalo <code>for (const auto &amp;card : cards)</code> visita todos os elementos de um array ou contêiner sem um índice."
+    },
+    "while": {
+      "short": "Repete um bloco enquanto seu teste permanecer verdadeiro.",
+      "simple": "\"Enquanto houver cartas na caixa postal, retire uma.\" Quando estiver vazio, pare.",
+      "deep": "O teste é executado antes de cada rodada, portanto o corpo pode ser executado zero vezes. Um <code>while</code> que nunca termina dentro de <code>loop()</code> priva o resto do programa; os laboratórios leem a entrada com <code>while (Serial.available())</code>, que termina assim que o buffer fica vazio."
+    },
+    "do-while": {
+      "short": "Como <code>while</code>, mas o bloco sempre é executado pelo menos uma vez antes do teste.",
+      "simple": "Prove a sopa e depois decida se precisa de mais sal. Você sempre prova primeiro.",
+      "deep": "O teste fica depois do corpo e precisa de ponto e vírgula: <code>do { ... } while (cond);</code>. Útil para \"escolher um valor aleatório até que seja bom\"."
+    },
+    "switch": {
+      "short": "Escolhe um dos vários caminhos comparando um valor com escolhas fixas.",
+      "simple": "Um painel de elevador: pressione 3 e você vai para o andar 3. Cada <code>case</code> é um botão.",
+      "deep": "Funciona com números inteiros e enumerações, não com texto. A execução passa para o próximo caso, a menos que você <code>break</code> ou <code>return</code>. Com um <code>enum class</code> o compilador avisa sobre casos que você esqueceu."
+    },
+    "case": {
+      "short": "Uma escolha dentro de um <code>switch</code>: o código a ser executado quando o valor corresponder.",
+      "simple": "Um botão no painel do elevador, com o piso escrito próximo a ele.",
+      "deep": "O rótulo deve ser uma constante em tempo de compilação. Várias etiquetas podem compartilhar um corpo empilhando-as; um corpo sem <code>break</code> passa para o próximo caso."
+    },
+    "default": {
+      "short": "Em um <code>switch</code>, o caminho percorrido quando nenhum <code>case</code> corresponde.",
+      "simple": "O botão \"qualquer outra coisa\".",
+      "deep": "Opcional e pode ficar em qualquer lugar do switch. Em uma classe, <code>= default</code> significa outra coisa: peça ao compilador para escrever esse construtor ou operador para você."
+    },
+    "break": {
+      "short": "Sai do loop atual ou <code>switch</code> imediatamente.",
+      "simple": "Uma saída de emergência: pare de dar a volta e continue depois da volta.",
+      "deep": "Deixa apenas o loop ou switch mais interno. Dentro de um switch que fica em um loop, <code>break</code> sai do switch, não do loop."
+    },
+    "continue": {
+      "short": "Pula o resto desta rodada e inicia a próxima.",
+      "simple": "\"Esta carta não é para mim: deixe-a de lado e abra a próxima.\"",
+      "deep": "Em um loop <code>for</code> a etapa (<code>i++</code>) ainda é executada antes do próximo teste. Freqüentemente usado para ignorar dados incorretos antecipadamente, em vez de aninhar <code>if</code>s."
+    },
+    "return": {
+      "short": "Termina a função agora, opcionalmente devolvendo um valor a quem o chamou.",
+      "simple": "Devolvendo a lição de casa concluída: o trabalho está feito e aqui está a resposta.",
+      "deep": "Em uma função <code>void</code> um <code>return;</code> simplesmente sai mais cedo, uma maneira comum de resgatar entradas incorretas (uma cláusula de guarda). Variáveis ​​locais são destruídas na saída, e é assim que <code>std::lock_guard</code> é desbloqueado."
+    },
+    "setup-loop": {
+      "short": "Todo programa Arduino tem estes dois: <code>setup()</code> é executado uma vez ao ligar, <code>loop()</code> e depois é executado para sempre.",
+      "simple": "Abrindo uma loja: <code>setup()</code> destranca a porta e acende as luzes uma vez; <code>loop()</code> atende cliente após cliente até o horário de fechamento (desligamento).",
+      "deep": "O <code>main</code> do núcleo do Arduino inicia uma tarefa FreeRTOS (\"loopTask\", núcleo 1, pilha de 8 KB por padrão) que chama <code>setup()</code> e depois <code>loop()</code> repetidamente. Mantenha <code>loop()</code> rápido e sem bloqueio: marque <code>millis()</code> em vez de longos <code>delay()</code>s. O <code>lab.loop()</code> de um laboratório é o trabalho por rodada do próprio shell."
+    },
+    "lambda": {
+      "short": "Uma pequena função escrita exatamente onde é necessária, geralmente passada para outra função para ser chamada posteriormente.",
+      "simple": "Um post-it com instruções que você entrega a alguém: \"quando chegar um pedido de / chegar, faça isso\".",
+      "deep": "<code>[capture](params) { body }</code>. A lista de captura diz o que pode ser usado ao seu redor: <code>[this]</code> o objeto atual, <code>[&amp;]</code> tudo por referência, <code>[]</code> nada. Rotas da Web, eventos de Wi-Fi e classificação usam lambdas aqui."
+    },
+    "variadic": {
+      "short": "Significa \"qualquer número de argumentos extras\", como os valores que um padrão printf precisa.",
+      "simple": "\"...e assim por diante\": a função leva tantos extras quanto você fornecer.",
+      "deep": "Em <code>void warn(const char *fmt, ...)</code> os extras são lidos com <code>va_list</code> e encaminhados para <code>vsnprintf</code>; o atributo <code>[[gnu::format(printf, 2, 3)]]</code> permite que o compilador os compare com o padrão. Em uma macro, <code>__VA_ARGS__</code> os cola."
+    },
+    "inline": {
+      "short": "Permite que uma função ou variável seja definida em um cabeçalho que muitos arquivos incluem.",
+      "simple": "Uma receita impressa em todos os livros de receitas que precisam: a cozinha concorda que são todas a mesma receita, não rivais.",
+      "deep": "Seu trabalho real é a regra de uma definição: uma função <code>inline</code> em um <code>.h</code> pode aparecer em muitos arquivos <code>.cpp</code> sem conflito de vinculador. Se a chamada está realmente embutida, depende do otimizador. Funções <code>constexpr</code> e funções definidas dentro de uma classe são embutidas automaticamente."
+    },
+    "operator": {
+      "short": "Ensina a um tipo o que um símbolo como <code>==</code>, <code>[]</code> ou <code>+</code> deve fazer com ele.",
+      "simple": "É como ensinar as regras existentes a um novo jogo: agora <code>a == b</code> também funciona para o seu próprio tipo de coisa.",
+      "deep": "<code>bool operator==(const Uid &amp;o) const</code> é apenas uma função com um nome especial; <code>explicit operator bool()</code> permite que um objeto seja testado em um <code>if</code>."
+    },
+    "noexcept": {
+      "short": "Uma promessa de que uma função nunca lançará uma exceção.",
+      "simple": "Uma placa na porta: “não há surpresas aqui”.",
+      "deep": "Se for lançado de qualquer maneira, <code>std::terminate</code> encerra o programa. Os contêineres padrão o utilizam para decidir se mover um elemento é seguro. O Arduino-ESP32 é compilado com exceções disponíveis, mas os laboratórios nunca lançam."
+    },
+    "override": {
+      "short": "<code>virtual</code> permite que uma classe filha substitua uma função; <code>override</code> marca a substituição.",
+      "simple": "Um formulário com um espaço em branco: a biblioteca deixa \"como desenhar um pixel\" para você preencher, e <code>override</code> diz \"esta é a minha resposta para esse espaço em branco\".",
+      "deep": "As chamadas passam por uma tabela de ponteiros de função (a vtable), então o código <code>Adafruit_GFX</code> acaba chamando nosso <code>FrameBuffer::drawPixel</code>. <code>override</code> faz o compilador verificar se existe um virtual correspondente. Retornos de chamada NimBLE como <code>onConnect</code> funcionam da mesma maneira."
+    },
+    "explicit": {
+      "short": "Impede que o compilador transforme silenciosamente um tipo em outro por meio de um construtor.",
+      "simple": "\"Pergunte primeiro\": um número não se tornará um <code>Button</code> só porque um <code>Button</code> pode ser construído a partir de um.",
+      "deep": "Sem ele, um construtor de um argumento é uma conversão implícita, portanto, uma função que recebe um <code>BootButton</code> poderia ser chamada com um número simples. Também usado em <code>operator bool</code>."
+    },
+    "constructor": {
+      "short": "Uma função especial com nome próprio da classe que configura um novo objeto.",
+      "simple": "As instruções de montagem que são executadas uma vez quando algo novo sai da caixa.",
+      "deep": "Nenhum tipo de retorno. A lista após <code>:</code> (<code>: pin_(pin), name_(name)</code>) preenche os membros antes da execução do corpo, na ordem em que são declarados. Um destruidor <code>~Name()</code> é executado quando o objeto desaparece, como <code>FrameBuffer</code> liberando seus pixels."
+    },
+    "address-reference": {
+      "short": "Três trabalhos: depois de um tipo faz uma referência (outro nome), antes de uma variável leva seu endereço, entre números é AND bit a bit.",
+      "simple": "Uma referência é um apelido: <code>uint8_t &amp;r</code> permite que uma função seja escrita diretamente em sua caixa. <code>&amp;x</code> é o endereço da caixa. <code>a &amp; b</code> mantém apenas os bits que estão ativados em ambos.",
+      "deep": "<code>T &amp;</code> liga-se a um objeto existente e não pode ser nulo ou re-apontado; <code>const T &amp;</code> passa grandes coisas sem copiar. <code>&amp;lock_</code> dá um <code>portMUX_TYPE *</code>. <code>x &amp; 0xFF</code> mascara o byte baixo."
+    },
+    "pointer": {
+      "short": "Três trabalhos: depois de um tipo declara um ponteiro, antes de um ponteiro o segue, entre números ele multiplica.",
+      "simple": "Um ponteiro é um pedaço de papel com um endereço. <code>*p</code> significa \"vá até aquele endereço e use o que está lá\". Entre dois números, são apenas tempos.",
+      "deep": "Os ponteiros têm 4 bytes no ESP32. <code>uint16_t *buf_</code> mantém onde os pixels começam; <code>buf_[i]</code> é o mesmo que <code>*(buf_ + i)</code>. <code>const char *</code> é um ponteiro para um texto que você pode ler, mas não pode alterar."
+    },
+    "array": {
+      "short": "Uma linha fixa de valores do mesmo tipo, numerados a partir de 0.",
+      "simple": "Uma caixa de ovo: um número fixo de ranhuras, todas do mesmo formato. Os números dos slots começam em 0, portanto, uma caixa de 6 slots possui slots de 0 a 5.",
+      "deep": "<code>char text[32]</code> reserva 32 bytes ali mesmo, sem heap. Nada verifica o índice, então escrever <code>text[32]</code> silenciosamente atropela o que quer que venha a seguir; <code>sizeof(text)</code> fornece o tamanho total em bytes, e é por isso que as chamadas de buffer o passam."
+    },
+    "const": {
+      "short": "Marca um valor como somente leitura: uma vez definido, o código não pode alterá-lo.",
+      "simple": "Uma etiqueta escrita a caneta, não a lápis.",
+      "deep": "Diferente de <code>constexpr</code>, o valor pode vir de código em execução (<code>const uint32_t now = millis();</code>). Depois dos parênteses de uma função membro, <code>const</code> promete que a função não alterará o objeto. <code>const char *p</code> protege o texto; <code>char *const p</code> protege o ponteiro."
+    },
+    "static": {
+      "short": "Mantém uma variável viva durante todo o programa, ou compartilha uma única cópia entre todos os objetos de uma classe.",
+      "simple": "Dentro de uma função, é um caderno que fica na mesa entre as visitas, então <code>loop()</code> lembra seu último valor.",
+      "deep": "Três significados. Uma variável local <code>static</code> é criada uma vez e sobrevive entre chamadas. Um membro <code>static</code> pertence à classe, não a cada objeto (o manipulador de interrupção <code>onEdge</code> é estático e recebe o objeto por <code>arg</code>). No nível de arquivo, torna um nome privado daquele arquivo."
+    },
+    "volatile": {
+      "short": "Diz ao compilador que esse valor pode mudar pelas costas dele, então ele precisa relê-lo toda vez.",
+      "simple": "Uma caixa de correio que pode encher enquanto você não está olhando: você precisa ir até ela verificar, não supor que ainda está vazia.",
+      "deep": "Necessário para variáveis escritas por uma interrupção e lidas por código normal. <b>Não</b> é um lock nem atômico: um valor de 64 bits ainda pode ser quebrado ao meio. Para dados compartilhados entre tarefas, prefira <code>std::atomic</code>, um mutex ou uma seção crítica."
+    },
+    "sizeof": {
+      "short": "Informa quantos bytes um tipo ou variável ocupa.",
+      "simple": "É como ler a capacidade impressa em uma jarra antes de colocar qualquer coisa dentro.",
+      "deep": "Feito em tempo de compilação, não custa nada em tempo de execução. <code>sizeof(text)</code> de um array é seu tamanho total de bytes, mas de um ponteiro é apenas 4. <code>sizeof(arr) / sizeof(arr[0])</code> conta elementos."
+    },
+    "new-delete": {
+      "short": "<code>new</code> constrói um objeto na memória livre (o heap); <code>delete</code> destrói e devolve a memória.",
+      "simple": "Alugar um armazém: <code>new</code> aluga um, <code>delete</code> devolve a chave. Esqueça de devolvê-lo e o espaço será perdido até a reinicialização.",
+      "deep": "Cada <code>new</code> precisa exatamente de um <code>delete</code> (<code>new[]</code> precisa de <code>delete[]</code>). No ESP32 simples, <code>new</code> pode pousar em RAM interna ou PSRAM dependendo do tamanho e das configurações de construção; para escolher, use <code>heap_caps_malloc</code>. <code>= delete</code> em uma função proíbe isso, como copiar."
+    },
+    "progmem": {
+      "short": "Solicita que os dados permaneçam na memória flash em vez de serem copiados para a RAM.",
+      "simple": "Deixe o livro grande na estante da biblioteca e leia-o ali, em vez de fotocopiá-lo na sua pequena escrivaninha.",
+      "deep": "Essencial em Arduinos AVR; no ESP32 é definido como nada, porque os dados <code>const</code> já permanecem no flash mapeado na memória. Ele é mantido para maior clareza e portabilidade, como acontece com a página da web em <code>kPage</code>."
+    },
+    "iram-attr": {
+      "short": "Coloca uma função na rápida RAM interna do chip, para que ele possa ser executado no instante em que uma interrupção for acionada.",
+      "simple": "Manter o extintor junto à porta e não na cave: deve poder ser apanhado imediatamente.",
+      "deep": "O código normal é executado a partir de um flash externo por meio de um cache, e o cache é desligado enquanto o flash é gravado (NVS, OTA). Um manipulador de interrupção vivendo em flash travaria o chip; <code>IRAM_ATTR</code> mantém no IRAM. Qualquer coisa que ele chamar também deve estar no IRAM, portanto, mantenha os manipuladores pequenos."
+    },
+    "c-strings": {
+      "short": "Ferramentas de C para texto em arrays <code>char</code>: copie, compare, meça.",
+      "simple": "Trabalhando com blocos de letras manualmente: copie uma palavra em sua linha, compare duas linhas, conte os blocos antes do bloco final.",
+      "deep": "<code>strlcpy(dst, src, sizeof(dst))</code> copia com segurança e sempre termina com <code>'\\0'</code>. <code>strcmp</code> retorna 0 quando dois textos são iguais (não é verdade!), então o código lê <code>strcmp(a, b) == 0</code>. <code>strlen</code> conta letras, não o <code>'\\0'</code> final."
+    },
+    "memcpy": {
+      "short": "Copie, preencha ou compare um bloco de bytes brutos.",
+      "simple": "Mover uma bandeja inteira de ovos de uma vez, em vez de um ovo de cada vez.",
+      "deep": "Eles trabalham em bytes e não sabem nada sobre tipos: o comprimento é sempre em bytes, então use <code>sizeof</code>. <code>memcpy</code> não deve se sobrepor (use <code>memmove</code>); <code>memcmp</code> retorna 0 para igual. UIDs de cartão e cargas BLE são tratadas dessa maneira."
+    },
+    "struct": {
+      "short": "Agrupa vários valores nomeados em um novo tipo.",
+      "simple": "Um formulário com campos rotulados: um cartão tem um UID, um nome e uma cor, e eles viajam juntos.",
+      "deep": "Idêntico a <code>class</code>, exceto que os membros são <code>public</code> por padrão. Os laboratórios usam estruturas para dados simples (<code>HttpsResult</code>, <code>Frame</code>) e classes para itens com comportamento."
+    },
+    "class": {
+      "short": "Define um novo tipo de objeto: os dados que ele mantém e as coisas que pode fazer.",
+      "simple": "Um projeto para um gadget: quais partes ele possui dentro e quais botões estão do lado de fora.",
+      "deep": "Os membros são <code>private</code> por padrão. <code>class FrameBuffer : public Adafruit_GFX</code> herda tudo que uma superfície de desenho GFX pode fazer. <code>enum class</code> reutiliza a palavra para algo diferente: uma enumeração com escopo definido."
+    },
+    "enum": {
+      "short": "Uma lista de opções nomeadas, como <code>Click</code>, <code>DoubleClick</code>, <code>LongPress</code>.",
+      "simple": "Questão de múltipla escolha: a resposta deve ser uma das opções impressas na folha.",
+      "deep": "<code>enum class Event { ... }</code> tem escopo (escrito <code>Event::Click</code>) e não se transformará em <code>int</code> por acidente. <code>: uint8_t</code> escolhe o tipo de armazenamento. Um <code>enum</code> simples vaza seus nomes para o escopo circundante."
+    },
+    "namespace": {
+      "short": "Uma pasta nomeada para funções e tipos, para que nomes de partes diferentes nunca entrem em conflito.",
+      "simple": "Sobrenomes para código: <code>pal::ink</code> e <code>sv::ink</code> podem existir, como duas pessoas chamadas Sam em famílias diferentes.",
+      "deep": "Um <code>namespace { }</code> sem nome torna tudo privado para esse arquivo <code>.cpp</code> (ligação interna), como a lição 01 faz com seus ajudantes. <code>using namespace x;</code> extrai nomes novamente; evite isso nos cabeçalhos."
+    },
+    "std": {
+      "short": "O namespace da biblioteca padrão C++: <code>std::min</code>, <code>std::vector</code>, <code>std::mutex</code>...",
+      "simple": "A caixa de ferramentas que vem com todo compilador C++. <code>std::</code> diz \"tire esta ferramenta da caixa padrão\".",
+      "deep": "O Arduino-ESP32 vem com uma biblioteca padrão C++ completa (libstdc++ do GCC), incluindo contêineres, algoritmos, <code>&lt;atomic&gt;</code> e <code>&lt;mutex&gt;</code> além do FreeRTOS. Observe o uso do heap: os contêineres são alocados."
+    },
+    "access": {
+      "short": "Decida quem pode usar os membros de uma classe: todos, apenas a própria classe ou a classe e seus filhos.",
+      "simple": "Os botões na frente de um rádio são <code>public</code>; a placa de circuito interna é <code>private</code>.",
+      "deep": "Uma classe mantém seus dados <code>private</code> (aqui com um final <code>_</code>, como em <code>pin_</code>) e oferece funções <code>public</code>, para que possa alterar seu interior sem quebrar os chamadores. Em <code>: public Adafruit_GFX</code> a palavra define como os membros dos pais são herdados."
+    },
+    "this": {
+      "short": "Dentro de uma função membro, um ponteiro para o objeto no qual a função está trabalhando.",
+      "simple": "\"Eu\": o objeto apontando para si mesmo.",
+      "deep": "Geralmente implícito (<code>pin_</code> significa <code>this->pin_</code>). Passado explicitamente quando um retorno de chamada estilo C precisa encontrar seu caminho de volta, como em <code>attachInterruptArg(..., onEdge, this, CHANGE)</code> ou um parâmetro de tarefa, e capturado por lambdas com <code>[this]</code>."
+    },
+    "using": {
+      "short": "Dá a um tipo um nome mais curto ou mais claro.",
+      "simple": "Um apelido: diga <code>JsonFn</code> em vez do tipo longo inteiro todas as vezes.",
+      "deep": "<code>using JsonFn = std::function&lt;...&gt;;</code> é a forma moderna de <code>typedef</code> e pode ser lida da esquerda para a direita. <code>using namespace std;</code> e <code>using Base::f;</code> são outros usos da mesma palavra."
+    },
+    "union": {
+      "short": "Vários membros compartilham os mesmos bytes, portanto apenas um é significativo por vez.",
+      "simple": "Uma vaga de estacionamento com vários carros possíveis: o que estacionou por último é o que está lá.",
+      "deep": "A união é tão grande quanto o seu maior membro. Ler um membro diferente do último escrito é tecnicamente indefinido em C++ (o GCC permite); <code>memcpy</code> ou <code>std::bit_cast</code> são as maneiras limpas de reinterpretar bytes."
+    },
+    "extern": {
+      "short": "Diz que existe uma variável, mas está definida em algum outro lugar do programa.",
+      "simple": "\"A chave está na outra sala\": você pode falar sobre isso aqui, e o vinculador a busca mais tarde.",
+      "deep": "Uma declaração sem definição. O cliente HTTPS o utiliza para acessar o pacote de certificados Mozilla que a compilação vincula ao flash, por meio de seus nomes de símbolos de vinculador."
+    },
+    "constexpr": {
+      "short": "Um valor fixo quando o programa é compilado, portanto nunca pode ser alterado enquanto a placa é executada.",
+      "simple": "Como um número impresso na caixa em vez de escrito em um post-it: resolvido antes mesmo de a placa ser ligado.",
+      "deep": "As variáveis ​​<code>constexpr</code> são calculadas pelo compilador e não custam RAM em tempo de execução; uma função <code>constexpr</code> como <code>rgb()</code> pode ser executada em tempo de compilação quando suas entradas são constantes. Os laboratórios os chamam de <code>kSomething</code>."
+    },
+    "static-cast": {
+      "short": "Converte um valor para outro tipo propositalmente, onde você possa vê-lo.",
+      "simple": "Despejar uma bebida em um copo diferente, deliberadamente e à vista de todos.",
+      "deep": "Verificado pelo compilador e liberado em tempo de execução para tipos de números. Comum aqui: <code>static_cast&lt;unsigned long&gt;</code> para corresponder a <code>%lu</code>, e transformar um <code>void *</code> de volta no objeto que era. A forma abreviada <code>uint8_t(x)</code> faz o mesmo para tipos simples."
+    },
+    "reinterpret-cast": {
+      "short": "Trata os mesmos bytes como um tipo completamente diferente, sem alterá-los.",
+      "simple": "Ler uma página de números como se fossem letras: a tinta é a mesma, só muda a forma como você a lê.",
+      "deep": "Nenhuma conversão acontece; apenas renomeia um ponteiro (por exemplo <code>uint8_t *</code> para <code>const char *</code> para um buffer de bytes de texto). Fácil de usar indevidamente: regras rígidas de alinhamento e alias ainda se aplicam."
+    },
+    "const-cast": {
+      "short": "Remove <code>const</code> de um ponteiro para que possa ser passado para uma função de estilo antigo.",
+      "simple": "Pegar emprestado uma etiqueta escrita a caneta para uma função que só aceita lápis: você promete que na verdade não escreverá.",
+      "deep": "Seguro apenas quando o objeto não era realmente const para começar, ou quando o receptor não o modifica (muitas APIs C simplesmente esqueceram <code>const</code>). Escrever através dele para dados verdadeiramente const é indefinido."
+    },
+    "template": {
+      "short": "Grava uma função ou classe uma vez para qualquer tipo; o compilador faz uma cópia para cada tipo usado.",
+      "simple": "Um cortador de biscoitos: um formato, qualquer massa. <code>T</code> representa a massa até você escolhê-la.",
+      "deep": "<code>template &lt;typename F&gt; void withChip(F &amp;&amp;fn)</code> aceita qualquer chamada, incluindo lambdas, sem custo de tempo de execução. Cada novo tipo significa uma nova cópia compilada, então o uso intenso aumenta o firmware. Os colchetes angulares fornecem o tipo: <code>std::vector&lt;Card&gt;</code>."
+    },
+    "std-min-max": {
+      "short": "Devolva o menor ou o maior de dois valores.",
+      "simple": "\"O que for menor\" e \"o que for maior\": útil para manter os números dentro do alcance.",
+      "deep": "Ambos os argumentos devem ser do mesmo tipo, ou você escolhe: <code>std::min&lt;uint32_t&gt;(n, 320)</code>. <code>std::max(0, n - 9)</code> interrompe um valor abaixo de zero."
+    },
+    "std-clamp": {
+      "short": "Comprime um valor em um intervalo: abaixo do limite inferior resulta no limite inferior, acima do limite superior fornece o limite superior.",
+      "simple": "Um portão infantil nas escadas: você pode se movimentar, mas não pode passar pelos portões nas extremidades.",
+      "deep": "C++17, de <code>&lt;algorithm&gt;</code>. Todos os três argumentos devem compartilhar um tipo, daí o <code>0.0f</code> e <code>1.0f</code>. O <code>constrain()</code> do Arduino faz o mesmo trabalho."
+    },
+    "std-algorithms": {
+      "short": "Loops prontos da biblioteca padrão: preencha, copie, classifique, encontre o maior...",
+      "simple": "Utensílios de cozinha: você poderia cortar manualmente, mas o aparelho é mais rápido e não escorrega.",
+      "deep": "A partir de <code>&lt;algorithm&gt;</code>, eles funcionam em qualquer intervalo dado como um ponteiro inicial e final (ou iterador), com o final um após o último item. <code>std::fill_n(buf_, n, c)</code> pinta uma tela inteira; <code>std::sort</code> pega um lambda dizendo o que significa \"vem primeiro\"."
+    },
+    "std-move": {
+      "short": "Entrega o conteúdo de um objeto para outro em vez de copiá-lo.",
+      "simple": "Mudar de casa com as caixas como estão, ao invés de comprar uma cópia de tudo para o novo local.",
+      "deep": "É apenas uma conversão para uma referência de valor (<code>T &amp;&amp;</code>); a movimentação real é feita pelo construtor de movimentação do tipo receptor. Depois disso, a fonte é válida, mas vazia, então não confie em seu valor. Barato para <code>String</code>, <code>std::vector</code> e <code>std::function</code>."
+    },
+    "std-vector": {
+      "short": "Uma lista que pode aumentar ou diminuir, contendo itens de um tipo.",
+      "simple": "Uma pasta de arquivos em expansão: adicione folhas e ela abre espaço, e você ainda pode dizer “me dê a folha 3”.",
+      "deep": "Armazena itens em um bloco de heap contíguo e o duplica quando cheio, o que move (e pode fragmentar) a memória. Os laboratórios preenchem vetores fora dos caminhos críticos de tempo, por exemplo, copiando a lista de cartões para a tela. <code>v.size()</code>, <code>v.push_back(x)</code>, <code>v[i]</code>."
+    },
+    "std-function": {
+      "short": "Uma caixa que pode conter qualquer função ou lambda com um determinado formato, para chamar posteriormente.",
+      "simple": "Um slot para um post-it de instruções: qualquer nota cabe, desde que receba as mesmas entradas.",
+      "deep": "<code>std::function&lt;void(Card &amp;)&gt;</code> pega um <code>Card &amp;</code> e não retorna nada. Flexível, mas mais pesado que um modelo: chamá-lo é indireto e grandes capturas vão para a pilha. Bom para retornos de chamada armazenados em uma classe."
+    },
+    "std-atomic": {
+      "short": "Uma variável que duas tarefas podem ler e escrever ao mesmo tempo sem nunca ver meia alteração.",
+      "simple": "Um único interruptor de luz que todos podem acionar: não importa quem toque nele, ele está sempre ligado ou desligado.",
+      "deep": "<code>std::atomic&lt;bool&gt;</code> e <code>std::atomic&lt;uint32_t&gt;</code> são livres de bloqueio no ESP32. Use-os para um valor pequeno, como um sinalizador ou contador; para vários valores que devem ser alterados juntos, use um mutex."
+    },
+    "memory-order": {
+      "short": "Diz com que rigor uma leitura ou gravação atômica deve estar alinhada com a memória ao seu redor.",
+      "simple": "“Liberar” é como postar uma carta somente depois de lacrada; \"adquirir\" é abri-lo antes de ler. Juntos eles garantem que o leitor veja tudo o que o escritor preparou.",
+      "deep": "<code>relaxed</code> torna apenas um valor atômico. Um armazenamento <code>release</code> emparelhado com uma carga <code>acquire</code> torna tudo escrito antes do armazenamento visível após o carregamento, nos dois núcleos do ESP32. O padrão (<code>seq_cst</code>) é o mais rigoroso."
+    },
+    "std-mutex": {
+      "short": "Um bloqueio que permite apenas uma tarefa por vez em um trecho de código ou dado.",
+      "simple": "A única chave de um banheiro compartilhado: quem a segura entra, todos os outros esperam na porta.",
+      "deep": "No Arduino-ESP32, ele é construído em um mutex FreeRTOS, portanto, uma tarefa em espera fica suspensa em vez de girar. Nunca bloqueie-o em uma interrupção. Bloqueie-o através de <code>std::lock_guard</code> para que esteja sempre desbloqueado, mesmo em um <code>return</code> antecipado."
+    },
+    "lock-guard": {
+      "short": "Bloqueia um mutex quando criado e o desbloqueia automaticamente no final do bloco.",
+      "simple": "Uma chave com retorno automático: ela pega a chave do banheiro quando você entra e a coloca de volta sozinha quando você sai, seja como for.",
+      "deep": "RAII: o construtor chama <code>lock()</code>, o destruidor chama <code>unlock()</code> quando a variável sai do escopo. Isso torna impossível esquecer o desbloqueio em um <code>return</code>. Mantenha o bloco curto."
+    },
+    "decltype": {
+      "short": "Pergunta ao compilador \"que tipo é essa expressão?\" e usa a resposta como um tipo.",
+      "simple": "\"Dê-me uma caixa exatamente igual a essa.\"",
+      "deep": "Avaliado em tempo de compilação; a expressão nunca é executada. Útil em modelos e para nomear um tipo de lambda."
+    },
+    "static-assert": {
+      "short": "Uma verificação executada durante a compilação; se falhar, a construção será interrompida com sua mensagem.",
+      "simple": "Porteiro na fábrica: uma peça que não cabe nunca sai do prédio.",
+      "deep": "Não custa nada em tempo de execução. Uso típico: verifique se uma estrutura compactada realmente possui o tamanho de bytes que um protocolo espera ou se uma tabela possui uma entrada por valor enum."
+    },
+    "mutable": {
+      "short": "Permite que um membro mude mesmo dentro de uma função <code>const</code>, para contabilidade que não faz parte do valor do objeto.",
+      "simple": "Um bloco de rascunho preso a um documento lacrado: o documento permanece o mesmo, as notas podem mudar.",
+      "deep": "Típico para um mutex ou cache dentro de um objeto cujas funções de leitura são <code>const</code>: o bloqueio altera o mutex, mas não o que o objeto significa. Em um lambda, <code>mutable</code> permite alterar suas próprias cópias capturadas."
+    },
+    "include": {
+      "short": "Cola outro arquivo aqui, para que este arquivo possa usar o que declara.",
+      "simple": "É como dizer “veja o cartão de receitas em anexo” no topo de uma receita: os ingredientes listados agora estão disponíveis.",
+      "deep": "<code>&lt;Arduino.h&gt;</code> entre colchetes angulares pesquisa a biblioteca e os caminhos do sistema; <code>\"pins.h\"</code> entre aspas aparece primeiro ao lado deste arquivo (e do <code>include/</code> do projeto. É uma colagem de texto simples, feita antes da compilação."
+    },
+    "pragma-once": {
+      "short": "Garante que um arquivo de cabeçalho seja colado apenas uma vez, independentemente de muitos arquivos o incluírem.",
+      "simple": "Um marcador “você já leu isto”: na segunda vez, a página é ignorada.",
+      "deep": "Suportado pelo GCC e todos os principais compiladores; ele substitui o antigo <code>#ifndef X / #define X / #endif</code> include guard. Sem ele, uma estrutura definida duas vezes seria um erro de compilação."
+    },
+    "define": {
+      "short": "Cria um nome que é substituído por algum texto antes que o código seja compilado.",
+      "simple": "Localizar e substituir feito pelo computador antes de ler seu código: todo <code>PIN_RGB</code> se torna <code>48</code>.",
+      "deep": "As macros não sabem nada sobre tipos ou escopo. <code>pins.h</code> os usa para que um sinalizador de construção como <code>-DPIN_RGB=38</code> possa substituir um pino; para constantes comuns prefira <code>constexpr</code>. Uma macro com colchetes, como <code>BLE_NOTE(kind, ...)</code>, cola seus argumentos."
+    },
+    "conditional-compile": {
+      "short": "Mantém ou descarta linhas de código antes da compilação, dependendo se um nome está definido.",
+      "simple": "\"Se ninguém escolheu um pino ainda, use 48.\" As linhas que não se aplicam são cortadas antes que o compilador as veja.",
+      "deep": "<code>#ifndef PIN_RGB</code> ... <code>#endif</code> permite que <code>platformio.ini</code> construam flags superem os padrões em <code>pins.h</code>. <code>#if</code> testa uma expressão constante; todo <code>#if</code>/<code>#ifdef</code>/<code>#ifndef</code> precisa de um <code>#endif</code> correspondente."
+    },
+    "serial-begin": {
+      "short": "Abre a linha serial do seu computador na velocidade escolhida, para que a placa possa imprimir mensagens.",
+      "simple": "Pegar o telefone e combinar a rapidez com que vocês dois falarão. 115200 é a velocidade que o monitor serial escuta.",
+      "deep": "Velocidade em baud (bits por segundo); deve corresponder a <code>monitor_speed</code> em <code>platformio.ini</code>. Nestes laboratórios, <code>Serial</code> é UART0, acessado por meio do chip USB para serial na porta <code>COM</code>, portanto, nada precisa esperar a enumeração do USB."
+    },
+    "serial-printf": {
+      "short": "Imprime uma linha no monitor serial, preenchendo os valores com códigos <code>%</code>.",
+      "simple": "Uma carta padrão: <code>\"%d cores\"</code> tem um espaço em branco e o número que você passa o preenche.",
+      "deep": "Formata com <code>vsnprintf</code> e então grava no UART0 a 115200 baud (cerca de 11,5 KB/s, portanto, impressões longas retardam o loop). Códigos: <code>%d</code> int, <code>%u</code> unsigned, <code>%lu</code> unsigned long, <code>%.1f</code> float, <code>%s</code> string C (use <code>.c_str()</code> para um <code>String</code>), <code>%02X</code> hexadecimal de dois dígitos. Adicione <code>\\n</code> você mesmo."
+    },
+    "serial-print": {
+      "short": "Imprime texto ou número no monitor serial; <code>println</code> também inicia uma nova linha.",
+      "simple": "Dizendo algo em voz alta para o seu computador. <code>println</code> é como pressionar Enter depois.",
+      "deep": "Aceita texto, números e <code>String</code>; <code>Serial.print(x, HEX)</code> imprime em hexadecimal. Ele grava em um buffer de transmissão e só espera quando esse buffer estiver cheio."
+    },
+    "serial-read": {
+      "short": "<code>available()</code> diz quantas letras digitadas estão esperando; <code>read()</code> pega o próximo.",
+      "simple": "Verificando a caixa de correio: <code>available()</code> informa quantas letras há nela, <code>read()</code> retira uma.",
+      "deep": "Ambos retornam imediatamente; <code>read()</code> dá -1 quando nada está esperando. Os laboratórios coletam letras em um buffer até uma nova linha e, em seguida, executam o comando, para que a digitação nunca bloqueie a tela. <code>flush()</code> espera até que tudo impresso tenha sido enviado."
+    },
+    "pin-mode": {
+      "short": "Define um pino GPIO como entrada ou saída antes de usá-lo.",
+      "simple": "Decidir se uma porta é para entrar (ler um botão) ou sair (acender um LED).",
+      "deep": "Configura a matriz GPIO para esse pino. <code>INPUT_PULLUP</code> também ativa um resistor interno fraco para 3,3 V, portanto, um botão para GND não precisa de peças extras. Evite os pinos de cintagem, flash e PSRAM listados na parte superior de <code>pins.h</code>."
+    },
+    "pin-modes": {
+      "short": "As formas como um pino pode ser configurado: ouvir, dirigir ou ouvir com um resistor integrado.",
+      "simple": "<code>OUTPUT</code> é uma torneira que você abre e fecha. <code>INPUT</code> é um medidor que você lê. <code>INPUT_PULLUP</code> é um medidor que fica \"alto\" até que algo o puxe para baixo.",
+      "deep": "Um <code>INPUT</code> flutuante capta ruído; <code>INPUT_PULLUP</code>/<code>INPUT_PULLDOWN</code> habilita os resistores internos fracos do ESP32 (dezenas de quilo-ohms). É por isso que os botões pressionados são lidos <code>LOW</code> nesses laboratórios."
+    },
+    "digital-write": {
+      "short": "Liga (3,3 V) ou desliga (0 V) um pino de saída.",
+      "simple": "Apertando um interruptor de luz: <code>HIGH</code> está ligado, <code>LOW</code> está desligado.",
+      "deep": "Os pinos ESP32-S3 são de 3,3 V, nunca de 5 V. Cada pino pode fornecer ou dissipar cerca de 20 mA por padrão (ajustável com <code>gpio_set_drive_capability</code>), portanto, um LED sempre precisa de um resistor em série."
+    },
+    "digital-read": {
+      "short": "Lê se um pino de entrada está alto (perto de 3,3 V) ou baixo (perto de 0 V).",
+      "simple": "Pedindo o botão da campainha: você está pressionado agora?",
+      "deep": "Retorna <code>HIGH</code> (1) ou <code>LOW</code> (0). Com <code>INPUT_PULLUP</code> um botão pressionado lê <code>LOW</code>, portanto <code>== LOW</code> significa \"pressionado\". Os contatos mecânicos saltam por alguns ms, o que <code>Button</code> é filtrado."
+    },
+    "high-low": {
+      "short": "Os dois níveis de um pino digital: <code>HIGH</code> é 3,3 V, <code>LOW</code> é 0 V.",
+      "simple": "Ligado e desligado, estilo voltagem.",
+      "deep": "Eles são simplesmente 1 e 0. No ESP32, uma entrada lê <code>HIGH</code> acima de aproximadamente três quartos de 3,3 V e <code>LOW</code> abaixo de um quarto; no meio não é garantido."
+    },
+    "analog-read": {
+      "short": "Mede a tensão em um pino como um número de 0 a 4095.",
+      "simple": "Uma leitura de dimmer em vez de um interruptor liga/desliga: a que altura está a tensão, em uma escala de 0 a 4095?",
+      "deep": "O ADC ESP32-S3 é de 12 bits. Use pinos ADC1 (GPIO 1-10): ADC2 é compartilhado com Wi-Fi. Uma chamada é uma amostra lenta, e é por isso que os laboratórios de som usam o modo contínuo do ADC com DMA."
+    },
+    "millis": {
+      "short": "Quantos milissegundos se passaram desde que a placa foi iniciado.",
+      "simple": "Um cronômetro que começa quando você liga e nunca para. Compare-o com uma leitura anterior para saber há quanto tempo.",
+      "deep": "Retorna um <code>unsigned long</code> de 32 bits derivado de <code>esp_timer</code> de 64 bits. Ele chega a 0 após cerca de 49,7 dias e <code>millis() - last >= interval</code> permanece correto graças à matemática não assinada. É assim que os loops fazem as coisas \"a cada N ms\" sem <code>delay()</code>."
+    },
+    "micros": {
+      "short": "Quantos microssegundos (milionésimos de segundo) se passaram desde que a placa foi iniciado.",
+      "simple": "O mesmo cronômetro de <code>millis()</code>, lido mil vezes com mais precisão.",
+      "deep": "32 bits, então termina após cerca de 71,6 minutos; bom para cronometrar coisas curtas, use <code>esp_timer_get_time()</code> para um relógio de 64 bits que nunca termina na prática."
+    },
+    "delay": {
+      "short": "Pausa o código atual por alguns milissegundos.",
+      "simple": "Tirando uma soneca: nada mais acontece em <code>loop()</code> até você acordar.",
+      "deep": "No ESP32 ele chama <code>vTaskDelay</code>, então a CPU fica livre para outras tarefas (Wi-Fi, BLE, o amostrador) enquanto este dorme. O tick do FreeRTOS é de 1 ms aqui. Longos atrasos ainda congelam os botões e a tela, então os laboratórios usam principalmente verificações <code>millis()</code>."
+    },
+    "delay-microseconds": {
+      "short": "Aguarda um pequeno número de microssegundos, para hardware que precisa de pausas muito curtas.",
+      "simple": "Segurando a respiração por um piscar de olhos: curto demais para tirar uma soneca, então você apenas espera no lugar.",
+      "deep": "Uma espera ocupada: a CPU gira e outras tarefas neste núcleo não são executadas. Tudo bem por algumas centenas de microssegundos (deixando um pull-up se acalmar), nunca por longas esperas."
+    },
+    "ledc-attach": {
+      "short": "Transforma um pino em uma saída PWM com frequência e resolução escolhidas, para dimerização de LEDs ou retroiluminação.",
+      "simple": "Configurar um interruptor de luz muito rápido que liga e desliga milhares de vezes por segundo, para que o olho veja \"meio brilho\".",
+      "deep": "API Arduino-ESP32 3.x no periférico LEDC: <code>ledcAttach(pin, freq, bits)</code> retorna <code>false</code> se nenhum canal ou frequência se ajustar. 5 kHz a 8 bits fornece valores de serviço de 0 a 255 sem cintilação visível."
+    },
+    "ledc-write": {
+      "short": "Define quanto de cada ciclo PWM o pino permanece ativo: 0 está desativado, o valor superior está totalmente ativado.",
+      "simple": "Girando o botão dimmer naquele interruptor rápido.",
+      "deep": "No Arduino-ESP32 3.x ele pega o pino (2.x pega um canal). A faixa de serviço é de 0 a 2 ^ bits - 1 (0-255 para 8 bits) de <code>ledcAttach</code>; o hardware LEDC mantém a forma de onda funcionando sem trabalho de CPU."
+    },
+    "rgb-led-write": {
+      "short": "Define a cor do LED RGB integrado da placa entre valores vermelho, verde e azul (0-255 cada).",
+      "simple": "Mistura de tinta: um pouco de vermelho, muito verde, nada de azul. O LED mostra a mixagem.",
+      "deep": "O LED integrado é um WS2812 que assume a cor como um trem de pulsos cronometrado com precisão; Arduino-ESP32 o gera com o periférico RMT. É muito brilhante, então os laboratórios diminuem os valores. Foi chamado <code>neopixelWrite</code> em núcleos mais antigos."
+    },
+    "attach-interrupt": {
+      "short": "Executa uma função no instante em que um PIN muda, mesmo enquanto o restante do código está ocupado.",
+      "simple": "Uma campainha em vez de espiar pela janela: a placa é interrompido no momento em que alguém pressiona.",
+      "deep": "<code>CHANGE</code>, <code>RISING</code> ou <code>FALLING</code> escolhe quais arestas disparam. <code>attachInterruptArg</code> também passa um <code>void *</code> (aqui <code>this</code>) para que um manipulador estático possa encontrar seu objeto. Os manipuladores devem ser curtos, marcados como <code>IRAM_ATTR</code> e tocar apenas <code>volatile</code> ou dados atômicos."
+    },
+    "digital-pin-to-interrupt": {
+      "short": "Transforma um número de pino no número de interrupção que <code>attachInterrupt</code> espera.",
+      "simple": "Procurando qual fio da campainha pertence a qual porta.",
+      "deep": "No ESP32 todo GPIO pode interromper e o número é o próprio pino, mas escrevê-lo mantém o código portátil para placas onde eles diferem."
+    },
+    "random": {
+      "short": "Escolhe um número inteiro aleatoriamente: <code>random(40, 200)</code> dá 40 até 199.",
+      "simple": "Jogando dados cujos lados você escolhe. O número superior nunca é lançado.",
+      "deep": "<code>random(max)</code> dá 0 a max-1, <code>random(min, max)</code> min a max-1. <code>randomSeed(esp_random())</code> inicia a sequência a partir de um número aleatório de hardware, então cada inicialização parece diferente."
+    },
+    "constrain": {
+      "short": "Mantém um valor entre um valor permitido mais baixo e mais alto.",
+      "simple": "Pára-choques em uma pista de boliche: a bola pode rolar em qualquer lugar entre eles, nunca passando.",
+      "deep": "Versão do Arduino de <code>std::clamp</code>: <code>constrain(x, lo, hi)</code>. As notas e velocidades MIDI devem permanecer entre 0 e 127, portanto, o laboratório BLE MIDI as fixa."
+    },
+    "min-max": {
+      "short": "A abreviatura do Arduino para o menor ou o maior de dois valores.",
+      "simple": "“O que for menor” ou “o que for maior”. <code>max(2, s / 6)</code> significa \"pelo menos 2\".",
+      "deep": "Dê a ambos os argumentos o mesmo tipo para evitar surpresas. Em outros lugares, os laboratórios escrevem <code>std::min</code>/<code>std::max</code>, que também aceita um tipo explícito: <code>std::min&lt;uint32_t&gt;(n, 320)</code>."
+    },
+    "string-c-str": {
+      "short": "Fornece o texto de um <code>String</code> como uma string C simples, para funções que desejam <code>const char *</code>.",
+      "simple": "Tirar as cartas do caderno elástico e colocá-las sobre a mesa, para quem só lê azulejos.",
+      "deep": "O ponteiro só é válido enquanto o <code>String</code> estiver vivo e não for alterado; nunca evite um temporário como <code>a.toString().c_str()</code> além dessa linha. Necessário para <code>%s</code> em printf."
+    },
+    "string-is-empty": {
+      "short": "Pergunte a um <code>String</code> se ele não tem letras ou quantas letras ele tem.",
+      "simple": "A página do caderno está em branco? Quantas letras tem nele?",
+      "deep": "<code>length()</code> conta caracteres (bytes, então um emoji conta como vários) e não inclui o <code>'\\0'</code> oculto. <code>isEmpty()</code> é o mesmo que <code>length() == 0</code> e lê melhor."
+    },
+    "string-substring": {
+      "short": "<code>indexOf</code> descobre onde algum texto aparece; <code>substring</code> corta um pedaço.",
+      "simple": "Encontrar uma palavra em uma frase com o dedo e, em seguida, cortar a parte necessária com uma tesoura.",
+      "deep": "As posições contam a partir de 0. <code>substring(from)</code> vai até o final, <code>substring(from, to)</code> para logo antes de <code>to</code>. <code>indexOf</code> retorna -1 quando nada é encontrado. Cada <code>substring</code> cria um novo <code>String</code> no heap."
+    },
+    "string-starts-with": {
+      "short": "Verifica se um <code>String</code> começa (ou termina) com algum texto.",
+      "simple": "\"Este comando começa com 'vol'?\" Um rápido sim ou não.",
+      "deep": "Diferencia maiúsculas de minúsculas, e é por isso que os comandos são escritos em letras minúsculas primeiro (<code>lower.startsWith(...)</code>). É assim que o analisador de comando serial de cada laboratório reconhece suas palavras."
+    },
+    "string-trim": {
+      "short": "Texto organizado: remova espaços nas extremidades, altere a caixa das letras ou troque um trecho de texto por outro.",
+      "simple": "Endireitando uma nota antes de lê-la: sem espaços perdidos, tudo em letras minúsculas, então “Ajuda” e “ajuda” significam a mesma coisa.",
+      "deep": "Eles alteram o próprio <code>String</code> e não retornam nada, então chame-os em uma cópia sua: <code>String lower = line; lower.toLowerCase();</code>. <code>trim</code> também remove o <code>\\r</code> enviado por alguns terminais."
+    },
+    "string-to-int": {
+      "short": "Transforma texto como <code>\"42\"</code> no número 42.",
+      "simple": "Ler os dígitos de uma nota e digitá-los em uma calculadora.",
+      "deep": "Retorna um <code>long</code> (ou <code>float</code>). O texto que não começa com um número dá 0, então um <code>0</code> digitado e um absurdo parecem iguais; verifique o texto quando isso for importante."
+    },
+    "spi-begin": {
+      "short": "Inicia o barramento SPI nos pinos que você escolher, para que a placa possa se comunicar rapidamente com a tela ou com o leitor RFID.",
+      "simple": "Estabelecer uma linha telefônica privada com fios separados para falar, ouvir e acompanhar o ritmo de ambos os lados.",
+      "deep": "<code>SPI.begin(sck, miso, mosi, ss)</code>; -1 pula um pino (o display não tem MISO). <code>SPI</code> é o SPI2 (FSPI) do S3; a trilha RFID constrói um segundo <code>SPIClass</code> no SPI3 para que os dois nunca compartilhem fios ou tempo."
+    },
+    "log-macros": {
+      "short": "Imprima uma linha de log marcada: <code>i</code> info, <code>w</code> aviso, <code>e</code> erro, <code>d</code> depuração.",
+      "simple": "Anotações no diário de bordo de um navio, cada uma com um carimbo indicando a gravidade da situação.",
+      "deep": "Macros Arduino-ESP32 com padrões estilo printf. Cada linha é prefixada com nível, arquivo, linha e função, e as linhas acima de <code>CORE_DEBUG_LEVEL</code> (3 = info in <code>platformio.ini</code>) são removidas em tempo de compilação, então <code>log_d</code> não custa nada aqui. A saída vai para a mesma porta serial que <code>Serial</code>."
+    },
+    "esp-info": {
+      "short": "Pergunte ao chip sobre si mesmo: modelo, núcleos, velocidade, tamanho do flash e PSRAM, endereço MAC.",
+      "simple": "A placa lendo seu próprio cartão de identificação em voz alta.",
+      "deep": "A lição 01 espera <i>ESP32-S3</i>, 2 núcleos a 240 MHz, 16 MB de flash (o N16) e cerca de 8 MB de PSRAM (o R8). <code>getEfuseMac()</code> retorna o MAC de fábrica do eFuse como um <code>uint64_t</code>, o byte mais baixo primeiro."
+    },
+    "free-heap": {
+      "short": "Quanta memória ainda está livre para novas alocações.",
+      "simple": "Verificar quanto espaço resta no armário antes de comprar mais.",
+      "deep": "<code>ESP.getFreeHeap()</code> conta a RAM interna; <code>heap_caps_get_free_size(MALLOC_CAP_SPIRAM)</code> conta PSRAM. Gratuito não é o mesmo que utilizável: <code>heap_caps_get_largest_free_block</code> informa a maior peça única, que é o que um buffer de quadro precisa."
+    },
+    "esp-restart": {
+      "short": "Reinicia o chip do zero, como se você tivesse pressionado o botão reset.",
+      "simple": "Desligando e ligando novamente, de dentro do programa.",
+      "deep": "Uma redefinição de software: a RAM é limpa, o NVS (Preferências) sobrevive e <code>esp_reset_reason()</code> reporta <code>ESP_RST_SW</code> na próxima vez. Usado após alterar uma configuração salva que se aplica apenas na inicialização."
+    },
+    "esp-reset-reason": {
+      "short": "Informa por que a placa foi iniciada pela última vez: ligação, botão de reinicialização, travamento, queda de energia...",
+      "simple": "Acordar e perguntar \"acabei de dormir ou caí?\"",
+      "deep": "Retorna um <code>esp_reset_reason_t</code> como <code>ESP_RST_POWERON</code>, <code>ESP_RST_SW</code>, <code>ESP_RST_PANIC</code>, <code>ESP_RST_TASK_WDT</code> ou <code>ESP_RST_BROWNOUT</code> (queda de tensão de alimentação). Imprimi-lo na inicialização torna as falhas visíveis."
+    },
+    "esp-timer-get-time": {
+      "short": "Microssegundos desde a inicialização, a partir de um clock de 64 bits que nunca se esgota.",
+      "simple": "Um cronômetro muito preciso: bom para medir quanto tempo um quadro de tela levou para ser desenhado.",
+      "deep": "Retorna <code>int64_t</code> do temporizador de alta resolução ESP-IDF; seguro ligar de uma interrupção. <code>millis()</code> e <code>micros()</code> são construídos sobre ele. O manipulador de botão mantém apenas os 32 bits baixos, portanto, uma leitura é uma única etapa."
+    },
+    "esp-timer": {
+      "short": "Configura um retorno de chamada que o ESP-IDF executa após um atraso ou em uma batida constante, com cronometragem de microssegundos.",
+      "simple": "Um cronômetro de cozinha que toca a cada 125 ms, independentemente do que o restante do código esteja fazendo.",
+      "deep": "Os retornos de chamada são executados na tarefa de alta prioridade <code>esp_timer</code> e não em <code>loop()</code>, portanto, mantenha-os curtos e compartilhe dados com segurança. Os períodos estão em microssegundos."
+    },
+    "esp-random": {
+      "short": "Um número aleatório de 32 bits do gerador de números aleatórios de hardware do chip.",
+      "simple": "Dados lançados pela física dentro do chip, e não por uma fórmula.",
+      "deep": "Verdadeiramente aleatório enquanto o Wi-Fi ou o Bluetooth estão em execução (o ruído do rádio o alimenta); antes disso, trate-o apenas como pseudo-aleatório. <code>esp_fill_random(buf, n)</code> preenche um buffer, como o laboratório do Vault faz com sua chave secreta."
+    },
+    "heap-caps-malloc": {
+      "short": "Solicita um bloco de memória de um tipo escolhido de RAM: PSRAM interna rápida ou grande PSRAM externa.",
+      "simple": "Escolha entre a pequena gaveta da sua mesa (rápida de alcançar) e a grande despensa no corredor (espaçosa, mas mais lenta).",
+      "deep": "O S3 possui cerca de 512 KB de SRAM interna e aqui 8 MB de PSRAM octal. <code>MALLOC_CAP_INTERNAL</code> ou <code>MALLOC_CAP_SPIRAM</code> escolhe o pool; o resultado é <code>nullptr</code> se nenhum bloco for grande o suficiente. Liberte-o com <code>heap_caps_free</code>."
+    },
+    "gpio-drive": {
+      "short": "Escolhe a intensidade com que um pino de saída empurra a corrente, de fraca a forte.",
+      "simple": "Definir a força com que uma torneira pode empurrar a água: um gotejamento suave ou pressão total.",
+      "deep": "Uma chamada ESP-IDF (precisa de um <code>gpio_num_t</code>, daí o elenco). Os níveis 0-3 são aproximadamente 5, 10, 20 (o padrão) e 40 mA. Uma unidade mais fraca torna as bordas mais suaves e mantém os LEDs mais escuros."
+    },
+    "esp-err": {
+      "short": "As funções ESP-IDF respondem com um código de resultado; <code>ESP_OK</code> (0) significa que funcionou.",
+      "simple": "Um recibo: \"OK\" ou um motivo para não.",
+      "deep": "Qualquer outro valor é um erro como <code>ESP_ERR_NO_MEM</code> ou <code>ESP_ERR_TIMEOUT</code>; <code>esp_err_to_name()</code> transforma-o em texto para o log. Os laboratórios verificam <code>!= ESP_OK</code> e saltam em vez de travar."
+    },
+    "preferences": {
+      "short": "Salva pequenas configurações no flash do chip para que elas sobrevivam ao desligamento e ao re-flashing.",
+      "simple": "Um caderno colado dentro da placa: escreva “Nome do Wi-Fi = casa” e ele ainda estará lá amanhã.",
+      "deep": "Wrapper do Arduino em torno do ESP-IDF NVS, um armazenamento de valor-chave em sua própria partição flash. <code>begin(\"ns\", readOnly)</code> abre um namespace; namespaces e chaves têm no máximo 15 caracteres. Não criptografado por padrão; ligue para <code>end()</code> quando terminar."
+    },
+    "preferences-put-get": {
+      "short": "Escreva um valor em uma chave ou leia-o com um substituto se nunca tiver sido salvo.",
+      "simple": "Frascos etiquetados em uma prateleira: coloque algo chamado “vol” no frasco e depois retire-o novamente.",
+      "deep": "O tipo está no nome (<code>UChar</code> = <code>uint8_t</code>, <code>UInt</code> = <code>uint32_t</code>). <code>getX(key, fallback)</code> retorna o substituto quando a chave está faltando. Grava o custo do desgaste do flash, de modo que os laboratórios economizam apenas em trocos."
+    },
+    "x-task-create": {
+      "short": "Inicia uma nova tarefa: uma função que é executada junto com <code>loop()</code>, em um núcleo que você escolher.",
+      "simple": "Contratar um segundo cozinheiro. Eles têm receita própria e trabalham ao mesmo tempo que você, no próprio fogão.",
+      "deep": "Argumentos: função, nome, tamanho da pilha, um parâmetro <code>void *</code> (geralmente <code>this</code>), prioridade, um identificador opcional, núcleo. No ESP-IDF o tamanho da pilha está em <b>bytes</b>. <code>loop()</code> roda no núcleo 1; os laboratórios fixam seus leitores e amostradores no núcleo 0. Retorna <code>pdPASS</code> em caso de sucesso."
+    },
+    "v-task-delay": {
+      "short": "Coloca esta tarefa em suspensão por vários tiques, para que outras tarefas obtenham a CPU.",
+      "simple": "O segundo cozinheiro se afastando do fogão por um momento para que outra pessoa possa usá-lo.",
+      "deep": "Os ticks são de 1 ms no Arduino-ESP32, mas escreva <code>pdMS_TO_TICKS(ms)</code> para que o significado fique claro. O loop infinito de uma tarefa deve bloquear ou atrasar em algum lugar, ou as tarefas de menor prioridade morrerão de fome e o cão de guarda reclamará."
+    },
+    "pd-ms-to-ticks": {
+      "short": "Converte milissegundos em ticks do FreeRTOS, a unidade que cada espera no FreeRTOS usa.",
+      "simple": "Traduzindo os minutos nas próprias unidades do relógio da cozinha.",
+      "deep": "Uma macro: <code>ms * configTICK_RATE_HZ / 1000</code>. Com o tick de 1000 Hz aqui é um para um, mas o código permanece correto se a taxa de tick mudar. Espera menos que um tick arredondado para 0."
+    },
+    "port-max-delay": {
+      "short": "“Espere para sempre”: passe como um tempo limite para bloquear até que algo chegue.",
+      "simple": "Ficar sentado perto da caixa de correio até a correspondência chegar, não importa o tempo que demore.",
+      "deep": "A maior contagem de ticks, que o FreeRTOS trata como sem tempo limite. Bom para uma tarefa de trabalho que não tem mais nada para fazer; nunca use-o em <code>loop()</code> ou em uma interrupção."
+    },
+    "pd-true": {
+      "short": "As próprias respostas sim/não do FreeRTOS: <code>pdTRUE</code>/<code>pdPASS</code> significa que funcionou.",
+      "simple": "O recibo que o FreeRTOS devolve após uma fila ou solicitação de tarefa.",
+      "deep": "Inteiros simples (<code>BaseType_t</code>), 1 para verdadeiro/aprovado e 0 para falso/reprovado. Compare-os explicitamente: <code>xQueueSend(...) == pdTRUE</code>."
+    },
+    "x-queue-create": {
+      "short": "Cria uma fila: uma caixa de correio segura para passar itens de uma tarefa para outra.",
+      "simple": "Uma caixa postal com um número fixo de slots: uma tarefa coloca cartas, outra as retira e elas nunca colidem.",
+      "deep": "<code>xQueueCreate(length, itemSize)</code> retorna um <code>QueueHandle_t</code>, ou nulo se estiver sem memória. Os itens são <b>copiados</b> para dentro e para fora, então envie pequenas estruturas, não ponteiros para coisas que podem desaparecer."
+    },
+    "x-queue-send": {
+      "short": "Coloca uma cópia de um item em uma fila, aguardando o tempo limite se estiver cheio.",
+      "simple": "Deixando uma carta na caixa postal. Se a caixa estiver cheia, você pode esperar um momento ou ir embora.",
+      "deep": "Um tempo limite de 0 nunca bloqueia e retorna <code>errQUEUE_FULL</code> quando não há espaço: adequado para <code>loop()</code> e manipuladores da web, que não devem travar. A partir de uma interrupção use a versão <code>FromISR</code>."
+    },
+    "x-queue-receive": {
+      "short": "Tira o próximo item de uma fila, aguardando o tempo limite se estiver vazio.",
+      "simple": "Abrindo a caixa postal: pegue a carta mais antiga ou espere um pouco até que chegue.",
+      "deep": "Os itens saem em ordem, copiados para sua variável. Uma tarefa de trabalho normalmente é bloqueada aqui com um tempo limite (ou <code>portMAX_DELAY</code>), sem usar CPU até que o trabalho chegue."
+    },
+    "semaphore": {
+      "short": "Um sinal que uma tarefa espera e outra (ou uma interrupção) emite.",
+      "simple": "Um bastão em uma corrida de revezamento: o corredor espera até que o bastão seja entregue e então segue em frente.",
+      "deep": "O driver MFRC522 dorme em <code>xSemaphoreTake(done_, timeout)</code> até que a interrupção IRQ do leitor chame <code>xSemaphoreGiveFromISR</code>, portanto, nenhuma pesquisa SPI é necessária. Um semáforo mutex adiciona herança de prioridade para bloqueio."
+    },
+    "task-handle": {
+      "short": "Um identificador nomeia uma tarefa em execução; <code>vTaskDelete</code> termina um.",
+      "simple": "O crachá do segundo cozinheiro e o bilhete que o manda para casa.",
+      "deep": "<code>vTaskDelete(nullptr)</code> finaliza a tarefa de chamada; uma função de tarefa nunca deve simplesmente retornar. <code>uxTaskGetStackHighWaterMark</code> mostra o quão perto uma tarefa chegou de transbordar sua pilha."
+    },
+    "critical-section": {
+      "short": "Bloqueia algumas linhas para que nenhuma outra tarefa, núcleo ou interrupção possa tocar nos mesmos dados enquanto isso.",
+      "simple": "Segurando a porta fechada com o pé por um segundo enquanto você troca duas coisas na prateleira.",
+      "deep": "Pega um spinlock <code>portMUX_TYPE</code> e desativa as interrupções neste núcleo, para que funcione em ambos os núcleos ESP32 e com interrupções. Limite a seção a poucas cópias: sem impressão, sem espera, sem alocação."
+    },
+    "adafruit-st7789": {
+      "short": "O driver para a tela colorida 320×170 de 1,9 polegadas usada na lição 03.",
+      "simple": "O intérprete entre a placa e a tela: você diz “desenhe isso”, ele fala a linguagem da tela pelo SPI.",
+      "deep": "Driver ST7789 da Adafruit. <code>init(170, 320)</code> define o tamanho do painel, <code>setRotation(1)</code> transforma-o em paisagem, <code>setSPISpeed</code> aumenta o clock para 40 MHz. Os pixels são RGB565."
+    },
+    "adafruit-gfx": {
+      "short": "A biblioteca de desenho por trás de cada chamada de tela: linhas, círculos, retângulos, texto.",
+      "simple": "Uma caixa de estênceis e canetas. Qualquer tela que consiga colorir um pixel obtém todas as outras formas gratuitamente.",
+      "deep": "Uma classe base abstrata: uma subclasse só precisa implementar <code>drawPixel</code>, e todo o resto é construído sobre ela (nosso <code>FrameBuffer</code> também substitui a linha e preenche as chamadas para obter velocidade). As coordenadas são <code>int16_t</code>, do canto superior esquerdo."
+    },
+    "gfx-canvas16": {
+      "short": "Uma imagem fora da tela na memória na qual você desenha e depois envia para a tela de uma só vez.",
+      "simple": "Desenhar primeiro no papel e depois segurar a página finalizada contra a janela, para que ninguém veja metade do desenho.",
+      "deep": "Tela de 16 bits do Adafruit GFX: um <code>uint16_t</code> por pixel, 320×170×2 = cerca de 106 KB. Ele aloca com <code>malloc</code> simples, que aqui chega ao PSRAM; nosso <code>FrameBuffer</code> prefere RAM interna."
+    },
+    "frame-buffer": {
+      "short": "A imagem fora da tela deste projeto: desenhe-a com as chamadas GFX normais e, em seguida, empurre-a para a tela.",
+      "simple": "Nosso próprio bloco de desenho, guardado na gaveta mais rápida que tem espaço.",
+      "deep": "Definido em <code>kit/lib/bench/src/frame_buffer.h</code>. <code>begin()</code> tenta primeiro a RAM interna rápida e volta para PSRAM, e <code>internal()</code> diz qual obteve. Ele substitui <code>drawPixel</code>, <code>fillScreen</code> e as chamadas de linha e retângulo com gravações diretas em <code>pixels()</code>."
+    },
+    "display": {
+      "short": "O auxiliar de tela deste projeto: o ST7789, sua luz de fundo e buffer de quadros, configurados da mesma forma em todos os laboratórios.",
+      "simple": "A tela e seu bloco de desenho empacotados juntos: desenhe em <code>fb()</code>, então <code>push()</code> mostra.",
+      "deep": "Definido em <code>kit/lib/bench/src/display.h</code>. <code>begin()</code> inicia PWM no backlight, SPI em 40 MHz e painel em paisagem; <code>push()</code> envia a imagem inteira com um <code>drawRGBBitmap</code>."
+    },
+    "button": {
+      "short": "O auxiliar de botão deste projeto: transforma prensas brutas em cliques limpos, cliques duplos e pressionamentos longos.",
+      "simple": "Um porteiro para o botão: ignora o tremor dos contatos metálicos e informa o que a pessoa realmente quis dizer.",
+      "deep": "Definido em <code>kit/lib/bench/src/button.h</code>. Uma interrupção <code>IRAM_ATTR</code> conta cada aresta; <code>poll()</code> aceita um novo nível após 25 ms de silêncio e relata <code>Event::Click</code>, <code>DoubleClick</code> (dentro de 280 ms) ou <code>LongPress</code> (600 ms)."
+    },
+    "lab-shell": {
+      "short": "O shell compartilhado no qual os laboratórios de cada faixa são construídos: tela, botão, LED, comandos seriais e ganchos.",
+      "simple": "Uma bancada pronta. Cada laboratório traz apenas suas próprias ferramentas (visualizações e comandos) e as conecta.",
+      "deep": "Um laboratório é um <code>...Spec</code>: suas visualizações (funções de desenho mais uma ação de clique duplo), seus comandos seriais e ganchos como <code>setup</code>, <code>tick</code> e <code>gesture</code>. <code>lab.warn</code> e <code>lab.note</code> imprimem mensagens no estilo printf no log e na tela. Cada <code>src/&lt;lab&gt;/main.cpp</code> é principalmente essa lista, então <code>help</code> mostra exatamente o que a lição ensina."
+    },
+    "mfrc522": {
+      "short": "Driver próprio deste projeto para o leitor de cartões RC522, escrito registro por registro sem biblioteca.",
+      "simple": "Falando diretamente com o chip leitor, um byte por vez, para que você possa ver cada palavra da conversa.",
+      "deep": "Definido em <code>kit/lib/rfid-kit/src/mfrc522.h</code>: enquadramento SPI, registros, FIFO, o temporizador do chip e polling ou suspensão em seu fio IRQ. <code>iso14443a.h</code> e <code>mifare_classic.h</code> constroem o protocolo da placa por cima."
+    },
+    "rgb565": {
+      "short": "Transforme vermelho, verde e azul (ou um matiz na roda de cores) em uma cor de tela de 16 bits.",
+      "simple": "Misturar tinta e depois escrever a mistura como um único código que a tela entende.",
+      "deep": "RGB565 mantém 5 bits de vermelho, 6 de verde e 5 de azul: <code>((r &amp; 0xF8) &lt;&lt; 8) | ((g &amp; 0xFC) &lt;&lt; 3) | (b &gt;&gt; 3)</code>. Nosso <code>rgb()</code> é <code>constexpr</code>, então as cores da paleta não custam nada em tempo de execução."
+    },
+    "gfx-fill-screen": {
+      "short": "Pinta toda a tela (ou tela) de uma cor.",
+      "simple": "Uma nova camada de tinta sobre tudo, geralmente o primeiro passo para desenhar uma nova moldura.",
+      "deep": "Em nosso <code>FrameBuffer</code> é um único <code>std::fill_n</code> com mais de 54.400 pixels; no próprio painel ele transmite tantos pixels por SPI."
+    },
+    "gfx-draw-pixel": {
+      "short": "Colore um único ponto em x, y.",
+      "simple": "Um ponto de caneta hidrográfica.",
+      "deep": "A única função que toda superfície Adafruit GFX deve fornecer; todas as outras formas podem ser feitas a partir dele. O nosso verifica os limites e escreve <code>buf_[y * _width + x]</code>."
+    },
+    "gfx-rect": {
+      "short": "Desenhe um retângulo a partir do canto superior esquerdo, largura e altura: preenchido, contornado ou com cantos arredondados.",
+      "simple": "Carimbar um formato de caixa na imagem.",
+      "deep": "Argumentos: <code>(x, y, w, h, colour)</code>, mais um raio de canto para as versões redondas. <code>fill</code> pinta o interior, <code>draw</code> apenas o contorno. Barras, painéis e botões em todas as telas do laboratório são feitos deles."
+    },
+    "gfx-circle": {
+      "short": "Desenhe formas redondas e triângulos: círculos a partir do centro e do raio, triângulos a partir de três cantos.",
+      "simple": "Uma bússola e um esquadro para a tela.",
+      "deep": "<code>fillCircle(cx, cy, r, colour)</code> usa o centro, não um canto. Triângulos levam <code>(x0, y0, x1, y1, x2, y2, colour)</code>. Tudo construído a partir de linhas horizontais rápidas em nosso buffer de quadros."
+    },
+    "gfx-line": {
+      "short": "Desenhe uma linha reta entre dois pontos, ou uma linha horizontal ou vertical rápida.",
+      "simple": "Uma régua e um lápis. Os \"rápidos\" só vão direto para frente ou para baixo e são muito mais rápidos.",
+      "deep": "<code>drawLine(x0, y0, x1, y1, c)</code> usa o algoritmo de Bresenham, um pixel por vez. <code>drawFastHLine(x, y, w, c)</code> preenche uma série de pixels com um <code>std::fill_n</code> em nosso buffer de quadros, então divisores e barras o utilizam."
+    },
+    "gfx-cursor": {
+      "short": "<code>setCursor</code> define onde o texto começa; <code>fb.print</code> então escreve o texto na tela.",
+      "simple": "Colocar a caneta em algum lugar antes de escrever.",
+      "deep": "Com a fonte integrada, o ponto fica no canto superior esquerdo do texto; com um <code>GFXfont</code> personalizado é a extremidade esquerda da linha de base, então y deve ser menor. <code>print</code> e <code>printf</code> (mesmos <code>%</code> códigos de <code>Serial.printf</code>) movem o cursor enquanto escrevem."
+    },
+    "gfx-text-style": {
+      "short": "Escolha a cor, o tamanho e a fonte do texto que você imprimirá a seguir.",
+      "simple": "Escolher qual caneta e qual estêncil de letras usar.",
+      "deep": "<code>setTextColor(fg)</code> desenha texto transparente; <code>setTextColor(fg, bg)</code> também pinta o fundo (somente fonte integrada). <code>setFont(&amp;FreeSans9pt7b)</code> escolhe uma fonte suave que vem com Adafruit GFX (9 pt, regular); <code>setFont(nullptr)</code> retorna para a fonte interna 6×8; <code>setTextSize(2)</code> dobra."
+    },
+    "gfx-text-bounds": {
+      "short": "Mede a largura e a altura de um texto, sem desenhá-lo.",
+      "simple": "Medir uma placa antes de pendurá-la para centralizá-la na parede.",
+      "deep": "<code>getTextBounds(text, x, y, &amp;x1, &amp;y1, &amp;w, &amp;h)</code> preenche a caixa que o texto cobriria com a fonte e tamanho atuais; usado para centralizar e alinhar rótulos à direita."
+    },
+    "gfx-rgb-bitmap": {
+      "short": "Copia um bloco inteiro de pixels na tela de uma só vez.",
+      "simple": "Deslizar uma foto finalizada na moldura, em vez de pintá-la ponto por ponto.",
+      "deep": "<code>drawRGBBitmap(x, y, pixels, w, h)</code> transmite dados RGB565 por SPI; um quadro completo de 320×170 tem cerca de 106 KB, aproximadamente 22 ms a 40 MHz. Esse é o limite superior da taxa de quadros, e é por isso que os laboratórios desenham primeiro fora da tela."
+    },
+    "gfx-rotation": {
+      "short": "Gira a imagem da tela em passos de 90°, para que ela seja lida corretamente para cima.",
+      "simple": "Transformando uma moldura de retrato em paisagem.",
+      "deep": "0-3 são 0°, 90°, 180°, 270°. A rotação 1 torna o painel 170×320 uma tela paisagem 320×170; largura e altura trocam de acordo."
+    },
+    "wifi-begin": {
+      "short": "Começa a ingressar em uma rede Wi-Fi com seu nome e senha.",
+      "simple": "Bater na porta do roteador com a senha; a resposta vem alguns segundos depois.",
+      "deep": "Retorna imediatamente; a adesão acontece na tarefa Wi-Fi em segundo plano. Nossa classe <code>Connection</code> escuta os eventos (conectado, obteve IP, desconectado) em vez de esperar em um loop. Passando <code>nullptr</code> como senha para entrar em uma rede aberta."
+    },
+    "wifi-mode": {
+      "short": "Escolhe se a placa se junta a uma rede (estação), cria a sua própria (ponto de acesso) ou ambos.",
+      "simple": "Ser convidado na festa de outra pessoa, organizar a sua própria festa ou fazer as duas coisas ao mesmo tempo.",
+      "deep": "<code>WIFI_AP_STA</code> roda ambos em um rádio, então eles compartilham um canal; o portal de configuração o utiliza para mostrar uma página enquanto tenta sua rede. <code>softAP</code> inicia a própria rede da placa, acessível em <code>192.168.4.1</code> por padrão."
+    },
+    "wifi-info": {
+      "short": "Peça detalhes à conexão Wi-Fi: endereço IP da placa, intensidade do sinal, canal, MAC.",
+      "simple": "Lendo o número da casa da placa na rede, e quantas barras de sinal ela possui.",
+      "deep": "<code>localIP()</code> é um <code>IPAddress</code> (<code>toString()</code> para texto). <code>RSSI()</code> está em dBm: cerca de -50 é excelente, abaixo de -80 é fraco. Todos são 0 ou vazios até serem conectados."
+    },
+    "wifi-scan": {
+      "short": "Escuta redes Wi-Fi próximas e lista seus nomes, sinal e segurança.",
+      "simple": "Girando o dial do rádio para ouvir quais estações estão por perto.",
+      "deep": "Com <code>async = true</code> ele retorna de uma só vez (-1, ainda em execução); poll <code>scanComplete()</code> para a contagem, leia cada entrada e depois <code>scanDelete()</code> para liberar a lista. Uma varredura leva alguns segundos em todos os canais."
+    },
+    "wifi-events": {
+      "short": "Registra uma função que o driver Wi-Fi chama quando algo acontece: conectado, obteve um IP, caiu.",
+      "simple": "Pedir à recepcionista que ligue para você quando o visitante chegar, em vez de esperar no saguão.",
+      "deep": "O retorno de chamada é executado na tarefa de evento Wi-Fi, não em <code>loop()</code>, portanto, ele deve definir apenas sinalizadores; <code>loop()</code> faz o verdadeiro trabalho. <code>info</code> traz detalhes como o motivo da desconexão."
+    },
+    "mdns": {
+      "short": "Dá aa placa um nome amigável como <code>bench.local</code> na sua rede.",
+      "simple": "Uma etiqueta com o nome, para que outros dispositivos possam encontrar a placa sem saber seu número.",
+      "deep": "O DNS multicast responde a consultas de nomes apenas na rede local; macOS e iOS oferecem suporte imediato. <code>addService(\"http\", \"tcp\", 80)</code> também anuncia o servidor web."
+    },
+    "ntp-time": {
+      "short": "Define o relógio dos servidores de horário da Internet e, em seguida, lê a data e a hora locais.",
+      "simple": "A placa não tem relógio alimentado por bateria, então pergunta à internet “que horas são?” assim que estiver online.",
+      "deep": "<code>configTzTime(tz, server1, server2)</code> define o fuso horário POSIX e inicia o SNTP. <code>getLocalTime(&amp;tm, timeoutMs)</code> preenche um <code>struct tm</code> e retorna <code>false</code> até que a primeira sincronização aconteça."
+    },
+    "http-client": {
+      "short": "Faz solicitações da web a partir da placa, como um pequeno navegador: pergunte uma URL e receba a resposta.",
+      "simple": "Enviando uma carta para um site e aguardando sua resposta.",
+      "deep": "Cliente HTTP do Arduino-ESP32 através de uma conexão TCP ou TLS. Nosso <code>https::get</code> verifica o certificado do servidor em relação às raízes Mozilla incluídas. Ele bloqueia por 0,3 sa vários segundos, então chame-o de uma tarefa de trabalho, nunca de <code>loop()</code>."
+    },
+    "json-document": {
+      "short": "Contêiner do ArduinoJson para dados JSON: preencha-o como um dicionário ou leia um que você recebeu.",
+      "simple": "Uma bandeja de arquivo com pastas rotuladas: <code>doc[\"heap\"] = 1234</code> coloca um número na pasta chamada heap.",
+      "deep": "ArduinoJson 7: um <code>JsonDocument</code> cresce na pilha conforme necessário. <code>doc[\"k\"].to&lt;JsonArray&gt;()</code> cria arrays aninhados; <code>doc[\"k\"] | fallback</code> lê com um padrão se a chave estiver faltando ou for do tipo errado."
+    },
+    "serialize-json": {
+      "short": "Transforma um <code>JsonDocument</code> em texto JSON, pronto para ser enviado.",
+      "simple": "Digitando o conteúdo da bandeja de arquivo em uma carta organizada.",
+      "deep": "<code>serializeJson(doc, out)</code> grava em um <code>String</code>, um buffer <code>char</code> ou um fluxo como <code>Serial</code> e retorna o número de bytes gravados."
+    },
+    "deserialize-json": {
+      "short": "Lê texto JSON em um <code>JsonDocument</code> onde você pode pesquisar coisas.",
+      "simple": "Abrindo uma carta e classificando seu conteúdo nas pastas rotuladas.",
+      "deep": "Retorna um <code>DeserializationError</code> que é verdadeiro quando algo deu errado (<code>e.c_str()</code> diz o quê). Um <code>Filter</code> mantém apenas os campos necessários, o que economiza muita RAM em grandes respostas meteorológicas."
+    },
+    "async-web-server": {
+      "short": "Um servidor web na placa: seu telefone ou laptop abre uma página ou API e a placa responde.",
+      "simple": "Uma pequena vitrine: cada endereço (<code>/api/card</code>) tem um atendente que sabe o que responder.",
+      "deep": "ESPAsyncWebServer responde em sua própria tarefa de rede, para que a tela e o leitor nunca esperem. <code>server_.on(path, HTTP_GET, handler)</code> registra uma rota; os manipuladores devem ser rápidos e não devem bloquear, para que o trabalho pesado seja colocado na fila para outra tarefa."
+    },
+    "async-request": {
+      "short": "Uma solicitação recebida da web: o que foi solicitado e como respondê-la.",
+      "simple": "O cliente na vitrine: você lê o pedido e devolve a resposta.",
+      "deep": "Os manipuladores o recebem como um ponteiro, portanto <code>req-&gt;send(200, \"application/json\", body)</code>. <code>hasParam</code>/<code>getParam</code> lê consultas ou campos de formulário. Cada solicitação deve obter exatamente um <code>send</code>."
+    },
+    "async-web-socket": {
+      "short": "Uma linha bidirecional ativa para o navegador, para que o fórum possa enviar atualizações no momento em que algo acontecer.",
+      "simple": "Um telefonema em vez de cartas: a linha permanece aberta e qualquer um dos lados pode falar a qualquer momento.",
+      "deep": "Montado no servidor web em um caminho como <code>/ws</code>. <code>textAll</code> envia para todos os navegadores conectados; <code>onEvent</code> ouve conexões, desconexões e mensagens. Ligue para <code>cleanupClients()</code> de vez em quando para interromper conexões que foram perdidas."
+    },
+    "nimble-device": {
+      "short": "A porta de entrada para Bluetooth LE: inicia a pilha de rádio e distribui servidores, scanners e clientes.",
+      "simple": "A recepção Bluetooth: diga olá uma vez com <code>init</code>, depois peça o que precisar.",
+      "deep": "NimBLE-Arduino, uma pilha BLE mais leve que o Bluedroid. Suas funções são <code>static</code>, portanto são chamadas como <code>NimBLEDevice::...</code> sem objeto. <code>init(name)</code> define o nome anunciado; <code>setPower</code> define a potência de transmissão em dBm."
+    },
+    "nimble-server": {
+      "short": "O menu Bluetooth próprio da placa: características do grupo de serviços, pequenos valores que um telefone pode ler, escrever ou assinar.",
+      "simple": "Um quadro de avisos com slots rotulados: um telefone aparece, lê o slot de temperatura ou fixa uma mensagem no slot de mensagem.",
+      "deep": "GATT: um serviço (um UUID) contém características, cada uma com um UUID, propriedades como <code>READ | WRITE | NOTIFY</code> e um valor até o MTU. <code>notify()</code> envia um novo valor para telefones assinantes sem ser solicitado."
+    },
+    "nimble-advertising": {
+      "short": "Faz a placa gritar \"Estou aqui!\" algumas vezes por segundo, para que os telefones possam vê-lo e se conectar a ele.",
+      "simple": "Um farol: flashes curtos em intervalos regulares que qualquer pessoa próxima pode detectar.",
+      "deep": "Um pacote de publicidade herdado carrega no máximo 31 bytes (nome, sinalizadores, UUIDs de serviço, dados do fabricante), além de mais 31 em uma resposta de varredura."
+    },
+    "nimble-scan": {
+      "short": "Escuta outros dispositivos Bluetooth anunciando nas proximidades e relata cada um encontrado.",
+      "simple": "Observando a costa em busca de flashes de faróis e anotando cada um que você vê.",
+      "deep": "Cada <code>NimBLEAdvertisedDevice</code> possui um endereço, RSSI e carga útil. A varredura ativa também solicita respostas de varredura. Os retornos de chamada são executados na tarefa do host NimBLE, portanto, entregue os resultados para <code>loop()</code> em vez de desenhar lá."
+    },
+    "nimble-client": {
+      "short": "A placa como visitante: conecta-se a outro dispositivo Bluetooth e lê ou escreve seus valores.",
+      "simple": "Ir até o quadro de avisos de outra pessoa em vez de hospedar o seu próprio.",
+      "deep": "O papel central. Conecte-se, descubra serviços (<code>getServices(true)</code>) e, em seguida, leia, escreva ou assine características remotas. Bloco de conexão e descoberta, então B8 faz isso em uma tarefa de trabalho."
+    },
+    "nimble-conn-info": {
+      "short": "Detalhes de uma conexão Bluetooth: quem está conectado, como está protegido, qual o tamanho do pacote.",
+      "simple": "Crachá do visitante: nome, se apresentou documento de identidade e quanto pode carregar de uma só vez.",
+      "deep": "Passado para retornos de chamada como <code>onConnect</code> e <code>onAuthenticationComplete</code>: o endereço do peer, identificador de conexão, MTU e se o link está criptografado, autenticado e vinculado."
+    },
+    "nimble-callbacks": {
+      "short": "Classes que você herda para ouvir sobre eventos Bluetooth: conecta, desconecta, grava, lê.",
+      "simple": "Deixar seu telefone na recepção: “me ligue quando chegar alguém”.",
+      "deep": "Substitua apenas as funções <code>virtual</code> necessárias (<code>onConnect</code>, <code>onWrite</code>...) e registre o objeto com <code>setCallbacks</code>. Eles são executados na tarefa do host NimBLE, portanto, mantenha-os curtos e seguros para threads."
+    },
+    "nimble-security": {
+      "short": "Decide como um link Bluetooth é protegido: emparelhamento, passkeys e vínculos lembrados.",
+      "simple": "A política de portas: deixe qualquer pessoa entrar, peça um código ou deixe entrar apenas amigos que você conheceu antes.",
+      "deep": "<code>setSecurityAuth(bond, mitm, sc)</code> pede vínculo (bonding), proteção man-in-the-middle e conexões seguras LE; a capacidade IO decide se uma passkey ou uma comparação sim/não será mostrada. Os vínculos são armazenados no NVS e sobrevivem às reinicializações."
+    },
+    "ble-note": {
+      "short": "O atalho deste projeto para adicionar uma linha ao registro de atividades dos laboratórios Bluetooth.",
+      "simple": "Uma anotação rápida no caderno de laboratório que a tela e o registro serial mostram.",
+      "deep": "Uma macro de <code>kit/lib/ble-kit/src/ble_link.h</code> que se expande para <code>::ble::activity().add(::ble::Act::kind, ...)</code>: uma entrada no estilo printf em um buffer de anel protegido por uma seção crítica, para que os retornos de chamada na tarefa NimBLE possam gravar com segurança."
+    },
+    "i2s-channel": {
+      "short": "Configura um canal de som I2S para um microfone digital ou amplificador de alto-falante.",
+      "simple": "Estabelecendo uma esteira transportadora para o som: um relógio mantém a batida e um número acompanha cada amostra.",
+      "deep": "Driver I2S do ESP-IDF 5: <code>i2s_new_channel</code> cria canais TX e/ou RX, <code>i2s_channel_init_std_mode</code> define a taxa de amostragem, largura de bits e pinos (formato padrão Philips I2S), <code>i2s_channel_enable</code> inicia os relógios e DMA."
+    },
+    "i2s-read-write": {
+      "short": "Pega amostras do microfone ou entrega amostras ao alto-falante, através do canal I2S.",
+      "simple": "Retirar pacotes da esteira transportadora ou colocá-los sobre ela.",
+      "deep": "<code>i2s_channel_read(handle, buf, bytes, &amp;got, timeoutMs)</code> copia dos buffers DMA, aguardando se nenhum estiver pronto. As gravações aguardam enquanto o DMA está cheio, portanto, uma tarefa de alto-falante é executada exatamente tão rápido quanto o som é reproduzido."
+    }
+  },
+  "topics": {
+    "basics": {
+      "title": "Blocos de construção",
+      "blurb": "Os pequenos símbolos que fazem somas, comparações e escolhas em cada linha."
+    },
+    "types": {
+      "title": "Tipos de valores",
+      "blurb": "Números inteiros, decimais, texto e sim/não: o que cada caixa pode conter."
+    },
+    "flow": {
+      "title": "Tomar decisões e repetir",
+      "blurb": "Como o código escolhe um caminho, faz um loop e finaliza um trabalho."
+    },
+    "functions": {
+      "title": "Funções",
+      "blurb": "Receitas nomeadas que o código pode executar, desde setup() e loop() até pequenos lambdas."
+    },
+    "memory": {
+      "title": "Memória e const.",
+      "blurb": "Onde residem os valores, como apontá-los e como evitar que mudem."
+    },
+    "classes": {
+      "title": "Tipos que você constrói",
+      "blurb": "Estruturas, classes, enums e namespaces: seus próprios tipos de coisas."
+    },
+    "modern": {
+      "title": "C++ moderno",
+      "blurb": "Constantes de tempo de compilação, modelos, conversões e auxiliares da biblioteca padrão."
+    },
+    "preprocessor": {
+      "title": "Antes de compilar",
+      "blurb": "Linhas começando com # que reorganizam o código antes que o compilador o leia."
+    },
+    "arduino": {
+      "title": "Noções básicas do Arduíno",
+      "blurb": "Pinos, temporização, impressão serial e texto: o kit de ferramentas diário do Arduino."
+    },
+    "esp": {
+      "title": "O chip ESP32",
+      "blurb": "Registro, memória, temporizadores e armazenamento que são especiais para este chip."
+    },
+    "rtos": {
+      "title": "Fazendo duas coisas ao mesmo tempo",
+      "blurb": "Tarefas, filas e bloqueios do FreeRTOS que permitem que a placa realize multitarefas com segurança."
+    },
+    "libraries": {
+      "title": "Bibliotecas",
+      "blurb": "A tela, Wi-Fi, servidor web, JSON, Bluetooth e auxiliares de som que os laboratórios usam."
+    }
+  }
+}

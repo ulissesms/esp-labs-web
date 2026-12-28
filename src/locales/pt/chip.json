@@ -1,0 +1,391 @@
+{
+  "pages": {
+    "home": "Dentro do ESP32-S3",
+    "pins": "Pinos e alimentação",
+    "blocks": "Atlas de periféricos",
+    "inside": "Memória, relógios e modos de energia",
+    "read": "Ler a folha de dados"
+  },
+  "scenes": {
+    "descent": {
+      "model": "A ESP32-S3 DevKitC, da placa até o die",
+      "fallback": "a planta baixa abaixo",
+      "stepper": "Camadas",
+      "prev": "Camada anterior",
+      "next": "Próxima camada",
+      "layer": "Camada {{n}} de {{count}}: {{caption}}"
+    },
+    "die": {
+      "model": "O die do ESP32-S3: blocos agrupados por família, elevados conforme o quanto os laboratórios os usaram",
+      "fallback": "a lista de blocos",
+      "list": "Blocos no die",
+      "legend": "Famílias de blocos e suas cores",
+      "pick": "{{name}}, {{coverage}}"
+    },
+    "coverage": {
+      "done": "feito",
+      "works": "funciona",
+      "built": "compilado",
+      "planned": "planejado",
+      "none": "ainda não usado"
+    },
+    "families": {
+      "system": "Sistema",
+      "memory": "Memória",
+      "security": "Segurança",
+      "connectivity": "Conectividade",
+      "timing": "Tempo",
+      "analog": "Analógico",
+      "radio": "Rádio"
+    },
+    "bus": {
+      "model": "A CPU conversando com o bloco {{name}} pelas suas linhas de sinal",
+      "cpu": "CPU",
+      "bus": "Barramento",
+      "peripheral": "Periférico",
+      "fallback": "as linhas de sinal listadas abaixo",
+      "lines": "Linhas de sinal"
+    },
+    "flat": {
+      "label": "Planta baixa do die"
+    }
+  },
+  "nav": {
+    "label": "Páginas do chip",
+    "pill": "{{title}}: {{used}} de {{total}} blocos usados pelos laboratórios"
+  },
+  "markers": {
+    "key": "Fato-chave",
+    "gotcha": "Cuidado",
+    "used": "Usado nos nossos laboratórios"
+  },
+  "source": {
+    "read": "Ler a seção completa",
+    "cite": "{{doc}} §{{section}}",
+    "note": "Seção da referência do ESP32-S3 a partir da qual o guia foi escrito",
+    "docs": {
+      "A": "Guia da placa",
+      "M": "Folha de dados do módulo",
+      "C": "Folha de dados do chip",
+      "T": "Referência técnica",
+      "X": "Apêndice"
+    }
+  },
+  "coverage": {
+    "none": "Ainda não"
+  },
+  "gotchas": {
+    "seePin": "Ver GPIO{{n}}",
+    "seeBlock": "Ver o bloco"
+  },
+  "home": {
+    "kicker": "O chip na sua placa",
+    "lead": "Um computador dual-core de 240 MHz com Wi-Fi e Bluetooth, em uma placa do tamanho de um dedo.",
+    "numbers": "O chip em números",
+    "layerStep": "Camada {{n}} de {{count}}",
+    "layers": {
+      "board": {
+        "title": "Placa",
+        "text": "A DevKitC: portas USB, botões, um regulador e duas fileiras de pinos em volta de um módulo."
+      },
+      "module": {
+        "title": "Módulo",
+        "text": "O módulo WROOM: o chip, sua flash e PSRAM, um cristal e a antena, sob uma tampa de metal."
+      },
+      "can": {
+        "title": "Sob a tampa",
+        "text": "Levante a blindagem e as peças aparecem: o encapsulamento do ESP32-S3 fica ao lado da memória e do cristal de 40 MHz."
+      },
+      "package": {
+        "title": "Encapsulamento",
+        "text": "Um QFN de 7 × 7 mm com 56 pads: cada pino que você liga no conector termina em um deles."
+      },
+      "die": {
+        "title": "Pastilha (die)",
+        "text": "O próprio silício, desenhado como 32 blocos por família. Os que seus laboratórios usaram ficam mais altos."
+      }
+    },
+    "progress": "Seu progresso pelo chip",
+    "ringCaption": "Blocos do chip conforme o quanto seus laboratórios avançaram",
+    "ringCenter": "{{used}}/{{total}}",
+    "sentence": "Seus laboratórios usaram {{used}} de {{total}} blocos.",
+    "next": "Próximos blocos para desbloquear",
+    "nextLesson": "{{id}} · {{title}}",
+    "nextNone": "Todos os blocos que os laboratórios alcançam já foram feitos. O resto espera novos laboratórios.",
+    "families": "Famílias",
+    "familyCount_one": "{{count}} bloco",
+    "familyCount_many": "{{count}} blocos",
+    "familyCount_other": "{{count}} blocos",
+    "gotchas": "Cinco coisas que mordem"
+  },
+  "atlas": {
+    "kicker": "Todo bloco no die",
+    "lead": "Todos os {{count}} blocos do ESP32-S3, agrupados por família. Blocos mais altos no die e um estado em cada cartão mostram até onde os laboratórios chegaram.",
+    "filters": "Filtrar os blocos",
+    "family": "Família",
+    "all": "Todos",
+    "usedLabel": "Usado pelos laboratórios",
+    "used": {
+      "all": "Todos",
+      "yes": "Usado",
+      "no": "Ainda não"
+    },
+    "search": "Buscar blocos",
+    "results_one": "{{count}} bloco exibido",
+    "results_many": "{{count}} blocos exibidos",
+    "results_other": "{{count}} blocos exibidos",
+    "count_one": "{{count}} bloco",
+    "count_many": "{{count}} blocos",
+    "count_other": "{{count}} blocos",
+    "spark": "{{value}} {{unit}}"
+  },
+  "pins": {
+    "kicker": "Qual pino pode fazer o quê",
+    "lead": "{{count}} GPIOs, cada um com várias funções. Nossos laboratórios ligaram {{used}} deles.",
+    "matrixTitle": "Funções dos pinos",
+    "legend": "As linhas destacadas são pinos usados pelos nossos laboratórios; um triângulo marca um perigo do pino.",
+    "matrix": "Cada GPIO e os tipos de função que ele pode assumir",
+    "filter": "Mostrar pinos com",
+    "all": "Todos",
+    "kinds": {
+      "adc": "ADC",
+      "touch": "Toque",
+      "rtc": "RTC",
+      "uart": "UART",
+      "spi": "SPI",
+      "usb": "USB",
+      "jtag": "JTAG",
+      "clock": "Relógio",
+      "strap": "Strapping"
+    },
+    "pick": "Escolha um pino",
+    "pickHint": "Escolha um pino para ver suas funções, seu papel de strapping e os perigos que se aplicam a ele.",
+    "pickLegend": "Barra embaixo de um número: usado nos nossos laboratórios. Triângulo no canto: perigo do pino. Tracejado: fora do conector.",
+    "pin": "GPIO{{n}}",
+    "used": "Usado nos nossos laboratórios",
+    "offHeader": "Fora do conector da DevKitC: pertence à flash ou à PSRAM do módulo.",
+    "strapping": "Strapping:",
+    "strappingTitle": "Pinos de strapping",
+    "strappingLead": "Estes pinos são lidos no instante em que o chip sai do reset. O que você ligar a eles não pode puxá-los para o lado errado ao ligar.",
+    "gotchasTitle": "Pinos que mordem",
+    "gotchasLead": "Alguns pinos já têm uma função antes de o seu código rodar, ou pertencem a outra coisa. O resto das regras vale para todo pino.",
+    "gotchasPins": "Pinos específicos",
+    "gotchasChip": "Chip inteiro"
+  },
+  "block": {
+    "back": "Todos os blocos",
+    "facts": "Fatos-chave",
+    "gotchas": "Cuidados",
+    "labs": "Nos nossos laboratórios",
+    "labsNone": "Nenhum laboratório usa este bloco ainda.",
+    "labsLead_one": "{{count}} laboratório usa este bloco, no tema {{tracks}}. Abra um tema para vê-los.",
+    "labsLead_many": "{{count}} laboratórios usam este bloco, em {{tracks}} temas. Abra um tema para vê-los.",
+    "labsLead_other": "{{count}} laboratórios usam este bloco, em {{tracks}} temas. Abra um tema para vê-los.",
+    "labsCount_one": "{{count}} laboratório",
+    "labsCount_many": "{{count}} laboratórios",
+    "labsCount_other": "{{count}} laboratórios",
+    "registers": "Registradores principais",
+    "offset": "deslocamento {{offset}}",
+    "bits": "Bits",
+    "field": "Campo",
+    "does": "O que faz",
+    "pager": "Outros blocos",
+    "prev": "Bloco anterior",
+    "next": "Próximo bloco",
+    "listedNote": "Apenas listado: o essencial em poucas linhas, com o capítulo completo a uma citação de distância.",
+    "lines": {
+      "default": [
+        "Dados",
+        "Relógio"
+      ],
+      "gpio": [
+        "IN",
+        "OUT",
+        "OE"
+      ],
+      "uart": [
+        "TX",
+        "RX",
+        "RTS",
+        "CTS"
+      ],
+      "i2c": [
+        "SDA",
+        "SCL"
+      ],
+      "spi": [
+        "SCK",
+        "MOSI",
+        "MISO",
+        "CS"
+      ],
+      "ledc": [
+        "PWM",
+        "Temporizador"
+      ],
+      "adc": [
+        "AIN",
+        "VREF"
+      ],
+      "touch": [
+        "TOUCH",
+        "Carga"
+      ],
+      "i2s": [
+        "BCLK",
+        "WS",
+        "DIN",
+        "DOUT"
+      ],
+      "rmt": [
+        "TX",
+        "RX",
+        "Portadora"
+      ],
+      "wifi": [
+        "RF",
+        "MAC",
+        "Banda base"
+      ],
+      "ble": [
+        "RF",
+        "Enlace",
+        "HCI"
+      ],
+      "usb-serial-jtag": [
+        "D+",
+        "D−"
+      ]
+    }
+  },
+  "inside": {
+    "kicker": "Sob o capô",
+    "lead": "Onde vivem seu código e seus dados, qual relógio alimenta o quê e quanto cada modo de energia economiza.",
+    "memory": {
+      "title": "O mapa de endereços",
+      "lead": "A CPU enxerga um grande espaço de endereços: ROM, SRAM interna, a flash e a PSRAM pelos caches, e os registradores dos periféricos.",
+      "caption": "O mapa de endereços do ESP32-S3, com endereços baixos no topo",
+      "yours": "Onde seu sketch vive"
+    },
+    "clocks": {
+      "title": "A árvore de relógios",
+      "lead": "Um cristal de 40 MHz alimenta um PLL; divisores geram os relógios da CPU, do APB e dos periféricos, enquanto osciladores RC lentos mantêm o RTC batendo durante o sono.",
+      "caption": "Fontes de relógio, divisores e os blocos que eles alimentam",
+      "mhz": "{{value}} MHz"
+    },
+    "power": {
+      "title": "Modos de energia",
+      "lead": "Cada degrau para baixo desliga mais partes do chip, e a corrente cai por ordens de grandeza.",
+      "caption": "Corrente típica em cada modo de energia, em escala logarítmica, e o que continua ligado",
+      "gain": "{{last}} consome {{gain}} vezes menos que {{first}}."
+    }
+  },
+  "reader": {
+    "dialog": "Seção da referência",
+    "close": "Fechar a referência",
+    "loading": "Abrindo a seção…",
+    "missing": "Esta seção não está na referência.",
+    "unavailable": "A referência não faz parte desta versão.",
+    "breadcrumb": "Onde esta seção fica",
+    "minutes_one": "{{count}} min de leitura",
+    "minutes_many": "{{count}} min de leitura",
+    "minutes_other": "{{count}} min de leitura",
+    "related": "Sobre o bloco {{block}}",
+    "why": {
+      "title": "Por que você está aqui",
+      "lead": "O guia cita esta seção para:",
+      "highlighted": "O trecho correspondente está destacado abaixo.",
+      "jump": "Me mostre"
+    },
+    "key": {
+      "title": "Informações-chave",
+      "numbers": "Números",
+      "warnings": "Atenção",
+      "jump": "Ir para este trecho: {{text}}"
+    },
+    "body": "Texto da seção",
+    "warning": "Aviso",
+    "table": {
+      "source": "Mostrar a tabela original",
+      "fallback": "Tabela"
+    },
+    "register": {
+      "fields": "Todos os campos",
+      "bits": "Bits",
+      "field": "Campo",
+      "access": "Acesso",
+      "reset": "Reset",
+      "description": "Descrição"
+    },
+    "figure": {
+      "enlarge": "Ampliar: {{caption}}",
+      "close": "Fechar a figura",
+      "offline": "Esta figura carrega na primeira vez que você estiver online."
+    },
+    "pins": "Abrir um pino",
+    "chart": {
+      "untitled": "Valores desta tabela",
+      "unit": "{{caption}} ({{unit}})",
+      "timing": "Tempo, em {{unit}}",
+      "parameter": "Parâmetro"
+    },
+    "foot": {
+      "nav": "Seções próximas",
+      "prev": "Anterior",
+      "next": "Próxima",
+      "children": "Nesta seção",
+      "back": "Voltar para onde você estava",
+      "pdf": "Abrir no PDF da Espressif",
+      "book": "Continuar na folha de dados completa"
+    },
+    "cite": {
+      "open": "Abrir {{doc}} §{{section}} no leitor",
+      "pdf": "PDF",
+      "pdfLabel": "Abrir a {{doc}} no site da Espressif (nova aba)"
+    },
+    "newTab": "(abre em uma nova aba)"
+  },
+  "mode": {
+    "label": "Como percorrer a folha de dados",
+    "explore": "Explorar",
+    "read": "Ler"
+  },
+  "book": {
+    "kicker": "A folha de dados, da capa à contracapa",
+    "lead": "Os cinco documentos da Espressif por trás do guia em um só livro: o guia da placa, as folhas de dados do módulo e do chip, a referência técnica e seus apêndices. Capítulo após capítulo, com os mesmos gráficos, tabelas, números-chave e registradores do leitor.",
+    "continue": "Continuar em",
+    "start": "Começar do início",
+    "stats": {
+      "documents": "Documentos",
+      "chapters": "Capítulos",
+      "reading": "Tempo de leitura",
+      "read": "Lido até agora"
+    },
+    "hours_one": "{{count}} hora",
+    "hours_many": "{{count}} horas",
+    "hours_other": "{{count}} horas",
+    "chapters_one": "{{count}} capítulo",
+    "chapters_many": "{{count}} capítulos",
+    "chapters_other": "{{count}} capítulos",
+    "min_one": "{{count}} min",
+    "min_many": "{{count}} min",
+    "min_other": "{{count}} min",
+    "parts": "Cinco documentos, um livro",
+    "about": {
+      "A": "A placa DevKitC-1: conectores, opções de alimentação, pedidos.",
+      "M": "O módulo WROOM-1: pinos, dados elétricos e de RF, layout.",
+      "C": "O chip em resumo: pinos, boot, funções, limites elétricos.",
+      "T": "Cada periférico e seus registradores, em profundidade.",
+      "X": "Glossário, convenções de registradores e fontes."
+    },
+    "progress": "{{read}} de {{total}} seções lidas",
+    "contents": "Sumário",
+    "closeContents": "Fechar o sumário",
+    "read": "Ler",
+    "link": "Link para §{{section}}",
+    "explore": "Explorar {{block}} em 3D",
+    "prev": "Capítulo anterior",
+    "next": "Próximo capítulo",
+    "end": "Essa é a folha de dados inteira. Boa leitura!"
+  }
+}

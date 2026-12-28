@@ -1,0 +1,16 @@
+{
+  "usb": {
+    "caption": "Seu resultado real. O esptool confirmou um ESP32-S3 rev v0.2 com 8 MB de PSRAM e 16 MB de flash atrás desta porta."
+  },
+  "hello": {
+    "caption": "O LED RGB no desenho da placa alterna as cores igual ao de verdade."
+  },
+  "led": {
+    "diagram": "Protoboard: GPIO 4 para um resistor, do resistor para o LED, do LED para o terra",
+    "gndRail": "Trilho GND",
+    "legs": "LED: perna longa (+) à esquerda, perna curta (−) para GND",
+    "duty": "ciclo {{duty}} / 255",
+    "terminal": "$ uv run pio device monitor   (tente digitar)",
+    "quick": "Comandos rápidos"
+  }
+}

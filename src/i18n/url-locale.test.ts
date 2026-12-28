@@ -10,7 +10,8 @@ describe("localeInUrl", () => {
 
   it("ignores missing and unsupported languages", () => {
     expect(localeInUrl("https://x.dev/#/lessons/02")).toBeUndefined();
-    expect(localeInUrl("https://x.dev/#/?lang=pt")).toBeUndefined();
+    expect(localeInUrl("https://x.dev/#/?lang=ko")).toBeUndefined();
+    expect(localeInUrl("https://x.dev/#/?lang=pt")).toBe("pt");
   });
 });
 

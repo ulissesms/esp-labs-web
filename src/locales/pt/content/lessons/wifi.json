@@ -1,0 +1,229 @@
+{
+  "W1": {
+    "title": "Digitalize e participe",
+    "heading": "Faça uma varredura no ar e entre na sua rede",
+    "goal": "O primeiro laboratório Wi-Fi, com firmware próprio (wifi-lab-w1); o código que todo laboratório compartilha reside em kit/lib/wifi-kit. O ESP32 lista todas as redes de 2,4 GHz próximas e depois se junta à sua: você a escolhe na tabela de varredura e digita a senha uma vez. Está armazenado no chip, nunca em código. Uma visualização de status mostra o relógio (horário da Internet), endereço IP, bench.local e um gráfico de sinal ao vivo.",
+    "learn": [
+      "modo estação",
+      "canais e dBm",
+      "tipos de segurança",
+      "Armazenamento NVS",
+      "Eventos Wi-Fi",
+      "tempo de internet (NTP)",
+      "mDNS"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Como funciona uma varredura"
+      },
+      "1": {
+        "title": "O tema Wi-Fi"
+      }
+    },
+    "steps": [
+      "Mantenha a tela conectada como na lição 03. O botão (pino 5 + GND) é opcional: faz exatamente o que o BOOT faz.",
+      "Grave com o comando acima (ou diga a Claude “vá”).",
+      "Assista à primeira varredura. <b>Clique</b> nas visualizações: redes, canais, radar, status.",
+      "Abra <code>uv run pio device monitor</code>. Encontre o número da sua rede na tabela de digitalização.",
+      "Digite <code>join 3</code> (seu número) e sua senha na próxima linha. Fica salvo no chip; o log mostra apenas seu comprimento.",
+      "A visualização de status abre sozinha: relógio, endereço IP, <code>bench.local</code>, gráfico de sinais. Experimente <code>ping bench.local</code> em seu Mac e digite <code>ping</code> no monitor para testar o roteador pela lateral da placa.",
+      "Desconecte e reconecte: ele se conecta sozinho. <code>forget</code> apaga a rede salva."
+    ],
+    "note": "As redes de 5 GHz nunca aparecem: o rádio S3 é apenas de 2,4 GHz. O monitor mostra os nomes das redes dos seus vizinhos e o que você digita, incluindo a senha. Não cole essa parte em nada compartilhado."
+  },
+  "W2": {
+    "title": "Controle de telefone",
+    "heading": "Controle a bancada a partir do seu telefone e do seu Mac",
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "variants": {
+      "lan": {
+        "label": "Variação 1 · No seu Wi-Fi",
+        "short": "telefone → placa, em casa",
+        "goal": "Firmware próprio (wifi-lab-w2): tudo desde W1, além de um pequeno servidor web: uma API REST, um WebSocket ativo, uma página telefônica em bench.local e uma rede configurada para conectar-se a Wi-Fi sem cabo. Um painel React + Node em esp-labs/apps/dashboard oferece os mesmos controles no seu Mac, com gráficos ao vivo e atualizações de firmware.",
+        "learn": [
+          "REST API",
+          "WebSocket",
+          "servidor web assíncrono",
+          "portal cativo",
+          "Atualizações OTA",
+          "token de administrador",
+          "Reagir + Nó"
+        ],
+        "panels": {
+          "0": {
+            "title": "Como as peças falam"
+          }
+        },
+        "steps": [
+          "Mesma fiação do W1 (botão opcional). Grave com o comando acima (ou diga a Claude “vá”).",
+          "Ainda não aderiu? A visualização de status mostra a rede configurada <code>bench-setup</code> e sua senha. Participe do seu telefone, escolha seu Wi-Fi na página que se abre, digite a senha.",
+          "Cadastrado: abra o <code>http://bench.local</code> no seu telefone. Altere a visualização, envie uma mensagem, escolha uma cor de LED, escureça a tela.",
+          "No monitor serial digite <code>token</code> e copie o valor.",
+          "No Mac: <code>cd esp-labs/apps/dashboard</code>, <code>cp .env.example .env</code>, cole o token como <code>ESP_TOKEN=</code>, depois <code>pnpm install</code> e <code>pnpm dev</code>. Abra <code>http://localhost:5173</code>.",
+          "Pressione o botão ou BOOT: o clique aparece ao vivo na página do telefone e no painel.",
+          "Experimente uma atualização sem fio: <code>uv run pio run -d labs/wifi-lab-w2 -e wifi-lab-w2</code> e carregue <code>.pio/build/wifi-lab-w2/firmware.bin</code> no painel de administração do painel. A tela mostra o progresso."
+        ],
+        "note": "Os controles diários estão abertos a qualquer pessoa na sua rede doméstica: é um brinquedo de bancada. Reinicie, esqueça o Wi-Fi e as atualizações de firmware precisam do token, que fica no chip e no .env do painel (git-ignored), nunca no navegador. A página não abre? Digite <code>http://</code>; num FRITZ!Box marque “Dispositivos WLAN podem comunicar entre si”; no Mac, permita o navegador em Privacidade e segurança → Rede local."
+      },
+      "remote": {
+        "label": "Variação 2 · De qualquer lugar",
+        "short": "placa disca para o seu servidor",
+        "goal": "A mesma placa e a mesma página no telefone, além de um link remoto: a placa liga <b>out</b> para o servidor do seu painel e mantém um WebSocket seguro aberto. O servidor precisa de um endereço https público: hoje o seu Mac mais um túnel (cloudflared ou ngrok), depois o mesmo aplicativo em um servidor hospedado. A placa não consegue perceber a diferença. Conduza a bancada a partir de dados móveis, do escritório, de qualquer lugar. Nada abre no seu roteador e o isolamento do Wi-Fi deixa de ser importante.",
+        "learn": [
+          "conexões de saída e NAT",
+          "túneis",
+          "TLS e certificados raiz",
+          "Cliente WebSocket",
+          "Tarefas do FreeRTOS",
+          "login e cookies"
+        ],
+        "panels": {
+          "0": {
+            "title": "Como funciona o controle remoto"
+          }
+        },
+        "steps": [
+          "Mesma fiação (botão opcional). Grave com o comando acima (ou diga a Claude “vá”). Ele baixa uma biblioteca pela primeira vez: links2004/WebSockets 2.7.3.",
+          "No Mac, em <code>esp-labs/apps/dashboard/.env</code>: <code>ESP_MODE=relay</code>, <code>ESP_TOKEN=</code> o serial <code>token</code> e <code>DASHBOARD_KEY=</code> a saída de <code>openssl rand -hex 16</code>.",
+          "Inicie o servidor: <code>cd esp-labs/apps/dashboard && pnpm remote</code> (compila o aplicativo e o veicula na porta 8787).",
+          "Em um segundo terminal, abra um túnel: <code>pnpm tunnel:cloudflare</code> (sem conta; imprime <code>https://…trycloudflare.com</code>, novo a cada vez) ou <code>pnpm tunnel:ngrok</code> (sua conta ngrok; adicione <code>--url=&lt;your free static domain&gt;</code> e o endereço nunca muda).",
+          "Informe a placa no monitor serial: <code>relay wss://&lt;tunnel host&gt;</code>. Salva o endereço e conecta; <code>relay</code> então diz <code>online</code> e um anel azul-petróleo aparece ao redor do ponto de link na tela.",
+          "No seu telefone, desligue o Wi-Fi (dados móveis), abra o endereço do túnel, faça login com a chave e altere a visualização ou o LED. Você está controlando a bancada de fora de sua casa.",
+          "Desconecte a placa e conecte-a novamente: ela se conecta novamente ao Wi-Fi e disca novamente sozinha. <code>relay off</code> interrompe o link."
+        ],
+        "note": "Os endereços de túnel rápido mudam sempre que você reinicia o cloudflared: digite o novo com <code>relay</code> ou use o domínio estático gratuito do ngrok uma vez. As atualizações de firmware permanecem no seu Wi-Fi por enquanto (variação 1). Pare o túnel (Ctrl+C) quando terminar e o endereço público parar de funcionar. Em vez disso, hospede o servidor: execute o mesmo aplicativo lá (<code>pnpm build && pnpm start</code>, <code>ESP_MODE=relay</code>, <code>HOST=0.0.0.0</code>, <code>TRUST_PROXY=true</code>) e aponte <code>relay</code> para seu endereço. Quer testar sem túnel primeiro? Defina <code>HOST=0.0.0.0</code> em .env e digite <code>relay ws://&lt;your Mac's IP&gt;:8787</code>."
+      }
+    }
+  },
+  "W3": {
+    "title": "Internet e IA",
+    "heading": "O clima da internet, um poeta da nuvem",
+    "goal": "A placa se torna um cliente de internet. Ele busca o clima da sua cidade via HTTPS como JSON (Open-Meteo, sem conta ou chave) e desenha: um céu animado, nas próximas 24 horas, na semana. Em seguida, o Bench Oracle: a placa envia a um modelo de IA o que sabe sobre esse momento (local, hora, clima, sua própria temperatura) e recebe de volta um haiku, ou uma resposta à sua pergunta, além de uma cor de LED e uma cena, conforme JSON estruturado. A solicitação passa pelo LiteLLM no seu Mac, então qualquer provedor e modelo funciona e as chaves do provedor nunca tocam no chip.",
+    "learn": [
+      "Cliente HTTPS",
+      "Certificados TLS",
+      "JSON + filtros",
+      "API REST",
+      "Chamada de função de IA",
+      "Gateway LLM (LiteLLM)",
+      "tarefas do trabalhador"
+    ],
+    "pins": {
+      "0": {
+        "role": "VCC"
+      },
+      "1": {
+        "role": "BLK"
+      },
+      "2": {
+        "role": "RES"
+      },
+      "3": {
+        "role": "DC"
+      },
+      "4": {
+        "role": "CS"
+      },
+      "5": {
+        "role": "SDA"
+      },
+      "6": {
+        "role": "SCL"
+      },
+      "7": {
+        "role": "GND"
+      },
+      "8": {
+        "role": "BTN"
+      },
+      "9": {
+        "role": "BOOT"
+      }
+    },
+    "panels": {
+      "0": {
+        "title": "Siga uma solicitação, passo a passo"
+      }
+    },
+    "steps": [
+      "Mesma fiação (botão opcional). Grave com o comando acima (ou diga a Claude “vá”). Ele usa a rede Wi-Fi W1/W2 salva.",
+      "Abra <code>uv run pio device monitor</code> e digite <code>city Hamburg</code> (sua cidade). A placa consulta, salva e busca a previsão do tempo.",
+      "<b>Clique</b> nas visualizações: agora (céu animado), previsão (próximas 24 horas), semana. O rodapé mostra cada solicitação: quanto tempo demorou e qual foi o tamanho da resposta.",
+      "Inicie o gateway AI no Mac: <code>cd esp-labs/apps/ai-gateway</code>, <code>cp .env.example .env</code> (um <code>LITELLM_MASTER_KEY</code> mais a chave do seu provedor, por exemplo, <code>ANTHROPIC_API_KEY</code>), <code>uv sync</code> e, em seguida, <code>uv run --env-file .env litellm --config config.yaml --port 4000</code>.",
+      "Informe a placa onde está, no monitor: <code>ai url http://&lt;your Mac's IP&gt;:4000</code> e <code>ai key &lt;LITELLM_MASTER_KEY&gt;</code>. Digite as teclas lá, nunca em um bate-papo.",
+      "Vá para a visualização do oráculo e <b>clique duas vezes</b>: a modelo escreve um haicai sobre esse momento e escolhe a cor do LED. Segure o botão em qualquer visualização para fazer o mesmo.",
+      "Pergunte coisas: <code>ask should I bike to work?</code> ou <code>ask what should I build next?</code>. Ele conhece o clima e o estado da placa.",
+      "Troque de modelo sem atualizar: <code>ai model oracle-fast</code> ou adicione qualquer provedor ao <code>config.yaml</code> (OpenAI, Gemini, um modelo local de Ollama) e escolha seu nome. Compare o tempo e os tokens em cada resposta."
+    ],
+    "note": "As chaves do provedor permanecem no .env do gateway no seu Mac. A placa armazena apenas a chave do próprio gateway (NVS, nunca impressa: o log mostra seus últimos 4 caracteres), e <code>ai key forget</code> a apaga. No seu Wi-Fi, a placa fala http simples com o gateway; para qualquer lugar, coloque o gateway atrás de https (um túnel ou servidor, como na variação 2 do W2). Defina um limite de gastos em cada provedor; a placa pergunta no máximo uma vez a cada 10 segundos e nunca sozinho."
+  },
+  "W4": {
+    "title": "Laboratório de rádio (bônus)"
+  },
+  "W5": {
+    "title": "Diário de hardware"
+  }
+}

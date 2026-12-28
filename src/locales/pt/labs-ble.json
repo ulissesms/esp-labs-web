@@ -1,0 +1,1355 @@
+{
+  "controls": {
+    "play": "▶ Brincar",
+    "pause": "❚❚ Pausa",
+    "playAria": "Jogar",
+    "pauseAria": "Pausa"
+  },
+  "kit": {
+    "previewCaption": "Dados de exemplo, desenhados como a placa. Os botões representam o botão, o telefone e o monitor serial.",
+    "galleryComing": "Vindo com este laboratório.",
+    "previewComing": "Pré-visualização que vem com este laboratório."
+  },
+  "journey": {
+    "aria": "Os oito laboratórios Bluetooth como caminho: o que a placa faz em cada um e para que lado os dados fluem.",
+    "stageLabel": "{{id}} {{title}}: {{what}}",
+    "stages": {
+      "B1": {
+        "title": "Ouça",
+        "role": "scanner",
+        "what": "ouve a publicidade de todos os dispositivos",
+        "caption": "B1 Listen: a placa é o scanner e ouve a publicidade de cada dispositivo. Os dados fluem para a placa."
+      },
+      "B2": {
+        "title": "Seja visto",
+        "role": "emissora",
+        "what": "grita seus próprios dados ao vivo",
+        "caption": "B2 Seja visto: a placa é a emissora e grita seus próprios dados ao vivo. Os dados fluem para fora da placa."
+      },
+      "B3": {
+        "title": "Conecte-se e converse",
+        "role": "periférico",
+        "what": "é lido e escrito pelo seu telefone",
+        "caption": "B3 Connect & talk: a placa é o periférico e é lida e escrita pelo seu telefone. Os dados fluem nos dois sentidos."
+      },
+      "B4": {
+        "title": "Emparelhe e confie",
+        "role": "periférico + teclas",
+        "what": "adiciona criptografia, passkeys e vínculos",
+        "caption": "B4 Pareamento e confiança: a placa é o periférico + chaves e adiciona criptografia, passkeys e vínculos. Os dados fluem nos dois sentidos."
+      },
+      "B5": {
+        "title": "Aplicativo de telefone",
+        "role": "periférico",
+        "what": "fala com seu próprio aplicativo da web via Web Bluetooth",
+        "caption": "Aplicativo B5 Phone: a placa é o periférico e se comunica com seu próprio aplicativo web via Web Bluetooth. Os dados fluem nos dois sentidos."
+      },
+      "B6": {
+        "title": "Teclado e mídia",
+        "role": "Periférico HID",
+        "what": "digita e altera o volume",
+        "caption": "B6 Teclado e mídia: a placa é o periférico HID e digita e altera o volume. Os dados fluem para fora da placa."
+      },
+      "B7": {
+        "title": "Música",
+        "role": "Periférico MIDI",
+        "what": "toca notas no GarageBand",
+        "caption": "B7 Music: a placa é o periférico MIDI e toca notas no GarageBand. Os dados fluem nos dois sentidos."
+      },
+      "B8": {
+        "title": "Anfitrião",
+        "role": "central",
+        "what": "permite que seu teclado digite nele",
+        "caption": "Host B8: a placa é a central e permite que o teclado digite nela. Os dados fluem para a placa."
+      }
+    }
+  },
+  "radio": {
+    "window": "janela de escuta",
+    "windowAria": "Janela de verificação em porcentagem do intervalo",
+    "percent": "{{value, number}}%",
+    "mode": "Modo de digitalização",
+    "passive": "varredura passiva",
+    "active": "verificação ativa",
+    "aria": "A banda de 2,4 GHz com os 40 canais Bluetooth e três canais Wi-Fi, e abaixo dela uma linha do tempo de pacotes publicitários nos canais 37, 38 e 39 e as janelas de escuta do scanner.",
+    "caption": "A placa escuta {{value, number}}% do tempo, um canal a cada 100 ms. Cada dispositivo envia cada pacote três vezes, uma vez por canal, de modo que um ouvinte em qualquer canal ainda o ouça.",
+    "activeNote": "Ativo: cada pacote ouvido de um dispositivo escaneável recebe de volta uma solicitação de varredura e o dispositivo responde com um segundo pacote (mais nomes, mais dados).",
+    "passiveNote": "Passivo: a placa nunca transmite.",
+    "devices": {
+      "phone": "telefone",
+      "speaker": "alto-falante",
+      "keyboard": "teclado"
+    },
+    "draw": {
+      "band": "Banda de 2,4 GHz: 40 canais Bluetooth LE, 2 MHz cada",
+      "listening": "ouvindo",
+      "channel": "ch {{ch}}",
+      "tally": "eventos publicitários ouvidos {{heard, number}} · perdidos {{missed, number}} · {{caught, number}} % capturados",
+      "slowed": "o tempo desacelerou 20x"
+    }
+  },
+  "anatomy": {
+    "device": "Qual dispositivo",
+    "previous": "Campo anterior",
+    "next": "Próximo campo",
+    "bytes": "Bytes de pacote",
+    "used": "{{used, number}}/31 bytes de dados usados",
+    "position": "{{at, number}}/{{n, number}} · {{what}}",
+    "samples": {
+      "phone": "um iPhone",
+      "jbl": "um alto-falante JBL",
+      "keyboard": "um teclado BLE",
+      "bench": "seu farol B2"
+    },
+    "pdu": {
+      "0": "ADV_IND (conectável, escaneável)",
+      "2": "ADV_NONCONN_IND (somente transmissão)",
+      "6": "ADV_SCAN_IND (digitalizável)"
+    },
+    "field": {
+      "preamble": "preâmbulo",
+      "preambleWhat": "Preâmbulo AAh: 10101010, para que o receptor possa travar no tempo do bit. Todo pacote publicitário começa assim.",
+      "access": "endereço de acesso",
+      "accessWhat": "Endereço de acesso 8E89BED6h (enviado little-endian): o valor fixo para toda a publicidade. Posteriormente, uma conexão obtém sua própria conexão aleatória.",
+      "header": "cabeçalho",
+      "headerWhat": "Cabeçalho PDU: digite {{pdu}} = {{pduName}}, TxAdd {{txAdd}} = {{kind}}, então o comprimento: {{length}} bytes seguem (6 endereços + {{data}} dados).",
+      "random": "endereço aleatório",
+      "public": "endereço público",
+      "advaWhat": "Endereço do anunciante {{address}}, enviado de trás para frente (little-endian). {{kind}}",
+      "addressResolvable": "Bits principais 01: um endereço privado resolvível que muda a cada aproximadamente 15 minutos.",
+      "addressRandom": "Um endereço aleatório.",
+      "addressPublic": "Um endereço público, gravado na fábrica.",
+      "ad": "ANÚNCIO {{n}}",
+      "adWhat": "Estrutura AD: comprimento {{length}}, tipo {{type}}. {{meaning}}",
+      "crcWhat": "CRC-24 sobre cabeçalho, endereço e dados: o receptor o recalcula e descarta o pacote se um bit for invertido. (No ar, cada bit após o endereço de acesso também é “branqueado”, embaralhado com um padrão que depende do canal, para evitar longas séries de zeros.)"
+    },
+    "ad": {
+      "discoverable": {
+        "general": "geral detectável",
+        "limited": "detectável limitado (apenas por um tempo, como modo de emparelhamento)",
+        "none": "não detectável"
+      },
+      "flagsLeOnly": "Sinalizadores {{value}}: {{mode}}, LE apenas (sem Bluetooth clássico).",
+      "flagsClassic": "Sinalizadores {{value}}: {{mode}}, Bluetooth clássico também.",
+      "name": "Nome completo: “{{name}}”. ASCII simples, sem terminação zero: o byte de comprimento indica onde termina.",
+      "tx": "Potência TX {{dbm}} dBm: quão alto ele grita, para que o ouvinte possa estimar a distância.",
+      "appearance": "Aparência {{value}}h (little-endian {{bytes}}): 03C1 = teclado. A categoria são os 10 bits principais.",
+      "services": "Lista completa de serviços de 16 bits: {{value}}h = HID, o serviço de teclado/mouse. Um anfitrião sabe pelo anúncio que isso pode ser digitado.",
+      "apple": "Dados do fabricante, empresa 004Ch = Apple (escrito {{bytes}}: little-endian). Em seguida, digite {{type}} = informações próximas, {{count}} bytes de status (tela ativada, Wi-Fi ativado, uma dica criptografada). É assim que os iPhones se encontram.",
+      "jbl": "Dados do fabricante, empresa 0057h = Harman (JBL). O resto é o formato próprio da JBL para seu aplicativo: modelo, cor, bateria, estado PartyBoost. Ninguém além da JBL documenta isso.",
+      "bench": "Dados do fabricante, empresa FFFFh = o ID de teste, usado pelo nosso beacon B2: versão 01, pressiona {{presses, number}}, temperatura {{celsius, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} °C, tempo de atividade {{uptime, number}} s. Tudo little-endian.",
+      "maker": "Dados do fabricante."
+    }
+  },
+  "timing": {
+    "sliders": {
+      "adv": {
+        "label": "anuncie cada",
+        "aria": "Intervalo de publicidade em ms"
+      },
+      "si": {
+        "label": "intervalo de varredura",
+        "aria": "Intervalo de varredura em ms"
+      },
+      "win": {
+        "label": "janela",
+        "aria": "Janela de verificação em porcentagem do intervalo de verificação"
+      }
+    },
+    "ms": "{{value, number}} ms",
+    "delay": "advDelay aleatório de 0 a 10 ms",
+    "aria": "Linha do tempo: os eventos publicitários da placa nos canais 37, 38 e 39, as janelas de escuta do scanner, pacotes capturados em verde e perdidos em cinza.",
+    "count": "{{caught, number}} de {{total, number}}",
+    "rest": "eventos publicitários ouvidos ({{pct, number}} %). O scanner escuta {{listen, number}}% do tempo, um canal por intervalo de varredura.",
+    "restFirst": "eventos publicitários ouvidos ({{pct, number}} %). O scanner escuta {{listen, number}}% do tempo, um canal por intervalo de varredura; ouvido pela primeira vez após {{first, number}} ms.",
+    "stuck": "Sem atraso aleatório e intervalos que se dividem igualmente:",
+    "stuckWhy": "os dois relógios permanecem sincronizados, de modo que os mesmos pacotes são perdidos para sempre. Isso é o que o advDelay evita.",
+    "longer": "Intervalo maior = menos chances = o telefone percebe a placa mais tarde, mas a bateria dura mais.",
+    "draw": {
+      "now": "agora",
+      "span": "{{ms, number}} ms mostrado, a um quarto da velocidade real",
+      "listening": "escuta do scanner",
+      "caught": "pego",
+      "missed": "perdeu (ninguém está ouvindo naquele canal)"
+    }
+  },
+  "builder": {
+    "preset": "modo {{name}}",
+    "presetB3": "Anúncio da B3",
+    "field": "Campo",
+    "bytes": "Bytes",
+    "goesIn": "Entra",
+    "where": "Para onde {{name}} vai",
+    "place": {
+      "none": "deixado de fora",
+      "adv": "anúncio",
+      "rsp": "resposta de varredura"
+    },
+    "name": "Nome",
+    "nameAria": "Nome do dispositivo",
+    "url": "URL",
+    "urlAria": "URL de Eddystone",
+    "aria": "Duas linhas de células de 31 bytes, o anúncio e a resposta da varredura, coloridas por campo. As células depois de 31 são vermelhas: elas não cabem.",
+    "row": "{{label}}: {{count, number}} de 31 bytes",
+    "rowOver": "{{label}}: {{count, number}} de 31 bytes · {{over, number}} muitos",
+    "empty": "vazio: nenhuma resposta de varredura é enviada",
+    "detail": "<b>{{name}}</b> ({{length, number}} + 2 bytes): {{why}}",
+    "badUrl": "<b>Esta URL não codifica:</b> ela deve começar com http(s):// e ter no máximo 17 bytes depois disso.",
+    "fields": {
+      "flags": {
+        "name": "Bandeiras",
+        "why": "02 01 06: LE General Discoverable, Classic não suportado. Os telefones ignoram anúncios que não podem ser descobertos."
+      },
+      "name": {
+        "name": "Nome",
+        "why": "Nome Local Completo: o que as pessoas leem na lista. Cada letra é um byte."
+      },
+      "tx": {
+        "name": "Potência de transmissão",
+        "why": "A potência que a placa envia (+9 dBm). Um telefone compara-o com o RSSI que mede para adivinhar a distância."
+      },
+      "app": {
+        "name": "Aparência",
+        "why": "0540 = sensor genérico. Os telefones escolhem um ícone (0x03C1 seria um teclado)."
+      },
+      "svc16": {
+        "name": "Serviço de 16 bits",
+        "why": "180F, o serviço de bateria, little-endian: os serviços padrão cabem em 2 bytes."
+      },
+      "svc128": {
+        "name": "Serviço de 128 bits",
+        "why": "O UUID do serviço Bench: nossos próprios serviços precisam de 16 bytes completos, mais da metade do orçamento. A B3 coloca aqui para que os apps possam filtrar por ele."
+      },
+      "maker": {
+        "name": "Criador FFFF",
+        "why": "Dados do fabricante: ID da empresa de 2 bytes (FFFF = teste), depois o que você quiser: versão do B2, prensas, temperatura, tempo de atividade."
+      },
+      "ibeacon": {
+        "name": "iBeacon",
+        "why": "Dados do fabricante da Apple: 4C 00 02 15, UUID, maior, menor, potência a 1 m. 27 bytes: nada mais além de Flags cabe."
+      },
+      "url": {
+        "name": "Eddystone-URL",
+        "why": "Dados de serviço para FEAA: quadro 10, potência a 0 m, byte de esquema e, em seguida, o URL com .com/ e amigos como bytes únicos."
+      }
+    }
+  },
+  "legend": {
+    "b3": "pacote de rádio ou chamada (laranja: esta etapa)",
+    "b4": "Pacote SMP ou camada de link (laranja: esta etapa)",
+    "b4Wait": "esperando por uma pessoa",
+    "b5": "chamada, evento ou pacote de rádio (laranja: esta etapa)",
+    "b8": "pacote no ar (laranja: esta etapa)",
+    "b8Wait": "a placa esperando por você"
+  },
+  "table": {
+    "aria": "O telefone à esquerda, a tabela GATT da placa à direita; um pacote viaja entre eles para a operação escolhida.",
+    "phone": "telefone",
+    "service": "Serviço de bancada ba5e0000-… (placa)",
+    "operations": "Operações",
+    "toPhone": "placa → telefone",
+    "toBoard": "telefone → placa",
+    "what": ": {{what}}.",
+    "value": "Valor: {{value}}",
+    "ops": {
+      "read": {
+        "action": "leia {{name}}",
+        "what": "Solicitação de leitura (0A) + identificador → Resposta de leitura (0B) + valor"
+      },
+      "write": {
+        "action": "escreva {{name}}",
+        "what": "Solicitação de gravação (12) + identificador + valor → Resposta de gravação (13)"
+      },
+      "subscribe": {
+        "action": "inscreva-se {{name}}",
+        "what": "uma solicitação de gravação no descritor CCCD (identificador + 1): 01 00 = notificações em"
+      },
+      "notify": {
+        "action": "notificar {{name}}",
+        "what": "Notificação de valor de identificador (1B) + identificador + valor, sem resposta"
+      }
+    },
+    "show": {
+      "cccd": "CCCD = notificações ativadas",
+      "gesture": "gesto {{gesture}} ({{name}}), contagem {{count, number}}",
+      "celsius": "{{value, number}}°C",
+      "seconds": "{{value, number}}"
+    }
+  },
+  "matrix": {
+    "phone": "telefone (começa o emparelhamento)",
+    "phoneAria": "Capacidade IO do telefone",
+    "board": "placa",
+    "boardAria": "Capacidade IO da placa",
+    "mitm": "Proteção MITM solicitada",
+    "aria": "O telefone e a placa: quem mostra o número e quem digita ou confirma, para as capacidades escolhidas.",
+    "initiator": "telefone (iniciador)",
+    "responder": "placa (respondente)",
+    "unchecked": "criptografado, mas ninguém verificou: sem proteção MITM",
+    "checked": "uma pessoa verifica: protegida contra ataque man-in-the-middle",
+    "methodTitle": "{{method}}.",
+    "corner": "telefone ↓ · placa →",
+    "sixDigits": "⌨ 6 dígitos",
+    "methods": {
+      "J": "Simplesmente funciona",
+      "N": "Comparação Numérica",
+      "PI": "Entrada de senha",
+      "PR": "Entrada de senha",
+      "PB": "Entrada de senha (ambos os tipos)"
+    },
+    "short": {
+      "J": "Simplesmente funciona",
+      "N": "Comparação Numérica",
+      "PI": "Passkey · a placa mostra",
+      "PR": "Chave de acesso · mostra o telefone",
+      "PB": "Chave de acesso (ambas)"
+    },
+    "roles": {
+      "nothing": "nada para fazer",
+      "tapYes": "mesmo? toque em sim",
+      "pressYes": "mesmo? pressione sim",
+      "types": "digita",
+      "shows": "mostra isso",
+      "typeSame": "você digita o mesmo",
+      "onBoth": "em ambos"
+    },
+    "why": {
+      "JNoMitm": "Nenhum dos lados pediu proteção MITM, então a pilha segue o caminho mais fácil, independentemente do que as telas possam fazer.",
+      "JNoInput": "Um lado não pode mostrar nem inserir nada (ou ambos só podem mostrar), portanto não há nada que uma pessoa possa comparar. O link é criptografado contra bisbilhoteiros, mas um invasor que transmitisse ambos os lados poderia ter feito o mesmo. O Vault da B4 recusa isso: exige autenticação.",
+      "N": "Ambos os lados têm uma tela e podem dizer sim: cada um computa seis dígitos das chaves públicas trocadas. Um homem no meio teria chaves diferentes, então os números seriam diferentes. Somente com conexões seguras LE.",
+      "PI": "A placa mostra seis dígitos aleatórios; você os digita no telefone. Ambos os lados provam, pouco a pouco, que conhecem a mesma chave de acesso antes de chegarem a um acordo sobre as chaves.",
+      "PR": "O telefone mostra os dígitos e a placa os digita. A placa do B4 não digita, então você nunca verá esta no laboratório: é como um teclado emparelha (B8).",
+      "PB": "Nenhum dos lados tem tela: você inventa seis dígitos e os digita nos dois teclados."
+    }
+  },
+  "throughput": {
+    "sliders": {
+      "mtu": {
+        "label": "MTU",
+        "aria": "MTU em bytes"
+      },
+      "interval": {
+        "label": "Intervalo de conexão",
+        "aria": "Intervalo de conexão em ms"
+      },
+      "cap": {
+        "label": "Pacotes de rádio que a central permite por evento",
+        "aria": "Pacotes por evento de conexão"
+      }
+    },
+    "mtuValue": "{{mtu, number}} B ({{data, number}} B de dados)",
+    "ms": "{{value, number}} ms",
+    "count": "{{value, number}}",
+    "longOn": "pacotes longos: ligado (251 B)",
+    "longOff": "pacotes longos: desligado (27 B)",
+    "aria": "Três eventos de conexão em uma linha do tempo, com cada pacote de rádio desenhado em escala.",
+    "event": "evento {{n, number}} · {{ms, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} ms",
+    "data": "placa → central: pacotes de notificação",
+    "acks": "central → placa: agradecimentos vazios (abaixo da linha)",
+    "shown": "{{ms, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} ms mostrado · os rádios dormem nas brechas",
+    "result_one": "<b>{{kBps, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} kB/s</b> = {{count, number}} notificação × {{data, number}} B por evento ÷ {{interval, number}} ms.",
+    "result_other": "<b>{{kBps, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} kB/s</b> = {{count, number}} notificações × {{data, number}} B por evento ÷ {{interval, number}} ms.",
+    "result_many": "<b>{{kBps, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} kB/s</b> = {{count, number}} notificações × {{data, number}} B por evento ÷ {{interval, number}} ms.",
+    "frags_one": "Cada notificação é um pacote de rádio {{count, number}} ({{ms, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} ms com confirmações).",
+    "frags_other": "Cada notificação consiste em {{count, number}} pacotes de rádio ({{ms, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} ms com confirmações).",
+    "frags_many": "Cada notificação consiste em {{count, number}} pacotes de rádio ({{ms, number(minimumFractionDigits: 2; maximumFractionDigits: 2)}} ms com confirmações).",
+    "limit": {
+      "cap": "Limitado pelos pacotes da central por evento.",
+      "time": "Limitado pelo tempo de transmissão: o evento está lotado."
+    },
+    "nothing": "<b>Nada serve:</b> aumente os pacotes por evento ou diminua o MTU."
+  },
+  "sound": {
+    "keys": "Chaves de mídia",
+    "key": {
+      "play": "reproduzir/pausar",
+      "next": "próxima faixa",
+      "down": "volume -",
+      "up": "volume +"
+    },
+    "directButton": "placa → alto-falante diretamente?",
+    "aria": "A placa envia uma chave de mídia para o telefone via Bluetooth LE; o telefone transmite áudio para o alto-falante através do Bluetooth clássico",
+    "start": "Pressione uma tecla de mídia.",
+    "sent": "A placa envia um pequeno relatório HID (uso {{usage}}) e uma liberação. O telefone faz o resto: ele muda sua própria música e segue o fluxo de áudio para o alto-falante.",
+    "direct": "O rádio do S3 fala apenas Bluetooth LE. O áudio do alto-falante usa Classic Bluetooth (BR/EDR), outra modulação e protocolo, então a placa não consegue nem ver o lado de áudio do JBL. O ESP32 original possui Classic e pode transmitir (A2DP); alto-falantes mais novos com LE Audio/Auracast precisam de Bluetooth 5.2, o S3 tem 5.0.",
+    "draw": {
+      "leOnly": "Somente LE",
+      "phone": "telefone",
+      "orMac": "ou Mac",
+      "playing": "▶ tocando",
+      "paused": "❚❚ pausado",
+      "volume": "volume {{value, number}}",
+      "speaker": "Alto-falante JBL",
+      "classic": "Áudio BT clássico",
+      "reports": "Relatórios de 2 a 8 bytes",
+      "rate": "~ 300 kbit/s, sem parar",
+      "fail": "✕ rádio diferente: pacotes LE não significam nada para um coletor A2DP"
+    }
+  },
+  "report": {
+    "layouts": "Layouts",
+    "boardLayout": "da placa <code>layout</code>",
+    "boardAria": "Layout da placa",
+    "computer": "computador configurado para",
+    "computerAria": "Layout do computador",
+    "us": "US",
+    "de": "Alemão",
+    "text": "Texto para digitar",
+    "type": "tipo",
+    "clear": "claro",
+    "aria": "Um pressionamento de tecla viajando da tabela de caracteres da placa, como um relatório de 8 bytes, para a tabela de layout do computador",
+    "mismatchUs": "A placa procura os caracteres em sua tabela {{board}}, mas o computador lê os números-chave com US: troca y e z, a pontuação vai para outro lugar. Correção: layout {{host}}.",
+    "mismatchDe": "A placa procura os caracteres em sua tabela {{board}}, mas o computador lê os números-chave em alemão: troca de y e z, a pontuação vai para outro lugar. Correção: layout {{host}}.",
+    "agree": "Ambos os lados concordam, então cada personagem sobrevive à viagem.",
+    "agreeSkipped": "Ambos os lados concordam, então cada personagem sobrevive à viagem. Ignorado (precisa de AltGr/Option): {{skipped}}",
+    "draw": {
+      "board": "a placa",
+      "report": "Relatório de 8 bytes",
+      "overLe": "por Bluetooth LE",
+      "computer": "o computador",
+      "setUs": "definido para EUA",
+      "setDe": "definido para alemão",
+      "noShift": "mod 00 = sem Shift",
+      "typed": "você digitou",
+      "shows": "o computador mostra"
+    }
+  },
+  "packet": {
+    "options": "Opções de pacote",
+    "running": "status de execução",
+    "collect": "coletar para",
+    "interval": "Intervalo de conexão",
+    "ms": "{{value, number}} ms",
+    "slow": "300 ms (lento, para ver o lote)",
+    "hear": "ouça",
+    "keyboard": "Mini teclado",
+    "keyAria": "{{name}} (tecla {{key}})",
+    "notes": {
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F",
+      "G": "G",
+      "A": "A",
+      "B": "B"
+    },
+    "aria": "Os bytes do último pacote BLE-MIDI, coloridos por função",
+    "start": "Toque uma nota.",
+    "built_one": "{{count, number}} nota em um pacote, {{real, number}} bytes.",
+    "built_other": "{{count, number}} notas em um pacote, {{real, number}} bytes.",
+    "built_many": "{{count, number}} notas em um pacote, {{real, number}} bytes.",
+    "builtSaved_one": "{{count, number}} nota em um pacote, {{real, number}} bytes: status de execução salvo {{saved, number}}.",
+    "builtSaved_other": "{{count, number}} notas em um pacote, {{real, number}} bytes: status de execução salvo {{saved, number}}.",
+    "builtSaved_many": "{{count, number}} notas em um pacote, {{real, number}} bytes: status de execução salvo {{saved, number}}.",
+    "timestamps": "Cada nota mantém seu próprio carimbo de data/hora, para que o sintetizador possa espaçá-las conforme você as toca. Uma nota desligada sai 300 ms depois da mesma forma (status 80).",
+    "empty": "Toque algumas notas: elas se reúnem em um pacote.",
+    "legend": {
+      "header": "cabeçalho: bit superior 1, depois os bits altos do clock",
+      "ts": "timestamp: bit superior 1, 7 bits inferiores do clock ms",
+      "status": "status: o que + canal (90 = nota ativada, ch 1)",
+      "note": "número da nota (60 = dó central)",
+      "vel": "velocidade (quão difícil)"
+    }
+  },
+  "latency": {
+    "group": "Intervalo e ritmo",
+    "play": "jogar",
+    "rhythm": "Ritmo",
+    "rhythms": {
+      "sixteenths": "semicolcheias em 240 bpm (62,5 ms)",
+      "trill": "um trinado rápido (40 ms)",
+      "eighths": "colcheias a 240 bpm (125 ms)"
+    },
+    "aria": "Notas tocadas, os eventos de conexão que as carregam e quando dois tipos de sintetizador as tocam",
+    "lanes": {
+      "play": "você joga",
+      "events": "eventos de rádio",
+      "arrival": "sintetizador: na chegada",
+      "timestamps": "sintetizador: carimbos de data/hora"
+    },
+    "caption": "Intervalo {{interval, number}} ms: cada nota espera de 0 a {{interval, number}} ms pelo próximo evento de rádio. Um sintetizador que toca notas na chegada move os intervalos entre elas em até {{err, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} ms (vermelho). Com os timestamps ele mantém seu tempo exato e reproduz tudo {{interval, number}} ms atrasado (verde)."
+  },
+  "decoder": {
+    "keyboardScreen": "A visualização do teclado da placa: {{text}}▌",
+    "empty": "(vazio)",
+    "mouseScreen": "A visualização do mouse da placa: cursor em {{x}}, {{y}}, pincel {{brush}}.",
+    "pressKey": "Pressione uma tecla: um relatório na descida, um na subida.",
+    "drag": "Arraste no pad: cada movimento é um relatório.",
+    "backspace": "retroceder",
+    "enter": "entrar",
+    "char": "“{{c}}”",
+    "keyUs": "chave {{code}} com mods {{mods}} → {{typed}} em um layout dos EUA",
+    "keyDe": "chave {{code}} com mods {{mods}} → {{typed}} em um layout alemão",
+    "releaseKey": "release: cada slot de chave é 00 novamente, nada digitado",
+    "media": "chave de mídia {{usage}}: {{name}}",
+    "mediaName": {
+      "up": "aumentar o volume",
+      "down": "diminuir o volume",
+      "play": "reproduzir/pausar"
+    },
+    "releaseMedia": "liberação: 00 00",
+    "mouse": "botões {{buttons}} · X {{dx}} · Y {{dy}} · roda {{wheel}}",
+    "group": "Mapa e layout do relatório",
+    "map": "Mapa do relatório",
+    "maps": {
+      "combo": "Teclado + teclas de mídia",
+      "boot": "Teclado de inicialização (especificação HID)",
+      "mouse": "Mouse de 5 botões, X/Y de 12 bits"
+    },
+    "layout": "Disposição",
+    "layoutAria": "Layout do teclado",
+    "german": "Layout alemão: a chave com código 1C agora digita z e 2D digita ß. O teclado envia os mesmos códigos.",
+    "us": "Layout dos EUA.",
+    "usOption": "EUA (QWERTY)",
+    "deOption": "Alemão (QWERTZ)",
+    "aria": "O relatório que viaja do dispositivo para a placa, seus bytes e bits, cada campo iluminado por vez",
+    "keyboard": "Teclado",
+    "keyAria": "código chave {{code}}: {{c}}",
+    "nothing": "nada",
+    "space": "Espaço (2C)",
+    "mediaKey": {
+      "down": "volume - (EA)",
+      "up": "volume + (E9)",
+      "play": "tocar (CD)"
+    },
+    "field": {
+      "padding": "preenchimento",
+      "modifier": "modificador",
+      "keys_one": "códigos de chave (slot {{count, number}})",
+      "keys_other": "códigos de chave ({{count, number}} slots)",
+      "keys_many": "códigos de chave ({{count, number}} slots)",
+      "button": "botão {{n}}",
+      "x": "X (relativo)",
+      "y": "S (relativo)",
+      "wheel": "roda",
+      "media": "chave de mídia (uso do consumidor)",
+      "other": "outro"
+    },
+    "draw": {
+      "keyboard": "teclado",
+      "mouse": "mouse",
+      "board": "placa",
+      "reportId": "ID do relatório {{id}} (de 2908, não nos bytes)",
+      "bits": "bits, o bit 0 primeiro em cada byte (brilhante = 1)",
+      "field_one": "{{name}}: {{count, number}} bit a bit {{bit}} = {{value}}",
+      "field_other": "{{name}}: {{count, number}} bits do bit {{bit}} = {{value}}",
+      "field_many": "{{name}}: {{count, number}} bits do bit {{bit}} = {{value}}"
+    }
+  },
+  "pad": {
+    "aria": "Mouse pad: arraste para mover, pressione para clicar, role até a roda ou use as teclas de seta",
+    "hint": "arraste aqui = mova · pressione = botão esquerdo · role = roda",
+    "left": "clique esquerdo",
+    "right": "clique com o botão direito",
+    "wheelUp": "roda +1",
+    "wheelDown": "roda −1"
+  },
+  "items": {
+    "title": "Itens do mapa de relatório",
+    "size": "{{bytes, number}} bytes · {{fields, number}} campos de entrada"
+  },
+  "screens": {
+    "b1": {
+      "captions": {
+        "0": "Cada dispositivo é um pontinho: quanto mais próximo do meio, mais forte é o sinal; a cor é do seu tipo (telefone azul, áudio âmbar, teclado verde-azulado, etiqueta coral). À direita, os seis mais próximos com estimativa de distância.",
+        "1": "Os dispositivos mais fortes com nome ou fabricante, tipo de endereço (rpa = um telefone escondido atrás de um endereço privado), sinal e há quanto tempo foi ouvido. O escolhido é destacado.",
+        "2": "O anúncio do dispositivo escolhido e a resposta de varredura são 31 pequenas células, uma por byte, coloridas por estrutura AD, com cada estrutura decodificada abaixo.",
+        "3": "Pacotes por segundo no último minuto (barras) e dispositivos no alcance (linha), o modo de varredura e o ciclo de trabalho e a combinação de tipos de endereços."
+      },
+      "actions": {
+        "phoneCloser": "telefone: mais perto",
+        "phoneWalkAway": "telefone: vá embora",
+        "doubleClickNext": "clique duas vezes: próximo",
+        "longPressScan": "toque longo: digitalizar"
+      }
+    },
+    "b2": {
+      "captions": {
+        "0": "O anúncio e a resposta da varredura têm 31 células cada, uma cor por estrutura AD (comprimento e tipo de bytes mais escuros), decodificados abaixo. Bytes que acabaram de mudar piscam em branco: o tempo de atividade a cada segundo, os pressionamentos em um clique duplo.",
+        "1": "O tempo, extraído das configurações: um evento por intervalo mais 0-10 ms aleatórios (os rótulos +n), cada evento um pacote nos canais 37, 38 e 39. Os anéis deixam a placa quando um evento é disparado; a inserção mostra um evento ampliado (cerca de 0,3 ms por pacote).",
+        "2": "Uma estimativa para um chip beacon de célula tipo moeda com estas configurações: para onde vai a corrente, a média, a vida útil em um CR2032 e a vida útil contra o intervalo (o ponto âmbar = agora). Esta placa consome ~ 80 mA.",
+        "3": "O registro de atividades: alterações de modo, pressionamentos, configurações recusadas."
+      },
+      "actions": {
+        "buttonDoubleClickPress": "botão: clique duas vezes (pressione)",
+        "modeNext": "modo: próximo",
+        "connectableOnOff": "conectável ligado/desligado",
+        "interval1001000": "intervalo 100/1000"
+      }
+    },
+    "b3": {
+      "captions": {
+        "0": "O serviço Bench como tabela: nome, propriedades (R leitura, W gravação, N notificação) e o valor atual. Uma operação ilumina sua linha: leitura azul-petróleo, gravação azul, notificação violeta, assinatura âmbar. Um ponto vai de ou para o telefone à direita; um sino significa inscrito.",
+        "1": "A última mensagem escrita no telefone, quebrada em linhas em 12 pt, e a cor do LED como um disco brilhante.",
+        "2": "A conexão ao vivo: quem é central, o tique-taque dos eventos de conexão (retardado 20x), intervalo, MTU, latência, tempo limite, PHY, RSSI, segurança e os contadores de tráfego.",
+        "3": "O registro de atividades, mais recente na parte inferior: < recebido do telefone, > enviado para ele, + boas notícias, ! avisos."
+      },
+      "actions": {
+        "phoneConnect": "telefone: conectar",
+        "phoneWriteLedFf5000": "telefone: escreva LED FF5000",
+        "phoneWriteMessage": "telefone: escrever mensagem",
+        "phoneSubscribeButton": "telefone: botão de inscrição",
+        "boardClick": "placa: clique"
+      }
+    },
+    "b4": {
+      "captions": {
+        "0": "A cerimônia de emparelhamento como oito fases em uma pista: preenchido = relatado por NimBLE, um anel = inferido (deve ter acontecido em uma fase posterior), pulso âmbar = esperando por você, cruz coral = onde falhou e por quê. Violeta = criptografado e vinculado.",
+        "1": "Os dispositivos vinculados por endereço de identidade e o truque da privacidade: o endereço do telefone no ar continua mudando; o IRK da ligação resolve cada um deles para o mesmo telefone.",
+        "2": "Visualização gatt do B3 mais a linha do Vault. Uma leitura recusada do Vault pisca em coral.",
+        "3": "A conexão ao vivo; a linha de segurança agora diz criptografado, + MITM, + vinculado.",
+        "4": "O log de atividades: chaves de acesso, resultados ENC_CHANGE, identidades, recusas."
+      },
+      "actions": {
+        "phoneConnect": "telefone: conectar",
+        "phoneReadVault": "telefone: leia o Vault",
+        "phoneTypeThePasskeyTapYes": "telefone: digite a senha / toque em sim",
+        "boardClickYes": "placa: clique (sim)"
+      }
+    },
+    "b5": {
+      "captions": {
+        "0": "O que o aplicativo desenha, copia cada placa na barra de status (a placa o mantém em seu próprio buffer de 320 × 128) e na parte inferior quantos comandos, gravações e bytes chegaram. DROPPED significa que a fila de 16 gravações estava cheia.",
+        "1": "Os quatro valores dos gráficos do aplicativo, como minigráficos nos últimos 12 s: temperatura, toque no GPIO 1, heap livre, link RSSI. Canto inferior direito: se o aplicativo foi inscrito e quantas notificações foram enviadas.",
+        "2": "Durante uma execução: pacotes voando para o telefone, uma barra de progresso e as esperas (os buffers da pilha estavam cheios). Depois, uma barra por execução com seus kB/s, MTU, intervalo e PHY.",
+        "3": "Serviço Bench da B3, inalterado: as linhas acendem quando o app lê, escreve ou assina. As quatro características do B5 não aparecem aqui; as outras visualizações os mostram.",
+        "4": "A conexão ao vivo: intervalo, MTU, PHY e RSSI. Observe-os mudar quando os botões Link da guia Velocidade solicitarem um intervalo mais rápido ou o 2M PHY.",
+        "5": "O registro de atividades: < do aplicativo, > para o aplicativo, + resultados como cada corrida de velocidade."
+      },
+      "actions": {
+        "appConnect": "aplicativo: conectar",
+        "appDrawAStroke": "aplicativo: desenhe um traço",
+        "appSubscribeSensors": "app: inscrever-se Sensores",
+        "touchTheWireOnGpio1": "toque no fio no GPIO 1",
+        "appSpeed50Kb": "aplicativo: velocidade 50 kB",
+        "appFast2m": "aplicativo: rápido + 2M"
+      }
+    },
+    "b6": {
+      "captions": {
+        "0": "Modo: o botão é o controle remoto. O ícone que você pressionou ondula; o ponto corre na placa → telefone → alto-falante.",
+        "1": "Modo: uma apresentação de slides. Clique = seta para a direita, duplo = seta para a esquerda, segure = b (tela preta).",
+        "2": "O que `type` está enviando: o layout, o progresso, o snippet e as luzes Caps/Num do computador enviadas de volta para nós.",
+        "3": "Os últimos relatórios como bytes: bits modificadores, números de teclas, o que cada pressionamento digita, a liberação totalmente zero.",
+        "4": "A conexão: intervalo, MTU, segurança (um link de teclado é sempre criptografado).",
+        "5": "Tudo o que aconteceu no ar."
+      },
+      "actions": {
+        "phonePairBenchB6": "telefone: parear Bench B6",
+        "buttonClick": "botão: clique",
+        "typeYes": "digite sim"
+      }
+    },
+    "b7": {
+      "captions": {
+        "0": "Cinco teclas sensíveis ao toque e um piano de duas oitavas: violeta = notas que esta placa toca, azul = notas do sintetizador.",
+        "1": "A bateria eletrônica: 4 baterias x 16 passos no canal 10, a reprodução seguindo o andamento.",
+        "2": "Um piano roll dos últimos 6 segundos, em ambas as direções, com quantas notas compartilharam um pacote.",
+        "3": "Por que as notas esperam: cada uma sai no próximo evento de conexão.",
+        "4": "Tudo o que aconteceu no ar."
+      },
+      "actions": {
+        "macConnectInAudioMidiSetup": "Mac: conecte-se na configuração de áudio MIDI",
+        "buttonClickANote": "botão: clique (uma nota)",
+        "synthPlayE4": "sintetizador: toque E4",
+        "seqOnOff": "sequência ligada/desligada"
+      }
+    },
+    "b8": {
+      "captions": {
+        "0": "Somente dispositivos conectáveis, os mais fortes primeiro. Um ícone de teclado e uma marca HID para teclados e mouses; uma chave marca os dispositivos ligados à placa. A linha destacada é a escolhida.",
+        "1": "Tabela GATT do dispositivo conectado: serviços (azul), características com R/W/N/I e os valores públicos que foram lidos (verde-azulado), descritores (cinza). Os valores HID permanecem bloqueados até serem emparelhados.",
+        "2": "Seu teclado, digitando na placa: o texto com um cursor piscando, as oito letras maiúsculas modificadoras (âmbar enquanto pressionadas), os códigos das teclas retidas, layout e protocolo.",
+        "3": "Seu mouse como um brinquedo de pintura: o botão esquerdo desenha, o direito muda de cor, o meio limpa, a roda define o pincel. A trilha mostra onde o cursor estava.",
+        "4": "Os relatórios de entrada brutos, mais novos na parte inferior: cada byte colorido por seu campo Report Map (modificadores/botões âmbar, teclas azul-petróleo, X azul, Y violeta, roda coral), decodificados abaixo.",
+        "5": "O link ao vivo do lado da central: a placa conduz, o teclado responde em cada evento de conexão. Intervalo, MTU, PHY, sinal e segurança.",
+        "6": "Tudo o que aconteceu, em ordem: o que a placa enviou (>), recebeu (<) e os resultados."
+      },
+      "actions": {
+        "keyboardPairingModeConnectHost": "teclado: modo de emparelhamento, conectar, host",
+        "typeHelloBench": "digite “Hello bench”",
+        "mediaVolumeUp": "mídia: aumentar o volume",
+        "mouseConnectDraw": "mouse: conectar + desenhar",
+        "exploreTheJbl": "explore a JBL",
+        "disconnect": "desconectar"
+      }
+    }
+  },
+  "flows": {
+    "b3": {
+      "discover": {
+        "label": "Conecte-se e descubra",
+        "lanes": [
+          [
+            "telefone",
+            "o centro"
+          ],
+          [
+            "Ágil",
+            "placa, periférico"
+          ],
+          [
+            "laço()",
+            "tela e LED"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "ADV_IND + SCAN_RSP",
+            "title": "A placa anuncia",
+            "text": "Sinalizadores e o UUID do serviço Bench de 128 bits no anúncio, o nome na resposta da varredura. O scanner do telefone mostra o Bench B3."
+          },
+          "1": {
+            "msg": "CONNECT_IND",
+            "title": "O telefone se conecta",
+            "text": "Em resposta a um anúncio, o telefone envia as configurações da conexão: um novo endereço de acesso aleatório, o padrão de salto em 37 canais de dados, o intervalo e o tempo limite. A partir de agora eles cumprem todos os intervalos."
+          },
+          "2": {
+            "msg": "onConnect",
+            "title": "A placa toma nota",
+            "text": "NimBLE chama ServerLink::onConnect em sua própria tarefa. Ele atualiza apenas o estado do link compartilhado e o log de atividades; loop() desenha os dois anéis e imprime a linha."
+          },
+          "3": {
+            "msg": "Trocar MTU 517",
+            "title": "Qual o tamanho de um pacote?",
+            "text": "Por padrão, um pacote ATT carrega 23 bytes. O telefone oferece mais, a placa atende o que aguenta (255); ambos usam o menor."
+          },
+          "4": {
+            "msg": "Ler por tipo de grupo",
+            "title": "Quais serviços existem?",
+            "text": "O telefone solicita todos os serviços primários (UUID 2800) entre os identificadores 0001 e FFFF. A placa responde com o primeiro identificador, último identificador e UUID de cada serviço."
+          },
+          "5": {
+            "msg": "Ler por tipo 2803",
+            "title": "…e quais características?",
+            "text": "Para cada serviço, as declarações de características: propriedades (um campo de bits), o identificador do valor e o UUID. 0A = leitura + gravação, 12 = leitura + notificação."
+          },
+          "6": {
+            "msg": "Encontre informações",
+            "title": "…e seus descritores",
+            "text": "Os descritores ficam logo após um valor: 2902 (o CCCD, onde você assina), 2901 (o nome que os aplicativos mostram), 2904 (formato de número: sint16, ×10^-2, °C)."
+          },
+          "7": {
+            "msg": "Escreva CCCD 01 00",
+            "title": "Inscreva-se no botão",
+            "text": "Tocar no ícone de notificação grava 0001 no CCCD do botão. NimBLE chama onSubscribe: um sino aparece na linha."
+          }
+        }
+      },
+      "write": {
+        "label": "Escreva o LED",
+        "lanes": [
+          [
+            "telefone",
+            "Conexão nRF"
+          ],
+          [
+            "Ágil",
+            "onWrite()"
+          ],
+          [
+            "laço()",
+            "carrapato() → LED"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "Solicitação de gravação",
+            "title": "Três bytes",
+            "text": "Opcode 12 (Write Request), handle 0010 (o valor do LED), depois FF 50 00. Aguarda o próximo evento de conexão: até um intervalo."
+          },
+          "1": {
+            "msg": "onWrite",
+            "title": "O retorno de chamada é executado na tarefa do NimBLE",
+            "text": "Ele verifica se há exatamente 3 bytes, copia-os no spinlock e levanta um sinalizador. Ele não toca no LED: apenas uma tarefa o aciona."
+          },
+          "2": {
+            "msg": "Escrever resposta",
+            "title": "O telefone fica OK",
+            "text": "Opcode 13. Com “escrever sem resposta” (opcode 52) não há resposta alguma: mais rápido, mas o telefone nunca sabe se chegou."
+          },
+          "3": {
+            "msg": "pegueLed()",
+            "title": "loop() acende",
+            "text": "O próximo loop() vê o sinalizador, reivindica o LED da exibição de status e grava a cor no WS2812 no GPIO 48. A linha gatt pisca em azul."
+          }
+        }
+      },
+      "notify": {
+        "label": "Notificar um clique",
+        "lanes": [
+          [
+            "telefone",
+            "inscrito"
+          ],
+          [
+            "Ágil",
+            "a pilha"
+          ],
+          [
+            "laço()",
+            "botão"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "clique",
+            "title": "Você clica",
+            "text": "A classe Button aplica debounce e relata um Click. O gancho de gesto do laboratório o entrega ao serviço Bench e, em seguida, o shell passa para a próxima visualização."
+          },
+          "1": {
+            "msg": "notificar()",
+            "title": "Defina o valor, avise",
+            "text": "Gesto 1, conte 7 (little-endian). notify() coloca-o na fila para o próximo evento de conexão; nada espera por uma resposta."
+          },
+          "2": {
+            "msg": "Lidar com notificação de valor",
+            "title": "No ar",
+            "text": "Opcode 1B, o identificador, o valor. Sem resposta: as notificações são disparadas e esquecidas. (As indicações, 1D, aguardariam uma confirmação 1E.)"
+          }
+        }
+      }
+    },
+    "b4": {
+      "passkey": {
+        "label": "Entrada de senha",
+        "lanes": [
+          [
+            "telefone",
+            "central"
+          ],
+          [
+            "placa",
+            "gerente de segurança"
+          ],
+          [
+            "você",
+            "uma pessoa"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "Ler o cofre",
+            "title": "O telefone toca o Vault",
+            "text": "Uma leitura simples do ATT do identificador do Vault. NimBLE verifica as permissões da característica (READ_ENC + READ_AUTHEN) e recusa."
+          },
+          "1": {
+            "msg": "Solicitação de emparelhamento",
+            "title": "Fase 1: o que você pode fazer?",
+            "text": "O telefone inicia o emparelhamento (SMP através do seu próprio canal L2CAP, CID 0006). Diz que tem uma tela e um teclado, quer se conectar, quer proteção MITM e conexões seguras."
+          },
+          "2": {
+            "msg": "Resposta de emparelhamento",
+            "title": "A placa responde: DisplayOnly",
+            "text": "Seus próprios recursos, conforme definidos pelo comando pair. Em ambas as respostas, cada lado procura o mesmo método na matriz acima."
+          },
+          "3": {
+            "msg": "Chave Pública",
+            "title": "Fase 2: chaves de curva elíptica",
+            "text": "Cada lado envia uma nova chave pública P-256 (64 bytes: X e Y). Cada um multiplica a chave pública do outro pela sua própria chave privada: ambos obtêm a mesma DHKey, que nunca viaja."
+          },
+          "4": {
+            "msg": "mostrar 482915",
+            "title": "A placa mostra seis dígitos",
+            "text": "onPassKeyDisplay retorna uma chave de acesso aleatória; o shell desenha sobre a visualização atual."
+          },
+          "5": {
+            "msg": "digite 482915",
+            "title": "Você os digita no telefone",
+            "text": "O relógio de 30 segundos funciona. Digitar prova que você vê as duas telas: um invasor no meio não sabe o número."
+          },
+          "6": {
+            "msg": "Confirmar + Aleatório ×20",
+            "title": "20 rodadas, uma por bit de chave de acesso",
+            "text": "A senha é de 20 bits. Para cada bit, ambos os lados se comprometem com um valor (Confirmar) e depois o revelam (Aleatório). Um dígito errado falha na sua parte, sem revelar o resto."
+          },
+          "7": {
+            "msg": "Verificação de chave DH",
+            "title": "Fim da Fase 2: prove o mesmo DHKey",
+            "text": "Cada lado envia um valor de verificação calculado (f6) do DHKey, ambos aleatórios e ambos os endereços. Somente alguém com o mesmo DHKey pode produzi-lo."
+          },
+          "8": {
+            "msg": "LL_ENC_REQ",
+            "title": "Ative a criptografia",
+            "text": "A camada de link inicia o AES-CCM com o LTK. A partir do próximo pacote, um bisbilhoteiro vê ruído. NimBLE reporta ENC_CHANGE: fase criptografada da cerimônia."
+          },
+          "9": {
+            "msg": "Informações de identidade",
+            "title": "Fase 3: chaves para lembrar",
+            "text": "Agora criptografados, ambos entregam seu IRK e endereço de identidade. O IRK permite que a placa reconheça o telefone mais tarde, qualquer que seja o endereço privado usado naquele dia."
+          },
+          "10": {
+            "msg": "vínculo salvo",
+            "title": "Vinculado e autenticado",
+            "text": "Chaves em NVS. O telefone lê o Vault novamente e o pega. Da próxima vez: criptografado imediatamente com o LTK armazenado, sem cerimônia."
+          }
+        }
+      },
+      "compare": {
+        "label": "Comparação Numérica",
+        "lanes": [
+          [
+            "telefone",
+            "central"
+          ],
+          [
+            "placa",
+            "gerente de segurança"
+          ],
+          [
+            "você",
+            "uma pessoa"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "Ler o cofre",
+            "title": "O telefone toca o Vault",
+            "text": "Uma leitura simples do ATT do identificador do Vault. NimBLE verifica as permissões da característica (READ_ENC + READ_AUTHEN) e recusa."
+          },
+          "1": {
+            "msg": "Solicitação de emparelhamento",
+            "title": "Fase 1: o que você pode fazer?",
+            "text": "O telefone inicia o emparelhamento (SMP através do seu próprio canal L2CAP, CID 0006). Diz que tem uma tela e um teclado, quer se conectar, quer proteção MITM e conexões seguras."
+          },
+          "2": {
+            "msg": "Resposta de emparelhamento",
+            "title": "A placa responde: DisplaySimNão",
+            "text": "Seus próprios recursos, conforme definidos pelo comando pair. Em ambas as respostas, cada lado procura o mesmo método na matriz acima."
+          },
+          "3": {
+            "msg": "Chave Pública",
+            "title": "Fase 2: chaves de curva elíptica",
+            "text": "Cada lado envia uma nova chave pública P-256 (64 bytes: X e Y). Cada um multiplica a chave pública do outro pela sua própria chave privada: ambos obtêm a mesma DHKey, que nunca viaja."
+          },
+          "4": {
+            "msg": "Confirmar",
+            "title": "A placa se compromete",
+            "text": "A placa envia primeiro um compromisso para seu número aleatório, para que não possa alterá-lo depois de ver o telefone."
+          },
+          "5": {
+            "msg": "Aleatório ×2",
+            "title": "Ambos revelam suas aleatoriedades",
+            "text": "Agora ambos calculam g2(PKa, PKb, Na, Nb) mod 1.000.000: seis dígitos que dependem de ambas as chaves públicas."
+          },
+          "6": {
+            "msg": "mesmo 731406?",
+            "title": "Ambas as telas mostram o número",
+            "text": "onConfirmPassKey: o TFT mostra COMPARAÇÃO NUMÉRICA. Você verifica se o telefone mostra o mesmo, toca em sim e clica no botão da placa (pressione longamente = não)."
+          },
+          "7": {
+            "msg": "Verificação de chave DH",
+            "title": "Fim da Fase 2: prove o mesmo DHKey",
+            "text": "Cada lado envia um valor de verificação calculado (f6) do DHKey, ambos aleatórios e ambos os endereços. Somente alguém com o mesmo DHKey pode produzi-lo."
+          },
+          "8": {
+            "msg": "LL_ENC_REQ",
+            "title": "Ative a criptografia",
+            "text": "A camada de link inicia o AES-CCM com o LTK. A partir do próximo pacote, um bisbilhoteiro vê ruído. NimBLE reporta ENC_CHANGE: fase criptografada da cerimônia."
+          },
+          "9": {
+            "msg": "Informações de identidade",
+            "title": "Fase 3: chaves para lembrar",
+            "text": "Agora criptografados, ambos entregam seu IRK e endereço de identidade. O IRK permite que a placa reconheça o telefone mais tarde, qualquer que seja o endereço privado usado naquele dia."
+          },
+          "10": {
+            "msg": "vínculo salvo",
+            "title": "Vinculado e autenticado",
+            "text": "Chaves em NVS. O telefone lê o Vault novamente e o pega. Da próxima vez: criptografado imediatamente com o LTK armazenado, sem cerimônia."
+          }
+        }
+      },
+      "justworks": {
+        "label": "Simplesmente funciona",
+        "lanes": [
+          [
+            "telefone",
+            "central"
+          ],
+          [
+            "placa",
+            "gerente de segurança"
+          ],
+          [
+            "você",
+            "uma pessoa"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "Ler o cofre",
+            "title": "O telefone toca o Vault",
+            "text": "Uma leitura simples do ATT do identificador do Vault. NimBLE verifica as permissões da característica (READ_ENC + READ_AUTHEN) e recusa."
+          },
+          "1": {
+            "msg": "Solicitação de emparelhamento",
+            "title": "Fase 1: o que você pode fazer?",
+            "text": "O telefone inicia o emparelhamento (SMP através do seu próprio canal L2CAP, CID 0006). Diz que tem uma tela e um teclado, quer se conectar, quer proteção MITM e conexões seguras."
+          },
+          "2": {
+            "msg": "Resposta de emparelhamento",
+            "title": "A placa responde: NoInputNoOutput",
+            "text": "Seus próprios recursos, conforme definidos pelo comando pair. Em ambas as respostas, cada lado procura o mesmo método na matriz acima."
+          },
+          "3": {
+            "msg": "Chave Pública",
+            "title": "Fase 2: chaves de curva elíptica",
+            "text": "Cada lado envia uma nova chave pública P-256 (64 bytes: X e Y). Cada um multiplica a chave pública do outro pela sua própria chave privada: ambos obtêm a mesma DHKey, que nunca viaja."
+          },
+          "4": {
+            "msg": "Confirmar + Aleatório",
+            "title": "Nenhuma pessoa envolvida",
+            "text": "A mesma troca que a comparação numérica, mas nenhuma tela mostra o número: ninguém percebe um homem no meio."
+          },
+          "5": {
+            "msg": "Verificação de chave DH",
+            "title": "Fim da Fase 2: prove o mesmo DHKey",
+            "text": "Cada lado envia um valor de verificação calculado (f6) do DHKey, ambos aleatórios e ambos os endereços. Somente alguém com o mesmo DHKey pode produzi-lo."
+          },
+          "6": {
+            "msg": "LL_ENC_REQ",
+            "title": "Ative a criptografia",
+            "text": "A camada de link inicia o AES-CCM com o LTK. A partir do próximo pacote, um bisbilhoteiro vê ruído. NimBLE reporta ENC_CHANGE: fase criptografada da cerimônia."
+          },
+          "7": {
+            "msg": "Informações de identidade",
+            "title": "Fase 3: chaves para lembrar",
+            "text": "Agora criptografados, ambos entregam seu IRK e endereço de identidade. O IRK permite que a placa reconheça o telefone mais tarde, qualquer que seja o endereço privado usado naquele dia."
+          },
+          "8": {
+            "msg": "vínculo salvo",
+            "title": "Vinculado, mas não autenticado",
+            "text": "Chaves em NVS, link criptografado, mas ninguém verificou: o nível de segurança é “criptografado, sem MITM”. O Vault ainda recusa; LED e Mensagem funcionam mesmo com o bloqueio ativado."
+          }
+        }
+      }
+    },
+    "b5": {
+      "write": {
+        "label": "Mudança de cor",
+        "lanes": [
+          [
+            "aplicativo (JS)",
+            "aplicativo ble"
+          ],
+          [
+            "navegador",
+            "Cliente GATT do Chrome"
+          ],
+          [
+            "Ágil",
+            "placa, onWrite()"
+          ],
+          [
+            "laço()",
+            "LED no GPIO 48"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "requestDevice()",
+            "title": "Peça à pessoa para escolher uma placa",
+            "text": "Uma página não pode ser digitalizada ou conectada sozinha. requestDevice() abre o seletor do navegador, filtrado para placas com o serviço Bench, nome que começa com “Bench”, ou BLE-MIDI. Somente os serviços listados aqui (mais os serviços opcionais) estarão acessíveis."
+          },
+          "1": {
+            "msg": "CONNECT_IND",
+            "title": "O navegador se conecta",
+            "text": "device.gatt.connect(): a pilha Bluetooth do sistema operacional torna-se a central. O aplicativo nunca vê pacotes de rádio, apenas objetos GATT."
+          },
+          "2": {
+            "msg": "descobrir serviços",
+            "title": "Descoberta (o mesmo que nRF Connect)",
+            "text": "getPrimaryServices() e getCharacteristics() executam a descoberta ATT do B3 nos bastidores. O aplicativo mantém um identificador por característica que conhece pelo UUID."
+          },
+          "3": {
+            "msg": "writeValueWithResponse()",
+            "title": "A roda se moveu",
+            "text": "A guia Controle transforma matiz, saturação e brilho em vermelho, verde, azul, no máximo uma vez a cada 80 ms, e enfileira uma gravação. O GATT permite uma operação por vez, de forma que cada chamada aguarde sua vez na fila do aplicativo."
+          },
+          "4": {
+            "msg": "Solicitação de gravação",
+            "title": "No ar",
+            "text": "Opcode 12, identificador 0010, três bytes. Ele sai no próximo evento de conexão: até um intervalo depois."
+          },
+          "5": {
+            "msg": "onWrite",
+            "title": "A tarefa do NimBLE exige",
+            "text": "BenchService::onWrite verifica o comprimento, copia a cor sob o spinlock e levanta um sinalizador. Ele nunca aciona o próprio LED: apenas loop() o faz."
+          },
+          "6": {
+            "msg": "Escrever resposta",
+            "title": "A promessa resolve",
+            "text": "Opcode 13 volta no próximo evento; o navegador resolve a espera do aplicativo. Uma gravação recusada a rejeitaria com o erro ATT."
+          },
+          "7": {
+            "msg": "pegueLed()",
+            "title": "loop() acende o LED",
+            "text": "O próximo quadro vê o sinalizador, reivindica o LED do status do rádio e grava o WS2812. A linha gatt pisca em azul."
+          }
+        }
+      },
+      "notify": {
+        "label": "Fluxo do sensor",
+        "lanes": [
+          [
+            "aplicativo (JS)",
+            "Guia Ao vivo"
+          ],
+          [
+            "navegador",
+            "Cliente GATT"
+          ],
+          [
+            "Ágil",
+            "placa"
+          ],
+          [
+            "laço()",
+            "tick() a cada 200 ms"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "iniciarNotificações()",
+            "title": "Inscrever-se",
+            "text": "A guia Live chama startNotifications() em Sensores. O navegador grava 01 00 em seu CCCD para nós."
+          },
+          "1": {
+            "msg": "Escreva CCCD 01 00",
+            "title": "O CCCD escreve no ar",
+            "text": "Opcode 12 para o descritor logo após o valor (handle + 1). NimBLE chama Extras::onSubscribe: a partir de agora tick() envia."
+          },
+          "2": {
+            "msg": "notificar()",
+            "title": "A cada 200ms",
+            "text": "tick() lê a temperatura do chip, touchRead(1), o heap livre e o RSSI do link, empacota 12 bytes e notifica."
+          },
+          "3": {
+            "msg": "Lidar com notificação de valor",
+            "title": "No ar, sem resposta",
+            "text": "Opcode 1B, o identificador, 12 bytes. As notificações nunca são reconhecidas no nível do GATT: cinco por segundo custam quase nada ao telefone."
+          },
+          "4": {
+            "msg": "valor característico alterado",
+            "title": "Um evento na página",
+            "text": "O navegador dispara um evento com o valor como DataView. decodeSensors() lê little-endian; o número de sequência mostra qualquer lacuna."
+          },
+          "5": {
+            "msg": "gráfico",
+            "title": "React traça o limite",
+            "text": "A amostra junta os últimos 150 (30 s) e os quatro gráficos são redesenhados. Toque no fio: o próximo pacote já carrega o salto."
+          }
+        }
+      }
+    },
+    "b8": {
+      "first": {
+        "label": "Primeiro emparelhamento",
+        "lanes": [
+          [
+            "ESP32-S3",
+            "central (esta placa)"
+          ],
+          [
+            "teclado",
+            "periférico"
+          ],
+          [
+            "você",
+            "no teclado"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "ADV_IND (cap. 37, 38, 39)",
+            "title": "O teclado anuncia",
+            "text": "No modo de emparelhamento, o teclado emite mensagens nos três canais de publicidade a cada 20-30 ms. Seu serviço HID (1812) e sua aparência (03C1 = teclado) dizem o que é: o scanner da placa marca-a como HID."
+          },
+          "1": {
+            "msg": "CONNECT_IND",
+            "title": "A placa se conecta: agora a TI define o momento",
+            "text": "150 µs após um anúncio a placa responde no mesmo canal. A partir daqui, os dois rádios passam juntos por 37 canais de dados. Como central, a placa escolheu o intervalo, a latência e o timeout."
+          },
+          "2": {
+            "msg": "MTU de troca: 255",
+            "title": "Qual o tamanho de um pacote?",
+            "text": "O pacote ATT padrão tem 23 bytes. A placa oferece 255; o teclado responde com o que pode fazer."
+          },
+          "3": {
+            "msg": "MTU 65",
+            "title": "Eles concordam com o menor",
+            "text": "65 bytes: 62 de dados por pacote. Bastante: o pressionamento de uma tecla tem 8 bytes."
+          },
+          "4": {
+            "msg": "Ler por tipo de grupo (serviços)",
+            "title": "Descoberta: o que você oferece?",
+            "text": "A placa pede cada serviço primário, depois as características de cada um e seus descritores. Ainda não é necessária criptografia: o índice é público."
+          },
+          "5": {
+            "msg": "1800 1801 180A 180F 1812",
+            "title": "Cinco serviços",
+            "text": "Acesso e atributos genéricos (cada dispositivo), informações do dispositivo, bateria e HID com seu mapa de relatório e características do relatório. A visualização de exploração mostra esta árvore. Os valores HID estão bloqueados: eles precisam de um link criptografado."
+          },
+          "6": {
+            "msg": "Solicitação de emparelhamento",
+            "title": "anfitrião: peça segurança",
+            "text": "A placa diz o que pode fazer: mostrar dígitos, mas não digitá-los. Ele quer um vínculo (lembre-se das chaves), proteção MITM e conexões seguras LE."
+          },
+          "7": {
+            "msg": "Resposta de emparelhamento",
+            "title": "O teclado só pode digitar",
+            "text": "Somente display (placa) + somente teclado (teclado) = entrada de senha: o lado com a tela mostra seis dígitos, o lado com as teclas os digita. Ambos trocam chaves públicas (ECDH P-256) em seguida."
+          },
+          "8": {
+            "msg": "mostra 482915",
+            "title": "Seis dígitos no TFT",
+            "text": "A chave de acesso em si nunca vai ao ar. A placa desenha grandemente qualquer visualização que esteja sendo exibida e espera até 30 s."
+          },
+          "9": {
+            "msg": "tipos 4 8 2 9 1 5 ⏎",
+            "title": "Você os digita no teclado",
+            "text": "O teclado não está conectado a nenhum computador que mostre o que você digita: as teclas pressionadas vão para o emparelhamento, não para um aplicativo."
+          },
+          "10": {
+            "msg": "20 rodadas de confirmação + verificação DHKey",
+            "title": "Prova, um pouco de cada vez",
+            "text": "Para cada um dos 20 bits da chave de acesso, ambos os lados trocam um compromisso e depois o valor aleatório por trás dele. Alguém que escuta não aprende nada que pudesse usar; alguém no meio precisaria da chave de acesso."
+          },
+          "11": {
+            "msg": "LL_ENC_REQ",
+            "title": "Criptografia ativada, chaves salvas",
+            "text": "A partir de agora todos os pacotes são criptografados (AES-CCM). A chave de longo prazo (LTK) e a chave de identidade do teclado (IRK) são armazenadas no NVS da placa: esse é o vínculo."
+          },
+          "12": {
+            "msg": "Ler Blob 2A4B",
+            "title": "Leia o mapa do relatório",
+            "text": "A própria descrição do teclado de seus relatórios. É mais longo que um pacote, então chega em algumas rodadas de Read Blob."
+          },
+          "13": {
+            "msg": "Mapa de relatório, 72 bytes",
+            "title": "O que cada pedaço significa",
+            "text": "Relatório 1: 8 bits modificadores, um byte de preenchimento, 6 códigos de chave. Relatório 3: uma chave de mídia de 16 bits. kit/lib/ble-kit/src/hid_report.h transforma esses bytes em campos; experimente no próximo painel."
+          },
+          "14": {
+            "msg": "Leia 2908 → 01 01",
+            "title": "Qual relatório é qual?",
+            "text": "Cada característica do Relatório possui um descritor de Referência do Relatório: ID e tipo do relatório (1 entrada, 2 saídas, 3 recursos). O ID do relatório nunca viaja dentro das notificações: este é o único lugar onde ele reside."
+          },
+          "15": {
+            "msg": "Escreva CCCD 01 00",
+            "title": "Inscrever-se",
+            "text": "Escrever 01 00 no CCCD de cada relatório de entrada (descritor 2902) significa: envie-me notificações. Feito para cada relatório de entrada."
+          },
+          "16": {
+            "msg": "pressiona h",
+            "title": "Você pressiona h",
+            "text": "O teclado verifica sua matriz de teclas, encontra a tecla na posição 0B e enfileira um relatório para o próximo evento de conexão."
+          },
+          "17": {
+            "msg": "Notificar 00 00 0B 00 00 00 00 00",
+            "title": "Um toque de tecla, 8 bytes",
+            "text": "Sem modificadores (00), um byte reservado (00) e o código de chave 0B no primeiro slot de chave. A placa compara com o relatório anterior: 0B é novo, então é um pressionamento de tecla. 0B é h tanto nos teclados dos EUA quanto dos alemães."
+          },
+          "18": {
+            "msg": "Notificar 00 00 00 00 00 00 00 00",
+            "title": "Liberar",
+            "text": "Quando você solta, outro relatório: todos os slots de chave estão vazios. Segurar uma chave não envia mais nada: a placa sabe que ainda está abaixo do último relatório."
+          }
+        }
+      },
+      "back": {
+        "label": "Voltando (ligado)",
+        "lanes": [
+          [
+            "ESP32-S3",
+            "central (esta placa)"
+          ],
+          [
+            "teclado",
+            "periférico"
+          ],
+          [
+            "você",
+            "no teclado"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "pressiona qualquer tecla",
+            "title": "Acorde",
+            "text": "Após desligar e ligar a placa, a placa verifica novamente. O teclado dorme até você pressionar uma tecla."
+          },
+          "1": {
+            "msg": "ADV_IND / ADV_DIRECT_IND",
+            "title": "O teclado chama seu host",
+            "text": "Um teclado vinculado geralmente usa publicidade direcionada: um pacote endereçado apenas à placa. O retorno de chamada de varredura da placa compara o endereço com seus vínculos no NVS."
+          },
+          "2": {
+            "msg": "CONNECT_IND",
+            "title": "Conectar",
+            "text": "O mesmo que da primeira vez: a placa define o tempo."
+          },
+          "3": {
+            "msg": "LL_ENC_REQ (LTK armazenado)",
+            "title": "Criptografe com a chave salva",
+            "text": "Sem emparelhamento, sem chave de acesso: ambos os lados ainda possuem a chave de longo prazo do vínculo. Se um lado esqueceu, isso falha com “PIN ou chave faltando”: esqueça e emparelhe novamente."
+          },
+          "4": {
+            "msg": "Mapa de Relatório + CCCD 01 00",
+            "title": "Hospede novamente",
+            "text": "A placa lê o Mapa de Relatórios novamente e assina. (Um dispositivo vinculado lembra assinaturas, mas a placa não depende disso.)"
+          },
+          "5": {
+            "msg": "Notificar…",
+            "title": "Digite",
+            "text": "A primeira tecla que você pressionou para ativá-lo geralmente é perdida; os próximos chegam."
+          }
+        }
+      },
+      "jbl": {
+        "label": "Explorando seu JBL",
+        "lanes": [
+          [
+            "ESP32-S3",
+            "central (esta placa)"
+          ],
+          [
+            "Alto-falante JBL",
+            "Lado BLE"
+          ],
+          [
+            "telefone",
+            "toca a música"
+          ]
+        ],
+        "steps": {
+          "0": {
+            "msg": "áudio (Bluetooth clássico, A2DP)",
+            "title": "A música nunca toca BLE",
+            "text": "Seu telefone transmite áudio para o alto-falante via Bluetooth clássico (BR/EDR, o perfil A2DP). O ESP32-S3 possui apenas o rádio Low Energy: ele não pode aderir a este."
+          },
+          "1": {
+            "msg": "ADV_IND",
+            "title": "Mas o alto-falante também fala BLE",
+            "text": "Muitos alto-falantes também anunciam no BLE, para seus aplicativos de telefone (configurações, atualizações de firmware, vinculação de alto-falantes)."
+          },
+          "2": {
+            "msg": "CONNECT_IND + descoberta",
+            "title": "Explorar",
+            "text": "connect <n>: a placa se conecta e lista o que oferece."
+          },
+          "3": {
+            "msg": "Leia 2A00 (nome do dispositivo)",
+            "title": "Apenas o básico público",
+            "text": "A placa lê os valores padrão que um alto-falante expõe a qualquer pessoa, e nada no atendimento do fornecedor: esse é o protocolo próprio do app JBL."
+          },
+          "4": {
+            "msg": "veredicto",
+            "title": "Por que não há serviço de áudio",
+            "text": "Não 1812, nenhum serviço de áudio padrão: apenas o serviço próprio do aplicativo. A placa diz isso na visualização de exploração e deixa como está."
+          }
+        }
+      }
+    }
+  }
+}

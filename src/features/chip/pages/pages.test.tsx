@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Each chip page through the real router, query client and content (only the network and
 // IntersectionObserver are faked; jsdom has no WebGL, so the scenes show their flat versions).
-const LOAD = { timeout: 8000 };
+const LOAD = { timeout: 20_000 };
 
 async function openApp(hash: string) {
   window.location.hash = hash;
@@ -20,7 +20,13 @@ describe("chip pages", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response(JSON.stringify({ overview: [], facts: [], entries: [] }))),
+      vi.fn(async (input: string | URL | Request) => {
+        const url = String(input instanceof Request ? input.url : input);
+        const body = url.endsWith("/firmware/index.json")
+          ? { envs: [] }
+          : { env: "none", about: "", files: [] };
+        return new Response(JSON.stringify(body));
+      }),
     );
     vi.stubGlobal(
       "IntersectionObserver",

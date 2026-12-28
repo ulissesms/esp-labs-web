@@ -1,0 +1,13 @@
+{
+  "screen": {
+    "previewSoon": "A prévia chega com este laboratório.",
+    "nextView": "botão: próxima vista",
+    "label": "Tela simulada de {{lesson}}: {{views}} vistas",
+    "withHint": "{{label}}. {{hint}}"
+  },
+  "gallery": {
+    "soon": "Chega com este laboratório.",
+    "views": "Vista da tela",
+    "example": "Exemplo da vista {{view}}"
+  }
+}

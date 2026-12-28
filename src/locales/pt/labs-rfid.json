@@ -1,0 +1,1031 @@
+{
+  "rfidSeq": {
+    "legend": {
+      "msg": "Acesso SPI ou quadro de rádio (laranja: esta etapa)",
+      "wait": "tarefa do leitor em espera (transferência IRQ ou polling)"
+    },
+    "lanes": {
+      "names": [
+        "tarefa do leitor",
+        "MFRC522",
+        "cartão"
+      ],
+      "subs": [
+        "Núcleo ESP32 0",
+        "o chip leitor",
+        "sem bateria"
+      ]
+    },
+    "flows": {
+      "wake": {
+        "label": "Despertar (WUPA → ATQA)",
+        "steps": [
+          {
+            "title": "Carregue o quadro no chip",
+            "text": "No SPI, a tarefa do leitor grava WUPA (52h) no FIFO de 64 bytes do chip e informa para enviar apenas 7 bits: um quadro curto."
+          },
+          {
+            "title": "Envie e depois ouça",
+            "text": "Um comando faz com que o chip envie o FIFO e depois mude para recebimento. A partir daqui, a tarefa do leitor aguarda: na transmissão do IRQ ou lendo o ComIrqReg repetidamente."
+          },
+          {
+            "title": "100% ASK: o campo pausa",
+            "text": "O chip modula seu próprio campo de 13,56 MHz: uma pausa de cerca de 3 µs no início (Z) ou no meio (X) de um bit, ou nenhuma (Y). O cartão é alimentado por este mesmo campo, através das pausas."
+          },
+          {
+            "msg": "acordar · esperar 86 µs",
+            "title": "O cartão acorda e espera sua vez",
+            "text": "O chip do cartão é ligado no campo, decodifica o WUPA e aguarda um tempo fixo antes de responder. Cada cartão espera exatamente o mesmo, então todos respondem no mesmo instante: é isso que torna possíveis as colisões."
+          },
+          {
+            "title": "Modulação de carga: a placa responde",
+            "text": "O cartão não pode transmitir. Ele liga e desliga uma carga em sua bobina em 847 kHz (fc/16), e a antena do leitor sente sua própria oscilação de campo. Codificado em Manchester, 2 bytes."
+          },
+          {
+            "title": "O chip diz “pronto”",
+            "text": "Os conjuntos de chips RxIRq e IdleIRq no ComIrqReg. Com o fio IRQ, o pino cai e ativa a tarefa do leitor imediatamente; sem ele, a tarefa tem sido pesquisar o ComIrqReg sobre o SPI (R6 conta o custo)."
+          },
+          {
+            "msg": "leia FIFO",
+            "title": "Colete a resposta",
+            "text": "Sem erros, 2 bytes em espera, último byte concluído. O driver entrega o ATQA à camada de protocolo."
+          }
+        ]
+      },
+      "select": {
+        "label": "Selecione (UID → SAK)",
+        "steps": [
+          {
+            "title": "Quem é você?",
+            "text": "SEL 93h = nível 1 de cascata. NVB 20h = 2 bytes enviados, sem bits extras: “diga-me todos os 32 bits do seu UID”."
+          },
+          {
+            "title": "UID + BCC",
+            "text": "O cartão envia seus 4 bytes UID e um byte de verificação, o XOR de todos os quatro. Com duas placas, é aqui que seus bits colidem (R3)."
+          },
+          {
+            "msg": "verificar CCO · CRC_A",
+            "title": "Verifique e adicione um CRC",
+            "text": "O driver verifica o BCC e, em seguida, adiciona um CRC_A de 2 bytes ao quadro SELECT (R6 compete com a unidade CRC do chip contra o ESP32 fazendo as mesmas contas)."
+          },
+          {
+            "title": "SELECIONE este",
+            "text": "NVB 70h: Seguem 7 bytes inteiros. Somente o cartão com exatamente esse UID responde; qualquer outro fica quieto."
+          },
+          {
+            "title": "SAK: que tipo de cartão",
+            "text": "08h: MIFARE Classic 1K, e o bit 2 está limpo, então o UID está completo. Se o bit 2 fosse definido, o UID continuaria no nível de cascata 2 (95h)."
+          },
+          {
+            "title": "HLTA: vá dormir",
+            "text": "Nossa enquete interrompe o cartão imediatamente. Um cartão interrompido ignora o REQA, mas é ativado no WUPA, então a próxima pesquisa (80 ms depois) o encontra novamente: é assim que a visualização do cartão sabe que ele ainda está lá."
+          }
+        ]
+      },
+      "read": {
+        "label": "Autenticar + ler bloco 4",
+        "steps": [
+          {
+            "title": "Entregue a chave do chip",
+            "text": "12 bytes no FIFO: AUTH com chave A (60h), bloco 4, a chave de 6 bytes, os últimos 4 bytes UID. Em seguida, o comando MFAuthent: o chip faz o resto sozinho."
+          },
+          {
+            "title": "Passe 1: qual setor, qual chave",
+            "text": "O chip pede ao cartão para abrir o setor do bloco 4 (setor 1) com a chave A."
+          },
+          {
+            "msg": "desafio nT",
+            "title": "Passe 2: o desafio do cartão",
+            "text": "O cartão responde com um número aleatório de 4 bytes."
+          },
+          {
+            "msg": "nR + resposta",
+            "title": "Passo 3: o leitor prova que tem a chave",
+            "text": "O chip envia seu próprio número aleatório e uma resposta ao desafio do cartão, ambos computados com a chave. A partir daqui, o Crypto1 criptografa cada quadro."
+          },
+          {
+            "msg": "resposta do cartão",
+            "title": "O cartão também prova isso",
+            "text": "A resposta do cartão mostra que ela conhece a mesma chave. O chip define MFCrypto1On em Status2Reg; o driver verifica."
+          },
+          {
+            "msg": "30 04 + CRC (criptografado)",
+            "title": "LEIA o bloco 4",
+            "text": "O FIFO contém bytes simples; o chip os criptografa na saída. O sniffer marca esses frames como “criptografados no ar”."
+          },
+          {
+            "msg": "16 bytes + CRC",
+            "title": "O bloco",
+            "text": "18 bytes voltam, descriptografados pelo chip."
+          },
+          {
+            "msg": "18 bytes → ESP32",
+            "title": "Verifique você mesmo o CRC",
+            "text": "O driver lê 18 bytes do FIFO e verifica CRC_A nos primeiros 16. Um CRC errado significa um quadro perturbado: o teste de estresse em R6 conta com que frequência."
+          }
+        ]
+      },
+      "credits": {
+        "label": "créditos usam 3",
+        "steps": [
+          {
+            "title": "Carregue o valor",
+            "text": "O cartão verifica se o bloco 8 é um bloco de valor válido (valor, valor invertido, valor, endereço ×4) e carrega-o em seu registro interno. NAK se o formato estiver quebrado."
+          },
+          {
+            "title": "Armazene-o no backup",
+            "text": "TRANSFER grava o registro no bloco 9. O backup agora contém o valor anterior à alteração."
+          },
+          {
+            "title": "Subtrair, no cartão",
+            "text": "O cartão carrega o bloco 8 e subtrai o operando do seu registrador. O bloco 8 em si ainda não mudou."
+          },
+          {
+            "title": "Confirmar",
+            "text": "Até esta TRANSFERÊNCIA, o bloco 8 ainda diz 50. O cartão grava todo o bloco de 16 bytes ou nada, então um cartão retirado no meio deixa 50 ou 47, nunca um número quebrado."
+          },
+          {
+            "msg": "leia 8 e 9",
+            "title": "Verifique o que o cartão diz agora",
+            "text": "O firmware lê ambos os blocos e os decodifica."
+          }
+        ]
+      }
+    }
+  },
+  "doorSeq": {
+    "legend": {
+      "msg": "HTTP, WebSocket ou rádio (laranja: esta etapa)",
+      "wait": "o aplicativo aguardando a placa"
+    },
+    "lanes": {
+      "names": [
+        "Aplicativo React",
+        "Servidor Vite",
+        "servidor web",
+        "tarefa do leitor",
+        "cartão"
+      ],
+      "subs": [
+        "seu navegador",
+        "no seu Mac",
+        "placa, núcleo 1",
+        "placa, núcleo 0",
+        "sua etiqueta"
+      ]
+    },
+    "flows": {
+      "tap": {
+        "label": "Uma torneira",
+        "steps": [
+          {
+            "title": "O cartão diz quem é",
+            "text": "Wake-up, anticolisão e seleção, como em R2: tudo o que o cartão contribui é o seu UID."
+          },
+          {
+            "msg": "decidir na lista",
+            "title": "A placa decide, a partir de sua própria lista",
+            "text": "Registry.tap() consulta o UID e verifica as regras em ordem (bloqueado, bloqueio, relógio, data de término, horas, usos). Nada no cartão é lido ou confiável."
+          },
+          {
+            "title": "A porta se abre",
+            "text": "O cadeado da tela se abre, o LED fica verde e uma contagem regressiva de 5 segundos é iniciada. Toques negados mostram NEGADO com o motivo por 2 s, LED vermelho."
+          },
+          {
+            "msg": "evento JSON",
+            "title": "Um evento para o log",
+            "text": "A tarefa do leitor coloca uma mensagem JSON em sua caixa de saída; loop() no outro núcleo o envia para todos os clientes WebSocket."
+          },
+          {
+            "msg": "Envio de WebSocket",
+            "title": "O aplicativo ouve imediatamente",
+            "text": "Através do proxy do Vite para o navegador: uma nova linha no log de acesso, a placa da porta fica verde. Uma mensagem de status segue a cada segundo."
+          }
+        ]
+      },
+      "block": {
+        "label": "Bloquear do aplicativo",
+        "steps": [
+          {
+            "title": "Você pressiona Bloquear",
+            "text": "O aplicativo envia apenas o que mudou. Não possui token: o navegador nunca o retém."
+          },
+          {
+            "title": "O servidor de desenvolvimento adiciona o token",
+            "text": "O proxy do Vite, no seu Mac, adiciona o cabeçalho HTTP de door-app/.env e encaminha a solicitação pelo seu Wi-Fi."
+          },
+          {
+            "msg": "verificar, atualizar, salvar",
+            "title": "A placa verifica tudo primeiro",
+            "text": "Token comparado em tempo constante, cada campo validado, então Registry.update() altera o cartão sob seu mutex e salva a lista no NVS."
+          },
+          {
+            "msg": "200 + o cartão",
+            "title": "A resposta, com o que um toque faria agora",
+            "text": "O cartão volta com seu novo estado e uma mensagem de ‘cartões’ do WebSocket atualiza cada aplicativo aberto."
+          },
+          {
+            "msg": "próximo toque",
+            "title": "O próximo toque",
+            "text": "Mesmo cartão, mesmo UID: nada mudou no cartão."
+          },
+          {
+            "msg": "bloqueado → NEGADO",
+            "title": "Vitórias bloqueadas primeiro",
+            "text": "A primeira regra depois de 'na lista?' está 'bloqueado?', então não importa o que mais o cartão é permitido: NEGADO · bloqueado, LED vermelho."
+          }
+        ]
+      },
+      "copy": {
+        "label": "Copiar um cartão",
+        "steps": [
+          {
+            "title": "Copie este cartão para outro",
+            "text": "O cartão branco está no leitor. Através do proxy, com o token; o servidor web enfileira um trabalho e responde imediatamente."
+          },
+          {
+            "title": "Leia a fonte, setor por setor",
+            "text": "Chave de fábrica A para o setor 1, depois READ os blocos 4, 5 e 6 (16 bytes cada, com CRC_A), o mesmo para o setor 2. Os trailers não são copiados: as chaves e os bits de acesso permanecem onde estão."
+          },
+          {
+            "msg": "espere por um cartão diferente",
+            "title": "A placa espera pela segundo cartão",
+            "text": "A tela mostra COPY: 2ND CARD e o LED pisca em violeta. A fonte que ainda está ali não conta; levantá-lo e colocá-lo novamente também não."
+          },
+          {
+            "title": "Você coloca a chave no chão",
+            "text": "Um UID diferente: este é o alvo."
+          },
+          {
+            "msg": "ESCREVA 4… 10, LEIA de volta",
+            "title": "Escreva cada bloco, leia de volta",
+            "text": "WRITE é duas etapas (comando → ACK, 16 bytes → ACK); então READ verifica se o cartão realmente o contém. Bloqueia apenas os bits de acesso do alvo, permitindo que a chave A escreva; um setor que não abre é ignorado."
+          },
+          {
+            "msg": "trabalho 9 ok",
+            "title": "6 de 6 blocos copiados",
+            "text": "O resultado chega ao aplicativo como um brinde e o log recebe uma linha “dados copiados aqui”. Toque no key tag agora: ele abre como Key tag, porque a porta procura seu UID, que não mudou."
+          }
+        ]
+      },
+      "enroll": {
+        "label": "Adicionar um cartão",
+        "steps": [
+          {
+            "title": "Nome e função",
+            "text": "Através do proxy, com o token. O servidor web apenas enfileira um trabalho para a tarefa do leitor (um proprietário por chip) e responde de uma vez."
+          },
+          {
+            "msg": "trabalho 7 na caixa de correio",
+            "title": "Um trabalho, não uma espera",
+            "text": "A solicitação HTTP já foi respondida; o resultado vem mais tarde no WebSocket. Os manipuladores de rede nunca devem bloquear."
+          },
+          {
+            "msg": "espere 20 s, LED azul",
+            "title": "A placa espera por um cartão que não viu",
+            "text": "A tela mostra ADICIONAR UM CARTÃO e o LED pisca em azul. Um cartão já na lista é recusado com o seu nome."
+          },
+          {
+            "title": "Você coloca a chave no chão",
+            "text": "Não está na lista: passa a ser o novo cartão. Os hóspedes começam com 5 utilizações."
+          },
+          {
+            "msg": "trabalho 7 ok + cartões",
+            "title": "O resultado chega ao app",
+            "text": "Uma mensagem de 'trabalho' com id 7 resolve a promessa de espera do aplicativo (um brinde) e uma mensagem de 'cartões' atualiza a lista."
+          }
+        ]
+      }
+    }
+  },
+  "friendsSeq": {
+    "lanes": {
+      "names": [
+        "aplicativo de amigos",
+        "Servidor Vite",
+        "servidor web",
+        "tarefa do leitor",
+        "cartão"
+      ],
+      "subs": [
+        "navegador/tablet",
+        "no seu Mac",
+        "placa, núcleo 1",
+        "placa, núcleo 0",
+        "sua etiqueta"
+      ]
+    },
+    "flows": {
+      "tap": {
+        "label": "Toque no cartão 1",
+        "steps": [
+          {
+            "title": "O cartão diz quem é",
+            "text": "Wake-up, anticolisão e seleção, como em R2. R8 não lê mais nada do cartão: nem blocos, nem chaves."
+          },
+          {
+            "msg": "quem mora aqui?",
+            "title": "A placa procura o UID",
+            "text": "friends::List::tap() encontra o cartão 1, conta a visita e salva a lista no NVS. O amigo é apenas uma string de identificação."
+          },
+          {
+            "msg": "Foxy aparece",
+            "title": "A própria tela da placa",
+            "text": "A visualização do palco faz com que Foxy saia do cartão com um overshoot, estrelas voam em suas cores e depois salta: \"Olá de novo! Foxy · cartão 1 · 5 visitas\". O LED pisca em laranja."
+          },
+          {
+            "msg": "toque em JSON",
+            "title": "Uma mensagem para cada aplicativo",
+            "text": "A tarefa do leitor o coloca em sua caixa de saída; loop() no outro núcleo o envia pelo WebSocket."
+          },
+          {
+            "msg": "Envio de WebSocket",
+            "title": "O palco 3D reproduz",
+            "text": "O aplicativo coloca Foxy no palco: uma baforada, um estouro do cartão 1, um giro duplo, estrelas douradas, o céu vira pôr do sol e sua música toca. Toque no cartão 2 agora e Bolt se junta a ela, dançando."
+          }
+        ]
+      },
+      "newcard": {
+        "label": "Um novo cartão ganha um amigo",
+        "steps": [
+          {
+            "title": "Um cartão que a placa nunca viu",
+            "text": "A mesma seleção de sempre, mas esse UID não está na lista."
+          },
+          {
+            "msg": "adicione como cartão 2, ninguém ainda",
+            "title": "Ele se adiciona",
+            "text": "Até 12 cartões. character = \"\": a tela mostra um “?” cartão: \"Novo cartão! Dê a um amigo\"."
+          },
+          {
+            "title": "O aplicativo pede um amigo",
+            "text": "A bolha diz \"Novo cartão 2! Quem mora aqui?\" e a peça do cartão 2 chama atenção."
+          },
+          {
+            "title": "Você arrasta Bolt para o cartão 2",
+            "text": "Ou toque em Bolt e depois no cartão. O navegador não possui token."
+          },
+          {
+            "title": "O servidor de desenvolvimento adiciona o token",
+            "text": "O proxy do Vite o adiciona de friends-app/.env (o mesmo token de W2 e R7)."
+          },
+          {
+            "msg": "verificar id, salvar",
+            "title": "A placa verifica o id",
+            "text": "Somente ids em caracteres.h são aceitos (GET /api/cast os lista). A lista de cartões muda sob seu mutex e vai para NVS."
+          },
+          {
+            "title": "Mostre imediatamente",
+            "text": "O aplicativo pede aa placa que mostre o cartão 2 (não conta como visita): Bolt aparece na tela e em 3D ao mesmo tempo."
+          }
+        ]
+      }
+    }
+  },
+  "controls": {
+    "back": "◀ Voltar",
+    "next": "Próximo ▶",
+    "play": "▶ Brincar",
+    "pause": "❚❚ Pausa",
+    "playback": "Reprodução",
+    "turn": "Vire",
+    "stepOf": "etapa {{step}} / {{count}}"
+  },
+  "spi": {
+    "register": "Cadastre-se",
+    "readOrWrite": "Ler ou escrever",
+    "read": "leia",
+    "write": "escreva 03h",
+    "fault": "Falha ao simular",
+    "faults": {
+      "none": "conectado corretamente",
+      "miso": "Fio MISO solto",
+      "power": "não 3,3V",
+      "ss": "Fio SDA (seleção de chip) solto"
+    },
+    "prevBit": "Parte anterior",
+    "nextBit": "Próxima parte",
+    "pause": "Pausa",
+    "play": "Jogar",
+    "playShort": "▶ Brincar",
+    "diagram": "Visualização do analisador lógico de uma transferência SPI: seleção de chip, clock, MOSI e MISO em 16 ciclos de clock.",
+    "dontCare": "não me importo",
+    "dontCareWrite": "não me importo (escrever)",
+    "byte0": "byte 0 · MOSI {{hex}}h",
+    "byte1Miso": "byte 1 · MISO {{hex}}h",
+    "byte1Mosi": "byte 1 · MOSI {{hex}}h",
+    "regs": {
+      "VersionReg": "92h = MFRC522 versão 2.0",
+      "ComIrqReg": "14h após a reinicialização: IdleIRq + LoAlertIRq",
+      "TxControlReg": "83h: ambos os drivers de antena ligados (bits 1-0)",
+      "RFCfgReg": "40h: ganho do receptor 100b = 33 dB (48h logo após um reset)"
+    },
+    "bits": {
+      "rwRead": {
+        "key": "bit 7 do byte de endereço:",
+        "text": "1 = ler. MSB primeiro; os dados mudam na transição descendente do clock e são lidos na transição ascendente (modo SPI 0)."
+      },
+      "rwWrite": {
+        "key": "bit 7 do byte de endereço:",
+        "text": "0 = escrever. MSB primeiro; os dados mudam na transição descendente do clock e são lidos na transição ascendente (modo SPI 0)."
+      },
+      "addrRead": {
+        "key": "partes 6-1:",
+        "text": "o endereço de registro {{a}}h = {{bits}}, um bit por clock. Portanto, {{name}} é lido como {{addr}}h."
+      },
+      "addrWrite": {
+        "key": "partes 6-1:",
+        "text": "o endereço de registro {{a}}h = {{bits}}, um bit por clock. Então {{name}} escreve como {{addr}}h."
+      },
+      "zero": {
+        "key": "bit 0:",
+        "text": "sempre 0. O chip possui 64 registros, 6 bits são suficientes."
+      },
+      "write": {
+        "key": "byte 1:",
+        "text": "o valor a ser escrito, {{data}}h. MISO não traz nada de útil durante uma gravação."
+      },
+      "answer": {
+        "key": "byte 1 no MISO:",
+        "text": "{{answer}}h. {{what}}. Enquanto isso, o MOSI envia 00 (ou o próximo endereço em uma rajada)."
+      },
+      "power": {
+        "key": "byte 1 no MISO:",
+        "text": "00h. Um chip sem alimentação não pode aumentar o MISO: cada registro indica 00. O firmware imprime “nada (MISO travado baixo?)”: verifique 3,3V e GND."
+      },
+      "float": {
+        "key": "byte 1 no MISO:",
+        "text": "FFh (geralmente). Ninguém dirige o MISO, então ele flutua alto: cada registro lê FF. O chip responde, mas o fio nunca chega."
+      },
+      "floatSs": {
+        "key": "byte 1 no MISO:",
+        "text": "FFh (geralmente). Ninguém dirige o MISO, então ele flutua alto: cada registro lê FF. Com o SDA solto o chip nunca é selecionado e permanece silencioso."
+      }
+    }
+  },
+  "anticoll": {
+    "steps": {
+      "identical": {
+        "title": "UIDs idênticos",
+        "text": "Dois cartões nunca compartilham um UID (esse é o objetivo). Altere um byte."
+      },
+      "wake": {
+        "title": "WUPA: ambos os cartões despertam",
+        "text": "Ambos atendem ATQA 04 00 no mesmo instante. Bits idênticos uns sobre os outros parecem um cartão, portanto ainda não há colisão."
+      },
+      "all": {
+        "title": "93 20: “todos vocês, enviem seu UID”",
+        "text": "Ambos os cartões enviam 32 bits ao mesmo tempo. Os bits 1–{{shared}} são iguais e chegam limpos. No bit {{p}} um cartão envia 0 e o outro 1: o leitor ouve as duas metades do bit, uma colisão. CollReg diz CollPos = {{p}}. Bits depois são lidos como 0 (ValuesAfterColl = 0)."
+      },
+      "pick": {
+        "title": "Escolha 1 no bit {{p}}, pergunte novamente",
+        "text": "O leitor envia os bits {{p}} que agora conhece, terminando em 1: SEL 93, NVB {{nvb}}h ({{bytes}} bytes inteiros + {{bits}} bits). O bit {{p}} é o bit {{bitIn}} do byte UID {{byte}}. O cartão {{loser}} tem 0 aí, então ele para de responder até o próximo REQA ou WUPA."
+      },
+      "rest": {
+        "title": "Apenas o cartão {{winner}} responde o resto",
+        "text": "O cartão {{winner}} envia os bits {{after}}–32 e seu BCC. Sem colisão: o leitor agora tem o UID completo {{winnerUid}} e o BCC {{bcc}} confere."
+      },
+      "select": {
+        "title": "SELECIONE {{winnerUid}} → SAK 08",
+        "text": "93 70 + UID + BCC + CRC_A. O cartão {{winner}} agora está ATIVO, pronto para autenticação e leitura. O percurso sempre leva 1 em uma colisão, e é por isso que o mesmo cartão vence todas as vezes."
+      },
+      "halt": {
+        "title": "Cartão HLTA {{winner}}, depois REQA novamente",
+        "text": "O cartão {{winner}} vai para HALT e ignora REQA. O cartão {{loser}} estava apenas esperando (READY → voltar para IDLE), então responde sozinho ao REQA."
+      },
+      "second": {
+        "title": "93 20 → cartão {{loser}} sozinho: {{loserUid}}",
+        "text": "Nenhuma colisão desta vez. SELECIONE, SAK, HLTA. O próximo REQA não obtém resposta alguma: o inventário encontrou 2 cartões. Isto é o que o comando de inventário do firmware imprime."
+      }
+    },
+    "tree": {
+      "label": "A árvore binária que o percurso segue: bits compartilhados e, em seguida, uma ramificação na primeira colisão.",
+      "shared": "bits 1–{{last}}: compartilhado ({{count}} bits)",
+      "collision": "bit {{p}}: colisão",
+      "zero": "bit = 0",
+      "one": "bit = 1, obtido primeiro",
+      "card": "cartão {{name}}",
+      "foundFirst": "cartão {{name}} ✓ encontrado primeiro",
+      "foundSecond": "cartão {{name}} ✓ encontrado em segundo lugar"
+    },
+    "uidA": "Cartão A UID",
+    "uidB": "UID do cartão B",
+    "uidAHint": "Cartão A UID, 4 bytes em hexadecimal",
+    "uidBHint": "UID do cartão B, 4 bytes em hexadecimal",
+    "random": "Par aleatório",
+    "grid": "Os bits UID de ambos os cartões e o que o leitor ouve, na ordem em que viajam.",
+    "rowCard": "cartão {{name}} {{uid}}",
+    "rowHears": "leitor ouve",
+    "rowBit": "pouco #"
+  },
+  "access": {
+    "data": {
+      "c0": "ler e escrever com a tecla A ou B; incremento, decremento (configuração de transporte)",
+      "c1": "leia, diminua com A ou B; sem gravações (um valor que só pode diminuir)",
+      "c2": "leia com A ou B; nunca mais escrevi",
+      "c3": "ler e escrever apenas com a tecla B",
+      "c4": "leia com A ou B, escreva com B",
+      "c5": "leia apenas com a tecla B; nunca escrito",
+      "c6": "leia com A ou B; escreva e incremente com B; decrementar com A ou B (bloco de valor)",
+      "c7": "nada, nunca"
+    },
+    "trailer": {
+      "c0": "a chave A escreve ambas as chaves; bits de acesso fixos; chave B legível (portanto, não pode ser uma chave)",
+      "c1": "chave A escreve chaves e bits de acesso (configuração de transporte)",
+      "c2": "nada mais pode mudar; chave B legível",
+      "c3": "chave B escreve chaves e bits de acesso",
+      "c4": "a chave B escreve as chaves; bits de acesso fixos",
+      "c5": "a chave B escreve os bits de acesso; chaves fixas",
+      "c6": "nada mais pode mudar",
+      "c7": "nada mais pode mudar"
+    },
+    "presets": {
+      "factory": "fábrica FF 07 80",
+      "values": "blocos de valor",
+      "readOnly": "somente leitura, para sempre"
+    },
+    "typeBytes": "ou digite os bytes 6–8",
+    "colBlock": "Bloquear",
+    "colAllows": "O que permite",
+    "rowTrailer": "reboque",
+    "rowBlock": "bloco {{n}}",
+    "theTrailer": "o trailer",
+    "bitOf": "C{{n}} de {{block}}",
+    "invertedBitOf": "C{{n}} invertido de {{block}}",
+    "byte": "byte {{n}}",
+    "byteNote": "{{bits}} · cada metade: blocos 3 2 1 0",
+    "inconsistent": "<b>Inconsistente:</b> as cópias invertidas não coincidem. Um cartão recusa tal trailer ou bloqueia o setor.",
+    "locked": "<b>Nunca escreva isso em um cartão.</b> Com a configuração de trailer {{bits}} nenhuma tecla pode alterar as chaves deste setor novamente. O firmware do laboratório nunca grava trailers."
+  },
+  "value": {
+    "value": "Valor",
+    "address": "Byte de endereço",
+    "add": "adicione 10",
+    "use": "usar 3",
+    "block": "Os 16 bytes de um bloco de valor MIFARE: {{bytes}}",
+    "legend": {
+      "value": "valor, little-endian (bytes 0–3 e 8–11)",
+      "inverted": "valor invertido (4–7)",
+      "address": "endereço",
+      "addressInverted": "endereço invertido"
+    },
+    "refused": "Créditos insuficientes: o firmware verifica o saldo antes de solicitar o decréscimo do cartão.",
+    "explain": "{{value}} = {{bytes}} (o byte mais baixo primeiro). Armazenado três vezes, uma vez invertido: o cartão recusa INCREMENT, DECREMENT e RESTORE num bloco onde as cópias discordam. O byte do endereço é gratuito para você (colocamos o número do bloco nele)."
+  },
+  "field3d": {
+    "stage": "Visualização 3D: a placa RC522 com sua bobina de antena, as linhas do campo magnético ao seu redor e um cartão colocado acima dela. Arraste para virar.",
+    "fallback": "O gráfico e os controles abaixo ainda funcionam.",
+    "height": "Altura do cartão acima da antena",
+    "gain": "Ganho do receptor (RFCfgReg)",
+    "send": "▶ Enviar WUPA",
+    "slice": "Uma fatia",
+    "powered": "alimentado por cartão",
+    "unpowered": "cartão não tem poder",
+    "nothingToHear": "leitor ouve: nada para ouvir",
+    "heard": "leitor ouve",
+    "unheard": "leitor não consegue ouvir",
+    "range": "faixa em {{db}} dB: cerca de {{mm}} mm",
+    "air": "O que está no ar agora",
+    "symbols": {
+      "start": "começar",
+      "bit": "bit {{bit}} = {{value}}",
+      "end0": "fim 0",
+      "end": "fim"
+    },
+    "labels": {
+      "coil": "bobina de antena · 13,56 MHz",
+      "chip": "MFRC522",
+      "pins": "8 pinos → ESP32",
+      "cardCoil": "bobina de cartão: potência + antena",
+      "cardChip": "chip de cartão (sem bateria)"
+    },
+    "captions": {
+      "field": {
+        "title": "O campo",
+        "text": "A antena é uma bobina plana na placa. A sua corrente inverte-se 13,56 milhões de vezes por segundo, assim como o campo magnético à sua volta: as linhas saem do centro da bobina, fazem uma curva e voltam. Aqui ele inverte a cada 2 segundos."
+      },
+      "send": {
+        "title": "O leitor envia WUPA",
+        "text": "100% ASK: para cada bit o chip desliga seu campo por cerca de 3 µs, no início (Z) ou no meio (X) do bit, ou não (Y). 7 bits mais início e fim levam cerca de 85 µs; aqui um terço de segundo cada. O cartão mantém seu poder através das lacunas."
+      },
+      "wake": {
+        "title": "O cartão acorda e espera",
+        "text": "Seu chip foi ligado em campo e decodificou o WUPA. Cada cartão espera exatamente o mesmo tempo (cerca de 86 µs) antes de responder, portanto todos os cartões no campo respondem ao mesmo tempo."
+      },
+      "dark": {
+        "title": "O cartão permanece escuro",
+        "text": "Nesta altura o campo é muito fraco para rodar o chip do cartão. Mais ganho não ajuda aqui: o ganho torna o leitor um ouvinte melhor, não envia mais poder."
+      },
+      "answer": {
+        "title": "O cartão responde: ATQA 04 00",
+        "text": "O cartão não pode transmitir. Ele comuta uma pequena carga em sua bobina 847.000 vezes por segundo (fc/16); a antena do leitor sente sua própria oscilação de campo e decodifica 2 bytes. O chip aumenta o RxIRq, o fio do IRQ cai, a tarefa do leitor é ativada."
+      },
+      "quiet": {
+        "title": "O cartão responde... muito silenciosamente",
+        "text": "O cartão está ligado e respondendo, mas com esse ganho o leitor não consegue diferenciar as pequenas alterações de carga devido ao ruído. Aumente o ganho ou aproxime a placa."
+      }
+    },
+    "chart": {
+      "label": "Intensidade do campo no cartão em relação à altura, em uma escala logarítmica, com o nível que o cartão precisa para acordar e o nível que o leitor precisa para ouvir sua resposta.",
+      "x": "altura do cartão acima da antena (mm)",
+      "y": "campo",
+      "wakes": "cartão acorda acima disso",
+      "hears": "o leitor ouve acima disso ({{db}} dB)",
+      "works": "funciona: 0–{{mm}} mm",
+      "nothing": "nada funciona"
+    }
+  },
+  "memory3d": {
+    "legend": {
+      "keyA": "chave A (lê-se como 00)",
+      "access": "bits de acesso",
+      "user": "byte do usuário",
+      "keyB": "chave B · valor",
+      "uid": "UID + BCC",
+      "text": "seu texto"
+    },
+    "kinds": {
+      "maker": "criador",
+      "empty": "vazio",
+      "data": "dados",
+      "value": "valor",
+      "trailer": "reboque"
+    },
+    "captions": {
+      "auth": {
+        "title": "Autenticação de 3 passagens",
+        "text": "O chip solicita ao cartão o setor {{sector}} com chave A; o cartão envia um desafio aleatório, o chip responde com o seu próprio e ambos provam que conhecem a chave sem nunca enviá-la. De agora em diante, o Crypto1 criptografa todos os quadros."
+      },
+      "open": {
+        "title": "Setor {{sector}}, aberto",
+        "text": "Autenticado com chave A (chave de fábrica FF FF FF FF FF FF). Os blocos {{first}}–{{last}} podem ser lidos. A chave A é lida como 00: o cartão nunca a revela. Os bytes 6–8 do trailer são os bits de acesso; o byte 9 é gratuito."
+      },
+      "locked": {
+        "title": "Setor {{sector}}, bloqueado",
+        "text": "Os blocos {{first}}–{{last}} permanecem ilegíveis até que o leitor prove que conhece a chave deste setor: pressione Autenticar."
+      }
+    },
+    "labels": {
+      "maker": "setor 0 · bloco 0 = criador",
+      "trailer": "trailer: chaves + bits de acesso",
+      "last": "setor 15"
+    },
+    "stage": "Vista 3D: os 16 setores do cartão como armários de 4 blocos cada, sendo o bloco superior de cada um o trailer do setor com fechadura. Clique em um setor para abri-lo.",
+    "fallback": "A tabela de bytes abaixo ainda funciona.",
+    "after": "Depois do R5",
+    "sector": "Setor",
+    "sectorN": "setor {{n}}",
+    "authenticate": "🔑 Autenticar este setor",
+    "byte": "byte {{n}}",
+    "lockedNote": "Bloqueado: cada setor tem suas próprias chaves, portanto abrir o setor 1 não abre o setor 2."
+  },
+  "edge": {
+    "experiments": {
+      "spi": {
+        "label": "Relógio SPI",
+        "unit": "% bytes errados",
+        "xTitle": "Relógio SPI (MHz)",
+        "what": "64 bytes aleatórios no FIFO do chip e vice-versa, 20 vezes em cada velocidade de clock, mais VersionReg lido duas vezes.",
+        "look": "O MFRC522 é classificado para 10 Mbit/s. Depois disso, seus jumpers decidem: os longos ou soltos arredondam as bordas do clock, e o MISO (a saída fraca do chip) geralmente falha primeiro. No padrão de 4 MHz, você deseja exatamente 0.",
+        "markText": "folha de dados máximo"
+      },
+      "gain": {
+        "label": "Ganho vs distância",
+        "unit": "% encontrada",
+        "xTitle": "ganho do receptor (dB)",
+        "what": "30 tentativas de ativação + seleção em cada ganho do receptor, com o cartão mantido imóvel em uma altura.",
+        "look": "O ganho torna o leitor um ouvinte melhor; não dá mais poder ao cartão. Fechar cada ganho funciona. Mais longe, os ganhos baixos falham primeiro, até que mesmo 48 dB não possam ajudar porque a placa não tem mais energia (a visualização 3D do R2 mostra o porquê).",
+        "markText": "padrão"
+      },
+      "timeout": {
+        "label": "Tempo de resposta do cartão",
+        "unit": "% WUPA respondida",
+        "xTitle": "temporizador de chip (µs, a menos que esteja marcado como ms)",
+        "what": "O cronômetro do chip decide quanto tempo esperar por uma resposta após nosso frame. O teste diminui passo a passo e conta as respostas do WUPA, 20 tentativas cada.",
+        "look": "A ISO 14443 diz que um cartão responde cerca de 86 µs após o último bit do leitor, e o temporizador conta em tiques de 25 µs: espere que as respostas parem entre 100 e 75 µs. O padrão de 25 ms é 250 vezes mais longo do que o necessário para uma placa; é o que custa uma votação vazia.",
+        "betweenText": "ISO: ~86 µs"
+      },
+      "timing": {
+        "label": "Tempo por etapa",
+        "unit": "μs, média",
+        "xTitle": "etapa do protocolo",
+        "what": "40 ciclos completos de WUPA, o quadro SELECT final, autenticação e uma leitura de bloco, cada um cronometrado do início ao fim do comando.",
+        "look": "O contorno tracejado é tempo de transmissão puro a 106 kbit/s; tudo acima é tráfego SPI e trabalho do próprio ESP32. A autenticação consiste em três trocas dentro do chip, então espere que seja a mais lenta.",
+        "ghostText": "tempo no ar sozinho"
+      },
+      "irq": {
+        "label": "Pesquisa vs IRQ",
+        "unit": "Acessos SPI por WUPA",
+        "xTitle": "como a tarefa do leitor espera",
+        "what": "30 WUPAs durante a pesquisa do ComIrqReg por SPI e, em seguida, 30 dormindo até que o fio IRQ seja acionado, contando os acessos SPI por comando.",
+        "look": "Com um cartão presente ambos terminam rapidamente, mas o polling mantém o barramento ocupado enquanto espera. Execute-o novamente sem cartão: todo WUPA agora aguarda o cronômetro de 25 ms e a contagem de polling aumenta enquanto o IRQ permanece o mesmo."
+      },
+      "crc": {
+        "label": "CRC: chip vs CPU",
+        "unit": "μs por quadro",
+        "xTitle": "quem calcula CRC_A",
+        "what": "300 quadros aleatórios: CRC_A do coprocessador do chip (os bytes passam pelo SPI e voltam) e do ESP32 (as mesmas cinco linhas de rfid_format.h).",
+        "look": "Ambos devem concordar em cada quadro: 0 incompatibilidades. O coprocessador em si é rápido, mas a viagem de ida e volta do SPI custa muito mais do que o ESP32 fazendo as contas: aqui o descarregamento perde."
+      },
+      "stress": {
+        "label": "Corrida de estresse",
+        "unit": "ciclos",
+        "xTitle": "resultado de cada ativação → seleção → autenticação → ciclo de leitura",
+        "what": "Centenas de ciclos completos seguidos: ativar, selecionar, autenticar, ler o bloco 4, parar. Cada resultado contado.",
+        "look": "Mantido parado e próximo, espere 99% ou melhor. Levante ou incline o cartão lentamente enquanto ele é executado: as falhas começam como “ausentes” (sem resposta), depois os erros de CRC e de protocolo aparecem bem no limite do alcance."
+      }
+    },
+    "tabs": "Experimentar",
+    "solid_one": "Sólido: sua linha {{count}}. Contorno fino ao lado de cada barra: o exemplo.",
+    "solid_other": "Sólido: suas linhas {{count}}. Contorno fino ao lado de cada barra: o exemplo.",
+    "solid_many": "Sólido: suas linhas {{count}}. Contorno fino ao lado de cada barra: o exemplo.",
+    "noRows": "Nenhuma linha reconhecida: cole as linhas abaixo do cabeçalho da tabela.",
+    "example": "Números de exemplo (um RC522 típico em jumpers de 15 cm), não sua placa. Cole sua tabela abaixo para substituí-los.",
+    "paste": "Cole a tabela do monitor serial (os carimbos de data e hora podem permanecer):",
+    "placeholder": "por exemplo   1 0,0% 0/20",
+    "chart": {
+      "label": "{{name}}: {{unit}} por {{x}}. {{values}}",
+      "bar": "{{name}}: {{value}} {{unit}}",
+      "barWithExample": "{{name}}: {{value}} {{unit}} (exemplo {{example}})",
+      "dashed": "tracejado: {{text}}"
+    }
+  },
+  "screens": {
+    "chip": {
+      "when": "A primeira visualização a ser verificada após a fiação (R1). Clique duas vezes para executar o autoteste.",
+      "parts": [
+        "O chip. Seu centro brilha em verde-azulado enquanto o chip responde; ele não pode brilhar se VersionReg indicar 00h ou FFh.",
+        "VersionReg: 92h = MFRC522 v2.0, 91h = v1.0, outros valores = um clone. 00h ou FFh significa que nada foi respondido: verifique a fiação.",
+        "Autoteste: “não execute” até digitar selftest (ou clicar duas vezes). Em seguida, “aprovado” (chip NXP, corresponde à folha de dados), “consistente” (clone, duas execuções concordam), “não suportado” (um clone sem ele) ou “FALHA”.",
+        "Relógio SPI: 4 MHz por padrão. Fica âmbar acima da classificação de 10 MHz do chip (spi <MHz>).",
+        "Como a tarefa do leitor espera pelo chip: “IRQ wire”, ou “polling” se o IRQ não estiver conectado (o firmware muda sozinho e diz isso).",
+        "Ganho do receptor, 18 a 48 dB (ganho <0-7>); 33dB por padrão.",
+        "Contadores de barramento: acessos e comandos SPI. Eles continuam subindo, cerca de 12 pesquisas por segundo: a tarefa do leitor está viva.",
+        "Ponto do cartão: verde-azulado com um anel enquanto um cartão está no campo. O mesmo em todas as visualizações.",
+        "Rodapé, à esquerda: o que um clique duplo faz nesta visualização.",
+        "Rodapé, à direita: o último resultado. Azul-petróleo = bom, coral = um problema, âmbar com uma linha crescente = ocupado."
+      ]
+    },
+    "card": {
+      "when": "A visualização em que a placa começa. Mostra o cartão no campo agora. Clique duas vezes para executar o inventário.",
+      "parts": [
+        "A antena e seu campo: sempre em animação, cartão ou não.",
+        "Um cartão aparece aqui quando alguém está em campo; o pequeno quadrado é o seu chip.",
+        "O UID: o número de série do cartão, tal como o lê o anticolisão.",
+        "O tipo de cartão, decodificado de SAK.",
+        "ATQA (00 04) e SAK (08): as respostas do cartão para despertar e selecionar. Tamanho do UID: 4, 7 ou 10 bytes.",
+        "Taxa de leitura: quantas das últimas 20 pesquisas encontraram o cartão. 100% = sólido; âmbar ou coral = limite do alcance.",
+        "Somente com dois cartões no leitor: o bit onde seus UIDs diferem primeiro (R3)."
+      ]
+    },
+    "trace": {
+      "when": "O sniffer: os frames do último despertar ou comando do cartão. Clique duas vezes para ativar ou desativar.",
+      "parts": [
+        "Tempo em ms desde o primeiro quadro desta troca.",
+        "> leitor para cartão (âmbar), < cartão para leitor (azul-petróleo).",
+        "Os bytes no ar. Os bytes cinza foram criptografados no ar (após autenticação); você vê o texto simples.",
+        "Qual é o quadro: WUPA, ATQA, ANTICOLL, SELECT, SAK, HLTA, READ…"
+      ]
+    },
+    "memory": {
+      "when": "O último despejo, bloco por bloco. Clique duas vezes para executar o dump (mantenha o cartão imóvel).",
+      "parts": [
+        "Uma coluna por setor, 0 a 15.",
+        "Bloco 0 (âmbar): o bloco do fabricante com o UID. Somente leitura.",
+        "Blocos de dados: escuro = todos zeros, verde = algo escrito, azul = um bloco de valor (créditos).",
+        "A linha inferior: trailer de cada setor (chaves + bits de acesso), coral. O laboratório nunca escreve isso.",
+        "De qual cartão é esse despejo."
+      ]
+    },
+    "credits": {
+      "when": "O contador de crédito nos blocos 8 e 9 (R5). Clicar duas vezes adiciona 1 crédito.",
+      "parts": [
+        "Uma moeda a cada 10 créditos (até 8).",
+        "O valor no bloco 8, conforme o cartão o calculou.",
+        "O backup no bloco 9: o valor antes da última alteração."
+      ]
+    },
+    "edge": {
+      "when": "O último experimento do edge-lab como um gráfico de barras (R6). Clique duas vezes para executar o próximo experimento.",
+      "parts": [
+        "Qual experimento.",
+        "Uma barra por configuração testada, tudo em uma escala; o valor está escrito acima de cada barra.",
+        "Uma barra contornada marca a referência: o limite da folha de dados ou o padrão.",
+        "A conclusão em uma linha, também impressa no monitor com a tabela completa."
+      ]
+    }
+  },
+  "views": {
+    "chip": "chip",
+    "card": "cartão",
+    "trace": "rastrear",
+    "memory": "memória",
+    "credits": "créditos",
+    "edge": "borda",
+    "cards": "cartões",
+    "stage": "palco",
+    "door": "porta",
+    "log": "registro"
+  },
+  "screen": {
+    "tabs": "Visualização de tela",
+    "tab": "{{n}} · {{view}}",
+    "example": "Exemplo da visualização {{view}}. A lista abaixo explica cada parte numerada."
+  },
+  "preview": {
+    "field": {
+      "card": "coloque o cartão",
+      "tag": "coloque a etiqueta",
+      "both": "ambos",
+      "none": "remover"
+    },
+    "button": "Botão: clique na próxima visualização, clique duas vezes na ação desta visualização, segure para pausar a pesquisa",
+    "views": "Visualizações",
+    "status": "{{view}} visualizar · votação",
+    "statusPaused": "{{view}} visualizar · pausado",
+    "cards": "Cartões no leitor",
+    "screen": "Tela da placa simulada: visualização {{view}}",
+    "example": "Dados de exemplo: os UIDs, horários e números são compostos. Sua placa imprime o seu próprio.",
+    "quick": "Comandos rápidos"
+  },
+  "friends": {
+    "cast": {
+      "fox": {
+        "what": "uma raposinha rápida",
+        "move": "gira duas vezes em um salto",
+        "fx": "estrelas douradas",
+        "sky": "pôr do sol"
+      },
+      "robot": {
+        "what": "um robô dançante",
+        "move": "danças, braços balançando",
+        "fx": "faíscas",
+        "sky": "azul-petróleo profundo"
+      },
+      "dragon": {
+        "what": "um pequeno dragão",
+        "move": "voa um loop",
+        "fx": "fogo",
+        "sky": "vulcão laranja"
+      },
+      "penguin": {
+        "what": "um pinguim deslizante",
+        "move": "barriga deslizando em círculo",
+        "fx": "neve",
+        "sky": "inverno azul"
+      },
+      "alien": {
+        "what": "um alienígena amigável",
+        "move": "sobe e gira",
+        "fx": "anéis",
+        "sky": "espaço roxo"
+      },
+      "cat": {
+        "what": "um gato fofinho",
+        "move": "manobra feliz",
+        "fx": "corações",
+        "sky": "rosa doce"
+      },
+      "frog": {
+        "what": "um sapo saltitante",
+        "move": "salta alto com um salto",
+        "fx": "bolhas",
+        "sky": "lagoa"
+      },
+      "unicorn": {
+        "what": "um unicórnio mágico",
+        "move": "galopa de um lado para o outro",
+        "fx": "estrelas do arco-íris",
+        "sky": "pastel"
+      }
+    },
+    "chosen": "<b>{{name}}</b>, id <code>{{id}}</code> (a única coisa que a placa armazena para o cartão). No aplicativo: <b>{{move}}</b>, {{fx}}, um céu {{sky}} e sua própria melodia. Entregue-o ao cartão 1 com serial <code>give 1 {{id}}</code> ou arraste-o no aplicativo.",
+    "pick": "Aperte um amigo: ele pula e você vê o que ele faz na tela da placa e no app 3D.",
+    "taps": "Torneiras",
+    "tapWhite": "toque: cartão branco",
+    "tapTag": "toque em: Etiqueta-chave",
+    "tapNew": "toque: um novo cartão",
+    "app": "O aplicativo e o botão",
+    "move": "app: mova <friend/> para o cartão <card/>",
+    "whichFriend": "Qual amigo",
+    "whichCard": "Qual cartão",
+    "moveIn": "mudar-se",
+    "nextView": "botão: próxima visualização",
+    "screen": "Tela de amigos simulados: visualização {{view}}",
+    "example": "Dados de exemplo. A placa desenha as mesmas formas (caracteres.h); o aplicativo os mostra em 3D."
+  },
+  "door": {
+    "taps": "Torneiras",
+    "tap": {
+      "white": "toque: Cartão branco (morador)",
+      "tag": "toque em: Key tag (convidado)",
+      "stranger": "toque: um cartão que não está na lista"
+    },
+    "app": "O aplicativo e o botão",
+    "block": "app: bloquear cartão branco",
+    "lockdown": "aplicativo: bloqueio",
+    "open": "aplicativo: aberto por 5 s",
+    "copy": "app: copiar cartão branco → etiqueta-chave",
+    "nextView": "botão: próxima visualização",
+    "screen": "Tela de porta simulada: visualização {{view}}",
+    "example": "Dados de exemplo. No laboratório, o aplicativo executa as ações ‘app:’ e suas mãos dão os toques."
+  },
+  "doorRules": {
+    "tappedAt": "tocado em",
+    "front": "porta da frente",
+    "adminRoom": "sala de administração",
+    "listed": "na lista",
+    "role": "papel",
+    "roles": {
+      "resident": "morador",
+      "guest": "convidado",
+      "maintenance": "manutenção",
+      "admin": "administrador"
+    },
+    "blocked": "bloqueado",
+    "endDate": "data de término",
+    "until": {
+      "none": "nenhum",
+      "future": "semana que vem",
+      "past": "ontem"
+    },
+    "hoursFrom": "horário de",
+    "to": "para",
+    "uses": "usos",
+    "unlimited": "ilimitado",
+    "usesLeft_one": "{{count}} restante",
+    "usesLeft_other": "{{count}} restantes",
+    "usesLeft_many": "{{count}} restantes",
+    "lockdown": "bloqueio",
+    "synced": "placa tem tempo de internet",
+    "timeNow": "hora agora",
+    "rules": {
+      "unknown": {
+        "name": "Na lista?",
+        "says": "cartão desconhecido"
+      },
+      "blocked": {
+        "name": "Bloqueado?",
+        "says": "bloqueado"
+      },
+      "admin": {
+        "name": "Sala de administração: um cartão de administração?",
+        "says": "apenas administradores"
+      },
+      "lockdown": {
+        "name": "Lockdown (manutenção e administração ainda abertas)",
+        "says": "bloqueio"
+      },
+      "clock": {
+        "name": "Precisa de um relógio e tem um?",
+        "says": "ainda não há relógio"
+      },
+      "expired": {
+        "name": "Antes da data de término?",
+        "says": "expirou"
+      },
+      "hours": {
+        "name": "Dentro do seu horário?",
+        "says": "fora do horário"
+      },
+      "uses": {
+        "name": "Restam usos?",
+        "says": "não há mais usos"
+      }
+    },
+    "trail": {
+      "skip": "não verificado",
+      "pass": "sim",
+      "stop": "não → {{says}}"
+    },
+    "allPassed": "Todos passaram",
+    "openNote": "ABERTA (o uso de um convidado diminui em um)",
+    "denied": "<now>NEGADO · {{says}}</now> a primeira regra que disser não vence; as demais não são verificadas.",
+    "granted": "<now>ABERTA</now> todas as regras aprovadas."
+  },
+  "copy": {
+    "zeros": "zeros",
+    "value": "valor {{n}}",
+    "keys": "chaves",
+    "closed": "não abre",
+    "quoted": "“{{text}}”",
+    "cell": "bloco {{n}}: {{text}}",
+    "rest": "setores 3-15: não tocados",
+    "save": "Salvar cartão branco",
+    "copy": "Copiar cartão branco → Chaveiro",
+    "again": "Começar de novo",
+    "otherKey": "O setor 2 da tag-chave tem outra chave",
+    "legend": {
+      "uid": "bloco 0: UID + dados do fabricante, nunca gravados",
+      "lab": "blocos de laboratório: salvos e copiados",
+      "trailer": "trailer: chaves + bits de acesso, nunca escritos",
+      "sector0": "dados do setor 0: fora da área do laboratório"
+    },
+    "read": "Leia primeiro o cartão branco: 6 de 6 blocos.",
+    "saved": "<now>6 de 6 salvos</now>Snapshot “Cartão branco” na placa (NVS). Os blocos 0 e os trailers não fazem parte dele.",
+    "copied": "{{done}} de 6 copiados",
+    "skipped": "O setor 2 não abriu com a chave de fábrica, então os blocos 8-10 foram ignorados: a placa nunca força um setor.",
+    "allCopied": "Todos os blocos gravados e lidos de volta.",
+    "uidStays": "UID ainda <b>{{uid}}</b>: um toque com o chaveiro é procurado como <b>Chaveiro</b>, não como Cartão branco. A porta decide pelo UID, e o UID não mudou."
+  }
+}

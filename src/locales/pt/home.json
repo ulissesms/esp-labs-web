@@ -1,0 +1,113 @@
+{
+  "hero": {
+    "kicker": "ESP32-S3 · N16R8 · guia de bancada",
+    "title": "ESP32 <part>Labs</part>",
+    "motto": {
+      "wire": "Ligue",
+      "flash": "Grave",
+      "watch": "Observe",
+      "read": "Leia o código"
+    }
+  },
+  "hud": {
+    "title": "Laboratórios funcionando",
+    "strip": "Todos os laboratórios, por tema",
+    "works": "na placa",
+    "done": "feito por você",
+    "built": "pronto para testar"
+  },
+  "continue": {
+    "resumed": "Continue de onde parou",
+    "start": "Comece por aqui",
+    "continue": "Continuar o laboratório",
+    "open": "Abrir o laboratório",
+    "code": "Ler o código"
+  },
+  "kit": {
+    "title": "O que você tem na bancada?",
+    "intro": "Marque os componentes que você tem, ou procure por eles: os laboratórios que dá para montar acendem, e os que faltam só um componente mostram o que adicionar.",
+    "basics": "Todo laboratório: a placa e um cabo USB-C de dados",
+    "search": {
+      "label": "Buscar componentes",
+      "placeholder": "Busque um componente: tela, RC522, microfone…",
+      "none": "Nenhum componente corresponde a “{{query}}”."
+    },
+    "all": "Tenho todos",
+    "clear": "Limpar",
+    "parts": "Componentes que você pode ter",
+    "usedIn_one": "usado em {{count}} laboratório",
+    "usedIn_many": "usado em {{count}} laboratórios",
+    "usedIn_other": "usado em {{count}} laboratórios",
+    "readout": "<b>{{ready}}</b><small>/{{total}}</small><span>laboratórios que você pode montar agora</span>",
+    "ready_one": "Pronto para montar: {{count}} laboratório",
+    "ready_many": "Pronto para montar: {{count}} laboratórios",
+    "ready_other": "Pronto para montar: {{count}} laboratórios",
+    "near_one": "Falta um componente: {{count}} laboratório",
+    "near_many": "Falta um componente: {{count}} laboratórios",
+    "near_other": "Falta um componente: {{count}} laboratórios",
+    "fewer": "Mostrar menos",
+    "add": "adicionar {{part}}",
+    "far_one": "Mais {{count}} laboratório precisa de dois componentes ou mais.",
+    "far_many": "Mais {{count}} laboratórios precisam de dois componentes ou mais.",
+    "far_other": "Mais {{count}} laboratórios precisam de dois componentes ou mais.",
+    "items": {
+      "led": "LED + resistor de 220–330 Ω",
+      "tft": "Tela ST7789 de 1,9″",
+      "button": "Botão de pressão",
+      "rc522": "Leitor de cartões RC522",
+      "tags": "Cartão MIFARE e chaveiro",
+      "wifi": "Rede Wi-Fi de 2,4 GHz",
+      "phone": "Smartphone (Bluetooth)",
+      "ky037": "Microfone analógico KY-037",
+      "inmp441": "Microfone I²S INMP441",
+      "amp": "Amplificador MAX98357A + alto-falante",
+      "keyboard": "Teclado ou mouse Bluetooth"
+    }
+  },
+  "board": {
+    "title": "Conheça a placa",
+    "intro": "Seis partes que você vai usar laboratório após laboratório. Arraste a placa para girá-la; escolha uma parte para destacá-la e ver quais laboratórios a usam.",
+    "model": "Modelo 3D da ESP32-S3 DevKitC-1: o módulo com sua antena, duas portas USB-C, botões BOOT e RST, o LED RGB e duas fileiras de pinos. Arraste para girar.",
+    "fallback": "Cada parte está descrita nos cartões.",
+    "usedIn": "Usado em ",
+    "more_one": "+{{count}} laboratório",
+    "more_many": "+{{count}} laboratórios",
+    "more_other": "+{{count}} laboratórios",
+    "parts": {
+      "usb": {
+        "title": "Portas USB-C",
+        "text": "COM grava a placa e leva o monitor serial. USB é a porta própria do S3."
+      },
+      "buttons": {
+        "title": "BOOT e RST",
+        "text": "RST reinicia seu programa. BOOT é o GPIO 0: um botão de pressão livre quando a placa está rodando."
+      },
+      "rgb": {
+        "title": "LED RGB",
+        "text": "Um WS2812 no GPIO 48: 16 milhões de cores com um único pino de dados."
+      },
+      "module": {
+        "title": "Módulo ESP32-S3",
+        "text": "Dois núcleos de 240 MHz, 16 MB de flash e 8 MB de PSRAM sob a tampa de metal."
+      },
+      "antenna": {
+        "title": "Antena de PCB",
+        "text": "Wi-Fi 4 e Bluetooth 5 saem deste zigue-zague de cobre: mantenha longe de metal."
+      },
+      "headers": {
+        "title": "Fileiras de pinos",
+        "text": "44 pinos: 3V3, 5V, GND e os GPIOs usados para ligar telas, leitores e microfones."
+      }
+    },
+    "goInside": "Entrar no chip"
+  },
+  "map": {
+    "title": "Todos os laboratórios"
+  },
+  "track": {
+    "planned": "planejado",
+    "working": "<b>{{working}}</b>/{{total}}<span> funcionando</span>",
+    "state": ", {{state}}",
+    "loading": "Carregando…"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "press": {
+    "label": "PRESSIONE",
+    "aria": "Pressione o botão desenhado"
+  },
+  "preview": {
+    "aria": "Tela simulada de 320 por 170: verificação de cores e, em seguida, uma onda senoidal em movimento",
+    "captions": {
+      "check": "Etapa 1: verificação de cores (2,5 s). Da esquerda para a direita deve ler-se vermelho, verde, azul.",
+      "scope": "Etapa 2: o escopo da bancada. Sua tela real roda a 22 fps."
+    }
+  },
+  "wiring": {
+    "prev": "◀ Anterior",
+    "play": "Jogar",
+    "pause": "Pausa",
+    "next": "Próximo ▶",
+    "showAll": "Mostrar tudo",
+    "signals": "Sinais",
+    "count_one": "Fio {{step}} / {{count}}",
+    "count_other": "Fios {{step}} / {{count}}",
+    "count_many": "Fios {{step}} / {{count}}",
+    "aria": "Diagrama de fiação: 8 fios de jumper do conector do display ao conector esquerdo do ESP32",
+    "displayModule": "MÓDULO DE EXIBIÇÃO DE 1,9″",
+    "leftHeader": "ESP32-S3 · CONECTOR ESQUERDO",
+    "start": {
+      "title": "Desconecte o USB primeiro",
+      "text": "Em seguida, pressione Reproduzir ou Próximo para colocar um fio de cada vez."
+    },
+    "done": {
+      "title_one": "Todos os fios {{count}} colocados",
+      "title_other": "Todos os fios {{count}} colocados",
+      "title_many": "Todos os fios {{count}} colocados",
+      "text": "Verifique novamente se o VCC está em 3V3. Pressione Sinais para ver o que passa em cada fio."
+    },
+    "wire": "Fio {{step}}: exibir {{disp}} → {{esp}}"
+  },
+  "wires": {
+    "GND": "Aterre primeiro. Ambas as placas precisam da mesma referência de 0 V ou nenhum sinal faz sentido.",
+    "VCC": "Energia para a tela. Use 3V3, não 5V: os pinos do ESP32 falam 3,3 V.",
+    "SCL": "Relógio SPI. O ESP marca essa linha uma vez por bit, 40 milhões de vezes por segundo.",
+    "SDA": "Dados SPI (MOSI). Os próprios bits: a tela lê um em cada tique do relógio.",
+    "RES": "Reiniciar. Puxado para baixo uma vez na inicialização para reiniciar o chip controlador da tela.",
+    "DC": "Dados/Comando. Baixo significa que o byte é um comando, alto significa que são dados de pixel.",
+    "CS": "Seleção de chip. Baixo significa “estou falando com você”. Permite que vários dispositivos compartilhem um barramento SPI.",
+    "BLK": "Luz de fundo. Alto acende a luz. Sem ele, a tela parece morta mesmo durante o desenho."
+  },
+  "analyzer": {
+    "aria": "Visualização do analisador lógico de uma transferência SPI",
+    "data": "dados",
+    "cmd": "cmd",
+    "bitCommand": "CS baixo · DC baixo · bit {{bit}} =",
+    "bitData": "CS baixo · DC alto · bit {{bit}} =",
+    "notes": {
+      "command": "comando: “escrever na memória da tela”",
+      "high": "dados de pixel, byte alto",
+      "low": "dados de pixel, byte baixo → 0xF800 = um pixel vermelho"
+    },
+    "csHigh": "CS alto:",
+    "ignored": "a tela ignora o ônibus",
+    "still": "SCL permanece parado, nada é enviado",
+    "csLow": "CS baixo:",
+    "listening": "a tela está ouvindo",
+    "switching": "DC alterna entre comando e dados"
+  },
+  "full": {
+    "show": "Mostrar",
+    "modes": {
+      "both": "Ambos",
+      "screen": "Tela · 8 fios",
+      "button": "Botão · 2 fios"
+    },
+    "captions": {
+      "both": {
+        "title": "10 fios em um conector",
+        "text": "8 vão para a tela (uma saída), 2 vão para o botão (uma entrada). Ambos precisam de um GND; qualquer pino GND funciona. O pino 5 fica ao lado do 4, então verifique a etiqueta."
+      },
+      "screen": {
+        "title": "Tela: uma saída em 8 fios",
+        "text": "Alimentação (VCC, GND), barramento SPI (SCL, SDA) e linhas de controle (CS, DC, RES, BLK). Os dados fluem do ESP32 para a tela, milhões de bits por segundo."
+      },
+      "button": {
+        "title": "Botão: uma entrada em 2 fios",
+        "text": "GPIO 5 e GND. Sem fio de alimentação: o pull-up interno do chip mantém o GPIO 5 em ALTO, e pressionar conecta ao GND (BAIXO). Pressione o botão para ver o sinal entrar."
+      }
+    },
+    "aria": "O conector esquerdo do ESP32 com a tela conectada a 8 pinos e o botão conectado ao GPIO 5 e GND",
+    "screen": "TELA",
+    "output": "saída",
+    "display": "TELA DE 1,9″ · SAÍDA",
+    "button": "BOTÃO · ENTRADA",
+    "out": "SAI → ESP32 fala com a tela",
+    "in": "ENTRA ← ESP32 escuta o botão",
+    "gnd": "tela e botão GND: qualquer pino GND funciona",
+    "pinLow": "GPIO 5 = BAIXO (pressionado)",
+    "pinHigh": "GPIO 5 = ALTO"
+  },
+  "button": {
+    "aria": "Dentro de um botão de 4 pernas e como ele fica na placa de ensaio conectada ao GPIO 5 e GND",
+    "inside": "DENTRO DO BOTÃO (VISTA SUPERIOR)",
+    "joined": "A–C e B–D estão sempre conectados.",
+    "pressing": "Pressionar une os dois lados.",
+    "breadboard": "NA PLACA DE ENSAIO",
+    "gap": "canal central",
+    "toPin": "para o pino 5 do ESP32",
+    "toGnd": "para o GND do ESP32",
+    "diagonal": "use pernas diagonais",
+    "orientation1": "A e D: funciona em",
+    "orientation2": "qualquer orientação",
+    "readsLow": "GPIO 5 indica BAIXO (0 V)",
+    "readsHigh": "GPIO 5 indica ALTO (3,3 V)",
+    "pressed": {
+      "title": "Pressionado: GPIO 5 unido ao GND",
+      "text": "O pino é puxado para 0 V, então lê BAIXO. O pull-up interno vaza apenas uma corrente mínima."
+    },
+    "released": {
+      "title": "Liberado: o pull-up mantém o pino ALTO",
+      "text": "Um resistor dentro do chip conecta o GPIO 5 a 3,3 V, então um botão aberto lê ALTO. Pressione e segure o botão acima."
+    },
+    "scopeAria": "Sinal no GPIO 5: bruto com repiques e filtrado",
+    "canvas": {
+      "raw": "PINO BRUTO",
+      "debounced": "FILTRADO",
+      "window": "últimos 1,2s",
+      "zoom": "ZOOM: primeiros 7 ms do pressionamento",
+      "spike": "cada pico = um repique",
+      "capture": "pressione para capturar"
+    },
+    "scope": {
+      "press": "Pressione o botão acima.",
+      "traces": "A linha amarela é o que o pino realmente faz; a verde é o que o programa confia.",
+      "try": "Experimente um clique, um clique duplo e um toque longo.",
+      "gesture": "gesto:",
+      "debounce": "debounce espera {{ms}} ms de silêncio antes de confiar em uma mudança"
+    },
+    "gestures": {
+      "click_one": "Clique → próxima cena ({{count}} repique filtrado)",
+      "click_other": "Clique → próxima cena ({{count}} repiques filtrados)",
+      "click_many": "Clique → próxima cena ({{count}} repiques filtrados)",
+      "double": "Clique duplo → cena anterior",
+      "long": "Pressão longa → ligar/desligar ciclo automático"
+    }
+  },
+  "compare": {
+    "aria": "Tela versus botão",
+    "aspect": "Aspecto",
+    "output": "OUTPUT",
+    "input": "INPUT",
+    "screen": "Tela",
+    "button": "Botão",
+    "rows": {
+      "direction": {
+        "label": "Direção",
+        "screen": "<b>Saída.</b> O ESP32 envia; a tela apenas escuta.",
+        "button": "<b>Entrada.</b> O ESP32 escuta; o botão apenas informa."
+      },
+      "wires": {
+        "label": "Fios",
+        "screen": "8: VCC + GND para alimentação, SCL + SDA para dados, CS, DC, RES, BLK para controle",
+        "button": "2: GPIO 5 e GND"
+      },
+      "power": {
+        "label": "Poder",
+        "screen": "Precisa de 3V3 da placa para acender",
+        "button": "Nenhum. Um botão é apenas um interruptor"
+      },
+      "signal": {
+        "label": "Sinal",
+        "screen": "Barramento SPI: clock (SCL) e dados (SDA), 40 milhões de bits por segundo",
+        "button": "Um nível: HIGH (para cima) ou LOW (pressionado), algumas alterações por segundo"
+      },
+      "pins": {
+        "label": "Quais pinos",
+        "screen": "SCL/SDA nos pinos SPI rápidos 12/11 do S3; os outros 4 em qualquer GPIO seguro",
+        "button": "Qualquer GPIO seguro. Escolhemos 5"
+      },
+      "helper": {
+        "label": "Ajudante dentro do chip",
+        "screen": "O periférico SPI cronometra os bits para nós",
+        "button": "O resistor pull-up interno mantém o pino HIGH até ser pressionado"
+      },
+      "code": {
+        "label": "Código"
+      },
+      "wrong": {
+        "label": "Se der errado",
+        "screen": "Tela preta ou branca: verifique VCC, BLK, RES",
+        "button": "Sempre ou nunca pressionado: use pernas diagonais"
+      }
+    }
+  },
+  "showcase": {
+    "scenes": {
+      "torus": "toro 3D",
+      "plasma": "Plasma",
+      "fireworks": "Fogos de artifício",
+      "dashboard": "Painel ao vivo"
+    },
+    "choice": "{{n}} {{name}}",
+    "scenesLabel": "Cenas",
+    "aria": "Exibição simulada mostrando cena {{n}}: {{name}}",
+    "autoOn": "ciclo automático ativado · 12 s por cena",
+    "autoOff": "ciclo automático desligado",
+    "terminal": "$ uv run monitor de dispositivo pio (saída esperada)",
+    "boot": {
+      "aria": "Botão BOOT: clique para a próxima cena, segure para ciclo automático",
+      "caption": "Clique em BOOT para a próxima cena, segure 0,6 s para alternar o ciclo automático, assim como o botão BOOT real. O painel aqui usa números de espaço reservado; sua placa mostra sua temperatura real, memória e tempos de quadro."
+    },
+    "button": {
+      "aria": "Botão: clique para a próxima cena, clique duas vezes para a anterior, segure para o ciclo automático",
+      "caption": "Clique no BOTÃO para a próxima cena, clique duas vezes para a anterior, segure 0,6 s para alternar o ciclo automático, assim como seu botão. O painel aqui usa números de espaço reservado; sua placa mostra sua temperatura real, memória e tempos de quadro."
+    }
+  }
+}
