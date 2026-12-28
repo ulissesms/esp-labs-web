@@ -291,6 +291,7 @@
     "minutes_many": "{{count}} min de leitura",
     "minutes_other": "{{count}} min de leitura",
     "related": "Sobre o bloco {{block}}",
+    "englishNote": "O texto original da documentação oficial da Espressif abaixo é exibido em inglês; os títulos das seções e o guia interativo seguem o idioma selecionado.",
     "why": {
       "title": "Por que você está aqui",
       "lead": "O guia cita esta seção para:",

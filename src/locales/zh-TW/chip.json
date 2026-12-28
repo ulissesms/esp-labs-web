@@ -279,6 +279,7 @@
     "breadcrumb": "這個章節所在的位置",
     "minutes_other": "閱讀約 {{count}} 分鐘",
     "related": "關於 {{block}} 模組",
+    "englishNote": "以下 Espressif 官方參考原文以英文顯示；章節標題與互動式指南會隨你選擇的語言顯示。",
     "why": {
       "title": "你為什麼來到這裡",
       "lead": "本指南參照這個章節，是為了：",

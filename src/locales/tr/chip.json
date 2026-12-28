@@ -285,6 +285,7 @@
     "minutes_one": "{{count}} dk okuma",
     "minutes_other": "{{count}} dk okuma",
     "related": "{{block}} bloğu hakkında",
+    "englishNote": "Aşağıdaki orijinal Espressif başvuru metni İngilizce olarak gösterilir; bölüm başlıkları ve etkileşimli rehber seçtiğiniz dili kullanır.",
     "why": {
       "title": "Neden buradasın",
       "lead": "Rehber bu bölüme şu nedenle atıf yapıyor:",

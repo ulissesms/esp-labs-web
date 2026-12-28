@@ -697,3 +697,13 @@ tr.highlight {
   background: var(--surface);
   color: var(--ink);
 }
+.englishNote {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--copper);
+  border-radius: var(--radius-s);
+  background: color-mix(in oklab, var(--copper) 8%, var(--surface));
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}

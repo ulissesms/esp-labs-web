@@ -279,6 +279,7 @@
     "breadcrumb": "这个章节所在的位置",
     "minutes_other": "阅读约 {{count}} 分钟",
     "related": "关于 {{block}} 模块",
+    "englishNote": "以下 Espressif 官方参考原文以英文显示；章节标题和交互式指南会随你选择的语言显示。",
     "why": {
       "title": "你为什么来到这里",
       "lead": "本指南引用这个章节，是为了：",

@@ -285,6 +285,7 @@
     "minutes_one": "{{count}} min read",
     "minutes_other": "{{count}} min read",
     "related": "About the {{block}} block",
+    "englishNote": "The original Espressif reference text below is shown in English; section titles and the interactive guide follow your selected language.",
     "why": {
       "title": "Why you're here",
       "lead": "The guide cites this section for:",

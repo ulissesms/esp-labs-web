@@ -291,6 +291,7 @@
     "minutes_many": "{{count}} min di lettura",
     "minutes_other": "{{count}} min di lettura",
     "related": "Sul blocco {{block}}",
+    "englishNote": "Il testo originale del riferimento Espressif qui sotto è mostrato in inglese; i titoli delle sezioni e la guida interattiva seguono la lingua selezionata.",
     "why": {
       "title": "Perché sei qui",
       "lead": "La guida cita questa sezione per:",

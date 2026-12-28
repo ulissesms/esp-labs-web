@@ -285,6 +285,7 @@
     "minutes_one": "{{count}} Min. Lesezeit",
     "minutes_other": "{{count}} Min. Lesezeit",
     "related": "Zum Block {{block}}",
+    "englishNote": "Der ursprüngliche Referenztext von Espressif unten wird auf Englisch angezeigt; die Abschnittsüberschriften und der interaktive Leitfaden folgen deiner gewählten Sprache.",
     "why": {
       "title": "Warum du hier bist",
       "lead": "Der Guide verweist auf diesen Abschnitt für:",
