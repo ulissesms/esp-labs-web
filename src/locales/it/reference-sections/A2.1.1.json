@@ -1,0 +1,91 @@
+{
+  "title": "Opzioni di alimentazione",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Ci sono tre modi mutualmente esclusivi per alimentare la scheda:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Porta USB-to-"
+                  },
+                  {
+                    "t": "block",
+                    "v": "UART",
+                    "id": "uart"
+                  },
+                  {
+                    "t": "text",
+                    "v": " e porta USB dell’ESP32-S3 (una o entrambe), alimentazione predefinita (consigliata)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pin "
+                  },
+                  {
+                    "t": "num",
+                    "v": "5V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " e G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pin 3V3 e G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

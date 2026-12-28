@@ -1,0 +1,19 @@
+{
+  "title": "Iniciar el desarrollo de aplicaciones",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Antes de encender la placa, asegúrate de que esté en buenas condiciones y sin signos evidentes de daño."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

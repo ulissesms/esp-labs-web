@@ -1,0 +1,72 @@
+{
+  "title": "Donanım kurulumu",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Kartı bilgisayara "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "USB-to-"
+                },
+                {
+                  "t": "block",
+                  "v": "UART",
+                  "id": "uart"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " veya "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3 USB portu"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " kullanarak bağlayın."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sonraki adımlarda varsayılan olarak "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "USB-to-UART portu"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " kullanılacaktır."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

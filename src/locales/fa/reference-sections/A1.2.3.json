@@ -1,0 +1,47 @@
+{
+  "title": "راه‌اندازی نرم‌افزار",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "لطفاً به "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "شروع کار (Get Started)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " بروید؛ بخش "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "نصب (Installation)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " به سرعت به شما کمک می‌کند محیط توسعه را راه‌اندازی کرده و یک نمونه برنامه روی برد خود فلش کنید."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

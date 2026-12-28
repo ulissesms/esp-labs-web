@@ -1,0 +1,47 @@
+{
+  "title": "Zamówienia hurtowe",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Przy zamówieniach hurtowych płytki dostarczane są w dużych kartonowych pudłach."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Aby złożyć zamówienie hurtowe, przejdź na stronę "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/sales-questions"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

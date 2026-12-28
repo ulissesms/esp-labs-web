@@ -1,0 +1,81 @@
+{
+  "title": "ハードウェアリビジョンの詳細",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "初期リリース"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 2,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "注意:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " ESP32-S3-DevKitC-1 は初期版と v1.1 の両方が市場に流通しています。"
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "主な違いは RGB LED に割り当てられた GPIO です。初期版では "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO48",
+                  "n": 48
+                },
+                {
+                  "t": "text",
+                  "v": "、v1.1 では "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO38",
+                  "n": 38
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

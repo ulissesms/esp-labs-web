@@ -1,0 +1,91 @@
+{
+  "title": "Bloque de conectores",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Las dos tablas siguientes muestran el "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Nombre"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " y la "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Función"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " de los pines en ambos lados de la placa (J1 y J3)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Los nombres de los pines se muestran en la "
+            },
+            {
+              "t": "xref",
+              "id": "A1.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Figura A-2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "La numeración es la misma que en el "
+            },
+            {
+              "t": "link",
+              "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "esquema de la placa"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (PDF)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Détails de révision matérielle",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Version initiale"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 2,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Remarque :"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Les versions initiale et v1.1 de l’ESP32-S3-DevKitC-1 sont toutes deux disponibles sur le marché."
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "La principale différence concerne le GPIO attribué à la LED RGB : la version initiale utilise "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO48",
+                  "n": 48
+                },
+                {
+                  "t": "text",
+                  "v": ", tandis que la v1.1 utilise "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO38",
+                  "n": 38
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

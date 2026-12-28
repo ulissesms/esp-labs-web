@@ -1,0 +1,405 @@
+{
+  "title": "Descrizione dei componenti",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-annotated-photo.png",
+      "alt": "Figura A-2. ESP32-S3-DevKitC-1 - fronte"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "I componenti principali della scheda sono descritti in senso antiorario."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Componente principale"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Descrizione"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1/1U/2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1, ESP32-S3-WROOM-1U ed ESP32-S3-WROOM-2 sono potenti moduli MCU generici con "
+              },
+              {
+                "t": "block",
+                "v": "Wi-Fi",
+                "id": "wifi"
+              },
+              {
+                "t": "text",
+                "v": " + Bluetooth Low Energy e numerose periferiche. Offrono accelerazione per reti neurali ed elaborazione dei segnali. WROOM-1 e WROOM-2 hanno antenna PCB; WROOM-1U ha connettore per antenna esterna."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            [
+              {
+                "t": "num",
+                "v": "5 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " a "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " LDO"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Regolatore che converte un’alimentazione da "
+              },
+              {
+                "t": "num",
+                "v": "5 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " in un’uscita da "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Connettori pin"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Tutti i pin GPIO disponibili (eccetto il bus "
+              },
+              {
+                "t": "block",
+                "v": "SPI",
+                "id": "spi"
+              },
+              {
+                "t": "text",
+                "v": " per la flash) sono portati sui connettori. Dettagli in "
+              },
+              {
+                "t": "xref",
+                "id": "A2.2",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A2.2 Connettori"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Porta USB-to-"
+              },
+              {
+                "t": "block",
+                "v": "UART",
+                "id": "uart"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Porta Micro-USB usata per alimentare la scheda, caricare applicazioni e comunicare tramite il bridge USB-to-UART integrato."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Pulsante Boot"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Pulsante di download. Tenere premuto "
+              },
+              {
+                "t": "b",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Boot"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " e premere "
+              },
+              {
+                "t": "b",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Reset"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " avvia la modalità di download del firmware via seriale."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Pulsante Reset"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Premi questo pulsante per riavviare il sistema."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 8,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Porta USB"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Interfaccia "
+              },
+              {
+                "t": "block",
+                "v": "USB OTG",
+                "id": "usb-otg"
+              },
+              {
+                "t": "text",
+                "v": " full-speed dell’ESP32-S3 (USB 1.1) per alimentazione, caricamento, comunicazione USB 1.1 e debug JTAG."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 9,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bridge USB-to-UART"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Chip singolo con velocità di trasferimento fino a "
+              },
+              {
+                "t": "num",
+                "v": "3 Mbps",
+                "k": "frequency"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 10,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "LED RGB"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "LED RGB indirizzabile, pilotato da "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO38",
+                "n": 38
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 11,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "LED alimentazione "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Si accende quando l’alimentazione USB è collegata alla scheda."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 12,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Nota:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Sulle schede con moduli ESP32-S3-WROOM-1/1U dotati di flash/"
+                },
+                {
+                  "t": "block",
+                  "v": "PSRAM",
+                  "id": "flash-psram"
+                },
+                {
+                  "t": "text",
+                  "v": " Octal SPI e sulle schede ESP32-S3-WROOM-2, i pin "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO35",
+                  "n": 35
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO36",
+                  "n": 36
+                },
+                {
+                  "t": "text",
+                  "v": " e "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO37",
+                  "n": 37
+                },
+                {
+                  "t": "text",
+                  "v": " sono usati internamente per la comunicazione con flash SPI/PSRAM e non sono disponibili esternamente."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

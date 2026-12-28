@@ -1,0 +1,91 @@
+{
+  "title": "Connecteurs",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Les deux tableaux ci-dessous indiquent le "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Nom"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " et la "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Fonction"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " des broches des deux côtés de la carte (J1 et J3)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Les noms des broches figurent sur la "
+            },
+            {
+              "t": "xref",
+              "id": "A1.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Figure A-2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "La numérotation est identique à celle du "
+            },
+            {
+              "t": "link",
+              "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "schéma de la carte"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (PDF)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

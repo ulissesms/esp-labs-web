@@ -1,0 +1,24 @@
+{
+  "title": "框图",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "下面的框图展示了 ESP32-S3-DevKitC-1 的各个组件及其互连关系。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "图 A-3. ESP32-S3-DevKitC-1 框图"
+    }
+  ]
+}

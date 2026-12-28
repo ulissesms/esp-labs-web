@@ -1,0 +1,91 @@
+{
+  "title": "Güç kaynağı seçenekleri",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Karta güç sağlamanın birbirini dışlayan üç yolu vardır:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "USB-to-"
+                  },
+                  {
+                    "t": "block",
+                    "v": "UART",
+                    "id": "uart"
+                  },
+                  {
+                    "t": "text",
+                    "v": " portu ve ESP32-S3 USB portu (biri veya ikisi), varsayılan güç kaynağı (önerilir)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pinler "
+                  },
+                  {
+                    "t": "num",
+                    "v": "5V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " ve G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "3V3 ve G (GND) pinleri"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

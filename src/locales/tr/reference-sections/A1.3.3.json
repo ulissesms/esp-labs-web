@@ -1,0 +1,47 @@
+{
+  "title": "Toptan siparişler",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Toplu sipariş verirseniz kartlar büyük karton kutular içinde gelir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Toptan siparişler için lütfen şu adrese gidin: "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/sales-questions"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

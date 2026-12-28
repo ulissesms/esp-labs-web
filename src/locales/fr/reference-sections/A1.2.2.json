@@ -1,0 +1,72 @@
+{
+  "title": "Configuration matérielle",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Connectez la carte à l’ordinateur à l’aide du "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "port USB vers "
+                },
+                {
+                  "t": "block",
+                  "v": "UART",
+                  "id": "uart"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " ou du "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "port USB de l’ESP32-S3"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Dans les étapes suivantes, le "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "port USB vers UART"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " sera utilisé par défaut."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

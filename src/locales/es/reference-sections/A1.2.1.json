@@ -1,0 +1,98 @@
+{
+  "title": "Hardware necesario",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-DevKitC-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Cable USB 2.0 (Standard-A a Micro-B)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Ordenador con Windows, Linux o macOS"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 4,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Nota:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Asegúrate de usar un cable USB adecuado."
+                }
+              ]
+            },
+            {
+              "n": 5,
+              "warn": true,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Algunos cables son solo para carga y no incluyen las líneas de datos necesarias ni sirven para programar las placas."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

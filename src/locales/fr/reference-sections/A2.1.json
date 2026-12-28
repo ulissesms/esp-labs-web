@@ -1,0 +1,24 @@
+{
+  "title": "Schéma bloc",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Le schéma bloc ci-dessous présente les composants de l’ESP32-S3-DevKitC-1 et leurs interconnexions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "Figure A-3. Schéma bloc de l’ESP32-S3-DevKitC-1"
+    }
+  ]
+}

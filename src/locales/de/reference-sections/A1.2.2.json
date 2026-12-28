@@ -1,0 +1,72 @@
+{
+  "title": "Hardware-Einrichtung",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Verbinde das Board über den "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "USB-zu-"
+                },
+                {
+                  "t": "block",
+                  "v": "UART",
+                  "id": "uart"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " oder den "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3-USB-Anschluss"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " mit dem Computer."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "In den folgenden Schritten wird standardmäßig der "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "USB-zu-UART-Anschluss"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " verwendet."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Brochage",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "alt": "Figure A-4. Brochage de l’ESP32-S3-DevKitC-1"
+    }
+  ]
+}

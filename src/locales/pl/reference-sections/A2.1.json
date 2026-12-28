@@ -1,0 +1,24 @@
+{
+  "title": "Schemat blokowy",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Poniższy schemat blokowy przedstawia komponenty płytki ESP32-S3-DevKitC-1 oraz ich połączenia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "Rysunek A-3. Schemat blokowy ESP32-S3-DevKitC-1"
+    }
+  ]
+}

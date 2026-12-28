@@ -1,0 +1,91 @@
+{
+  "title": "Stiftleisten",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Die beiden Tabellen unten zeigen "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Name"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " und "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Funktion"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " der Pins auf beiden Seiten des Boards (J1 und J3)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Die Pin-Namen sind in "
+            },
+            {
+              "t": "xref",
+              "id": "A1.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Abbildung A-2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Die Nummerierung entspricht dem "
+            },
+            {
+              "t": "link",
+              "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Board-Schaltplan"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (PDF)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

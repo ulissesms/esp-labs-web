@@ -1,0 +1,91 @@
+{
+  "title": "Opcje zasilania",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Istnieją trzy wzajemnie wykluczające się sposoby zasilania płytki:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Port USB-to-"
+                  },
+                  {
+                    "t": "block",
+                    "v": "UART",
+                    "id": "uart"
+                  },
+                  {
+                    "t": "text",
+                    "v": " i port USB ESP32-S3 (jeden lub oba), zasilanie domyślne (zalecane)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Piny "
+                  },
+                  {
+                    "t": "num",
+                    "v": "5V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " i G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Piny 3V3 i G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

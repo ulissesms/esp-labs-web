@@ -1,0 +1,47 @@
+{
+  "title": "软件设置",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "请前往 "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "快速入门（Get Started）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "，其中的 "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "安装（Installation）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "部分将帮助你快速配置开发环境，并将示例程序烧录到开发板上。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

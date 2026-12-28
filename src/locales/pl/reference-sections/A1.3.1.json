@@ -1,0 +1,378 @@
+{
+  "title": "Informacje o zamawianiu",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Płytka rozwojowa jest dostępna w kilku wariantach, pokazanych w poniższej tabeli."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Numer katalogowy"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Moduł na płytce"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Flash"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "PSRAM"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Antena"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N32R16V"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-2-N32R16V"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "32 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "16 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Antena PCB na płytce"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Antena PCB na płytce"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Złącze anteny zewnętrznej"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "—"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Antena PCB na płytce"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8R2 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8R2"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Antena PCB na płytce"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "—"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Złącze anteny zewnętrznej"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 8,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8R2 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8R2"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Złącze anteny zewnętrznej"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 9,
+          "c": [
+            {
+              "t": "text",
+              "v": "Więcej informacji o dostępnych wariantach znajdziesz w "
+            },
+            {
+              "t": "link",
+              "href": "https://products.espressif.com/#/product-selector?names=",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP Product Selector"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " w zakładce "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Development Board"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Jeśli nie znajdziesz potrzebnego wariantu lub masz specjalne wymagania, skontaktuj się z "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Espressif Sales"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

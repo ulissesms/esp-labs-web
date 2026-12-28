@@ -1,0 +1,10 @@
+{
+  "title": "Rozkład wyprowadzeń",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "alt": "Rysunek A-4. Rozkład wyprowadzeń ESP32-S3-DevKitC-1"
+    }
+  ]
+}

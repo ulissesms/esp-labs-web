@@ -1,0 +1,47 @@
+{
+  "title": "Software-Einrichtung",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Fahre mit "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Erste Schritte (Get Started)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " fort; dort hilft dir der Abschnitt "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Installation"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " schnell dabei, die Entwicklungsumgebung einzurichten und ein Beispielprogramm auf dein Board zu flashen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

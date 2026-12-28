@@ -1,0 +1,47 @@
+{
+  "title": "批發訂單",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "如果大量訂購，開發板將裝在大型紙箱中出貨。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "批發訂單請造訪 "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/sales-questions"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

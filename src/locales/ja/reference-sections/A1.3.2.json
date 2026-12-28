@@ -1,0 +1,47 @@
+{
+  "title": "小売注文",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "少数のサンプルを注文した場合、各ボードは販売店に応じて静電気防止袋などの個別パッケージで届きます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "小売注文は "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/get-samples",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/get-samples"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

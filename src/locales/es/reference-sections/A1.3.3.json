@@ -1,0 +1,47 @@
+{
+  "title": "Pedidos al por mayor",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Si pides al por mayor, las placas vienen en cajas grandes de cartón."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Para pedidos al por mayor, visita "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/sales-questions"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

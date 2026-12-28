@@ -1,0 +1,19 @@
+{
+  "title": "Uygulama geliştirmeye başlama",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Kartı çalıştırmadan önce iyi durumda olduğundan ve belirgin bir hasar belirtisi olmadığından emin olun."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

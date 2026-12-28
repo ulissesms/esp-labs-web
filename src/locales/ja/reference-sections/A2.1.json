@@ -1,0 +1,24 @@
+{
+  "title": "ブロック図",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "以下のブロック図は、ESP32-S3-DevKitC-1 の各コンポーネントと相互接続を示しています。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "図 A-3. ESP32-S3-DevKitC-1 ブロック図"
+    }
+  ]
+}

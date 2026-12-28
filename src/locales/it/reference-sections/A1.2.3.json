@@ -1,0 +1,47 @@
+{
+  "title": "Configurazione software",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Prosegui con "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Guida introduttiva (Get Started)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", dove la sezione "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Installazione (Installation)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " ti aiuterà rapidamente a configurare l’ambiente di sviluppo e a caricare un esempio sulla scheda."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

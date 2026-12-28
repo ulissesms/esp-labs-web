@@ -1,0 +1,47 @@
+{
+  "title": "Zamówienia detaliczne",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Jeśli zamówisz kilka próbek, każda płytka jest pakowana indywidualnie w woreczek antystatyczny lub inne opakowanie w zależności od sprzedawcy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Aby złożyć zamówienie detaliczne, przejdź na stronę "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/get-samples",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/get-samples"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

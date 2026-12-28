@@ -1,0 +1,47 @@
+{
+  "title": "Ordini al dettaglio",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Se ordini pochi campioni, ogni scheda arriva in una confezione singola, in busta antistatica o altro imballo a seconda del rivenditore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Per gli ordini al dettaglio, vai su "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/get-samples",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/get-samples"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

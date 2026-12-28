@@ -1,0 +1,19 @@
+{
+  "title": "Rozpoczęcie tworzenia aplikacji",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Przed włączeniem zasilania płytki upewnij się, że jest w dobrym stanie i nie ma widocznych oznak uszkodzenia."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

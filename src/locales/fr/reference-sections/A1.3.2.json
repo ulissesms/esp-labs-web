@@ -1,0 +1,47 @@
+{
+  "title": "Commandes au détail",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Si vous commandez quelques échantillons, chaque carte est livrée dans un emballage individuel (sachet antistatique ou autre emballage selon le revendeur)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Pour les commandes au détail, rendez-vous sur "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/get-samples",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/get-samples"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "title": "Benötigte Hardware",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-DevKitC-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "USB-2.0-Kabel (Standard-A auf Micro-B)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Computer mit Windows, Linux oder macOS"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 4,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Hinweis:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Verwende unbedingt ein geeignetes USB-Kabel."
+                }
+              ]
+            },
+            {
+              "n": 5,
+              "warn": true,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Manche Kabel dienen nur zum Laden, haben keine Datenleitungen und funktionieren nicht zum Programmieren der Boards."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

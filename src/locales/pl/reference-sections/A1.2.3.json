@@ -1,0 +1,47 @@
+{
+  "title": "Konfiguracja oprogramowania",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Przejdź do "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Get Started (Pierwsze kroki)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", gdzie sekcja "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Installation (Instalacja)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " szybko pomoże Ci skonfigurować środowisko programistyczne i wgrać przykładową aplikację na płytkę."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Configuration logicielle",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Poursuivez vers "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Démarrage (Get Started)"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", où la section "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Installation"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " vous aidera rapidement à configurer l’environnement de développement puis à flasher un exemple sur votre carte."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

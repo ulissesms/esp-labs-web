@@ -1,0 +1,47 @@
+{
+  "title": "Perakende siparişler",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Birkaç numune sipariş ederseniz her kart, satıcıya bağlı olarak antistatik poşet veya başka bir ambalaj içinde tekli olarak gelir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Perakende siparişler için lütfen şu adrese gidin: "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/get-samples",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "https://www.espressif.com/en/contact-us/get-samples"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

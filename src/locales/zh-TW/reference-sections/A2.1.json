@@ -1,0 +1,24 @@
+{
+  "title": "方塊圖",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "下面的方塊圖展示了 ESP32-S3-DevKitC-1 的各個元件及其互連關係。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "圖 A-3. ESP32-S3-DevKitC-1 方塊圖"
+    }
+  ]
+}

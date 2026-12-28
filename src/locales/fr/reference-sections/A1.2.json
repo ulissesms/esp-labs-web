@@ -1,0 +1,19 @@
+{
+  "title": "Commencer le développement d’applications",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Avant de mettre la carte sous tension, assurez-vous qu’elle est en bon état et sans signe évident de dommage."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

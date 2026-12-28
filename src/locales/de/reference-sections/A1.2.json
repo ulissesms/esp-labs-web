@@ -1,0 +1,19 @@
+{
+  "title": "Anwendungsentwicklung starten",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Stelle vor dem Einschalten des Boards sicher, dass es sich in gutem Zustand befindet und keine offensichtlichen Schäden aufweist."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

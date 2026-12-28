@@ -1,0 +1,91 @@
+{
+  "title": "Connettori",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Le due tabelle seguenti mostrano "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Nome"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " e "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Funzione"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " dei pin su entrambi i lati della scheda (J1 e J3)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "I nomi dei pin sono mostrati nella "
+            },
+            {
+              "t": "xref",
+              "id": "A1.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Figura A-2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "La numerazione è la stessa dello "
+            },
+            {
+              "t": "link",
+              "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "schema della scheda"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (PDF)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

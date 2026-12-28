@@ -1,0 +1,91 @@
+{
+  "title": "Złącza pinowe",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Poniższe dwie tabele przedstawiają "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Nazwę"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " i "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Funkcję"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " pinów po obu stronach płytki (J1 i J3)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Nazwy pinów pokazano na "
+            },
+            {
+              "t": "xref",
+              "id": "A1.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Rysunku A-2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Numeracja jest taka sama jak na "
+            },
+            {
+              "t": "link",
+              "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "schemacie płytki"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (PDF)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

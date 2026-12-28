@@ -1,0 +1,10 @@
+{
+  "title": "تخطيط الأطراف",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "alt": "الشكل A-4. تخطيط أطراف ESP32-S3-DevKitC-1"
+    }
+  ]
+}

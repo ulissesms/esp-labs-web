@@ -1,0 +1,72 @@
+{
+  "title": "Configurazione hardware",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Collega la scheda al computer tramite la "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "porta USB-to-"
+                },
+                {
+                  "t": "block",
+                  "v": "UART",
+                  "id": "uart"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " o la "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "porta USB dell’ESP32-S3"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Nei passaggi successivi verrà usata la "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "porta USB-to-UART"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " come impostazione predefinita."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Donanım revizyon ayrıntıları",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "İlk sürüm"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 2,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Not:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " ESP32-S3-DevKitC-1'in hem ilk sürümü hem de v1.1 sürümü piyasada bulunmaktadır."
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Temel fark RGB LED için atanan GPIO pinindedir: ilk sürüm "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO48",
+                  "n": 48
+                },
+                {
+                  "t": "text",
+                  "v": " kullanırken v1.1 sürümü "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO38",
+                  "n": 38
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

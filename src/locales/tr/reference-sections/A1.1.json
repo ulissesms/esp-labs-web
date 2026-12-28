@@ -1,0 +1,405 @@
+{
+  "title": "Bileşenlerin açıklaması",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-annotated-photo.png",
+      "alt": "Şekil A-2. ESP32-S3-DevKitC-1 - ön yüz"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Kartın temel bileşenleri saat yönünün tersine doğru açıklanmıştır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Temel bileşen"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Açıklama"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1/1U/2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1, ESP32-S3-WROOM-1U ve ESP32-S3-WROOM-2, zengin çevre birimlerine sahip güçlü ve genel amaçlı "
+              },
+              {
+                "t": "block",
+                "v": "Wi-Fi",
+                "id": "wifi"
+              },
+              {
+                "t": "text",
+                "v": " + Bluetooth Low Energy MCU modülleridir. Sinir ağı ve sinyal işleme hızlandırması sunarlar. WROOM-1 ve -2 PCB antenli, WROOM-1U ise harici anten konektörlüdür."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            [
+              {
+                "t": "num",
+                "v": "5 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " → "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " LDO"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": ""
+              },
+              {
+                "t": "num",
+                "v": "5 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": " girişini "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Pin başlıkları"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Kullanılabilir tüm GPIO pinleri (flash için "
+              },
+              {
+                "t": "block",
+                "v": "SPI",
+                "id": "spi"
+              },
+              {
+                "t": "text",
+                "v": " veri yolu hariç) başlıklara çıkarılmıştır. Ayrıntılar: "
+              },
+              {
+                "t": "xref",
+                "id": "A2.2",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A2.2 Başlık bloğu"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "USB-to-"
+              },
+              {
+                "t": "block",
+                "v": "UART",
+                "id": "uart"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Kartı beslemek, uygulama yüklemek ve dahili USB-to-UART köprüsü üzerinden haberleşmek için kullanılan Micro-USB portu."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Boot düğmesi"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "İndirme düğmesi. "
+              },
+              {
+                "t": "b",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Boot"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " basılı tutulup "
+              },
+              {
+                "t": "b",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Reset"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " tuşuna basıldığında seri port üzerinden firmware indirme modu başlatılır."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Reset düğmesi"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Sistemi yeniden başlatmak için bu düğmeye basın."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 8,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "USB portu"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3 tam hızlı "
+              },
+              {
+                "t": "block",
+                "v": "USB OTG",
+                "id": "usb-otg"
+              },
+              {
+                "t": "text",
+                "v": " arayüzü (USB 1.1); güç, yükleme, USB 1.1 iletişimi ve JTAG hata ayıklama için kullanılır."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 9,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "USB-to-UART köprüsü"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Tek çipli yapı ile "
+              },
+              {
+                "t": "num",
+                "v": "3 Mbps",
+                "k": "frequency"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 10,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "RGB LED"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Adreslenebilir RGB LED; kontrol pini: "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO38",
+                "n": 38
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 11,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Güç LED'i "
+              },
+              {
+                "t": "num",
+                "v": "3.3 V",
+                "k": "voltage"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "USB gücü karta bağlandığında yanar."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 12,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Not:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Dahili Octal SPI flash/"
+                },
+                {
+                  "t": "block",
+                  "v": "PSRAM",
+                  "id": "flash-psram"
+                },
+                {
+                  "t": "text",
+                  "v": " bellekli ESP32-S3-WROOM-1/1U ve ESP32-S3-WROOM-2 modüllü kartlarda "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO35",
+                  "n": 35
+                },
+                {
+                  "t": "text",
+                  "v": ", "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO36",
+                  "n": 36
+                },
+                {
+                  "t": "text",
+                  "v": " ve "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO37",
+                  "n": 37
+                },
+                {
+                  "t": "text",
+                  "v": " pinleri dahili SPI flash/PSRAM iletişimi için kullanılır ve harici kullanıma açık değildir."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

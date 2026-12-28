@@ -1,0 +1,81 @@
+{
+  "title": "Dettagli revisione hardware",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Rilascio iniziale"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 2,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Nota:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Sia la versione iniziale che la v1.1 della ESP32-S3-DevKitC-1 sono disponibili sul mercato."
+                }
+              ]
+            },
+            {
+              "n": 3,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "La differenza principale riguarda il GPIO assegnato al LED RGB: la versione iniziale usa "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO48",
+                  "n": 48
+                },
+                {
+                  "t": "text",
+                  "v": ", mentre la v1.1 usa "
+                },
+                {
+                  "t": "pin",
+                  "v": "GPIO38",
+                  "n": 38
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

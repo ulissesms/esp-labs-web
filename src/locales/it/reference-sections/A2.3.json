@@ -1,0 +1,10 @@
+{
+  "title": "Layout dei pin",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3_DevKitC-1_pinlayout_v1.1.jpg",
+      "alt": "Figura A-4. Layout dei pin di ESP32-S3-DevKitC-1"
+    }
+  ]
+}

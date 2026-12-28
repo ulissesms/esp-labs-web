@@ -1,0 +1,24 @@
+{
+  "title": "Blockdiagramm",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Das Blockdiagramm unten zeigt die Komponenten des ESP32-S3-DevKitC-1 und ihre Verbindungen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "Abbildung A-3. ESP32-S3-DevKitC-1 Blockdiagramm"
+    }
+  ]
+}

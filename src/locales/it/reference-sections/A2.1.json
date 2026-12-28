@@ -1,0 +1,24 @@
+{
+  "title": "Schema a blocchi",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Lo schema a blocchi sotto mostra i componenti della ESP32-S3-DevKitC-1 e le loro interconnessioni."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "Figura A-3. Schema a blocchi di ESP32-S3-DevKitC-1"
+    }
+  ]
+}

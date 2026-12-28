@@ -1,0 +1,19 @@
+{
+  "title": "Iniziare lo sviluppo di applicazioni",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Prima di alimentare la scheda, assicurati che sia in buone condizioni e priva di segni evidenti di danneggiamento."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

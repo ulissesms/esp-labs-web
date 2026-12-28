@@ -1,0 +1,47 @@
+{
+  "title": "軟體設定",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "請前往 "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "快速入門（Get Started）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "，其中的 "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "安裝（Installation）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "部分將協助你快速設定開發環境，並將範例程式燒錄到開發板上。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

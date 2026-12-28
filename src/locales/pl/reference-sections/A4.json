@@ -1,0 +1,219 @@
+{
+  "title": "Dokumentacja projektowa płytki",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "link",
+                    "href": "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Schemat ESP32-S3-DevKitC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (PDF)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "link",
+                    "href": "https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Projekt PCB ESP32-S3-DevKitC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (PDF)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "link",
+                    "href": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Wymiary ESP32-S3-DevKitC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (PDF)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "link",
+                    "href": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Plik źródłowy wymiarów ESP32-S3-DevKitC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (DXF), do podglądu w "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://viewer.autodesk.com/",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Autodesk Viewer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "link",
+                    "href": "https://documentation.espressif.com/ESP32-S3-DevKitC-1_Reference_Design.zip",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Projekt referencyjny ESP32-S3-DevKitC-1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (ZIP)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Karty katalogowe modułów: "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "ESP32-S3-WROOM-1 & ESP32-S3-WROOM-1U"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (zobacz "
+                  },
+                  {
+                    "t": "xref",
+                    "id": "M1",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Część M"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": "), "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-2_datasheet_en.pdf",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "ESP32-S3-WROOM-2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 7,
+          "c": [
+            {
+              "t": "text",
+              "v": "Aby uzyskać więcej dokumentacji projektowej, napisz na sales@espressif.com."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

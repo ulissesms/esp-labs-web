@@ -1,0 +1,24 @@
+{
+  "title": "مخطط الكتل",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "يوضح مخطط الكتل أدناه مكونات لوحة ESP32-S3-DevKitC-1 وترابطاتها."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "الشكل A-3. مخطط كتل ESP32-S3-DevKitC-1"
+    }
+  ]
+}

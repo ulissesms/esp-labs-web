@@ -1,0 +1,43 @@
+{
+  "title": "ソフトウェアのセットアップ",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Get Started（はじめに）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "へ進み、"
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/index.html#get-started-step-by-step",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Installation（インストール）"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "セクションの手順に従って開発環境を素早くセットアップし、サンプルアプリをボードに書き込んでください。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

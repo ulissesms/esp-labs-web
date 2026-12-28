@@ -1,0 +1,24 @@
+{
+  "title": "نمودار بلوکی",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "نمودار بلوکی زیر اجزای برد ESP32-S3-DevKitC-1 و اتصالات آن‌ها را نشان می‌دهد."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "شکل A-3. نمودار بلوکی ESP32-S3-DevKitC-1"
+    }
+  ]
+}

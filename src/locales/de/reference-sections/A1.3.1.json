@@ -1,0 +1,378 @@
+{
+  "title": "Bestellinformationen",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Das Entwicklungsboard ist in verschiedenen Varianten erhältlich, wie in der Tabelle unten gezeigt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Teilenummer"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "On-Board-Modul"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Flash"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "PSRAM"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Antenne"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N32R16V"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-2-N32R16V"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "32 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "16 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "On-Board-PCB-Antenne"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "On-Board-PCB-Antenne"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8R8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Externer Antennenanschluss"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "—"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "On-Board-PCB-Antenne"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1-N8R2 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1-N8R2"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "On-Board-PCB-Antenne"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "—"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Externer Antennenanschluss"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 8,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-DevKitC-1U-N8R2 (EOL)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ESP32-S3-WROOM-1U-N8R2"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "8 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2 MB",
+                "k": "size"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Externer Antennenanschluss"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 9,
+          "c": [
+            {
+              "t": "text",
+              "v": "Weitere Informationen zu verfügbaren Varianten findest du im "
+            },
+            {
+              "t": "link",
+              "href": "https://products.espressif.com/#/product-selector?names=",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP Product Selector"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " auf dem Tab "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Development Board"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Wenn du die gewünschte Variante nicht findest oder besondere Anpassungen benötigst, wende dich an "
+            },
+            {
+              "t": "link",
+              "href": "https://www.espressif.com/en/contact-us/sales-questions",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Espressif Sales"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
