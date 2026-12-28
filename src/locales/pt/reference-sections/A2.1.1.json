@@ -1,0 +1,91 @@
+{
+  "title": "Opções de fonte de alimentação",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Existem três maneiras mutuamente exclusivas de alimentar a placa:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Porta USB-para-"
+                  },
+                  {
+                    "t": "block",
+                    "v": "UART",
+                    "id": "uart"
+                  },
+                  {
+                    "t": "text",
+                    "v": " e Porta USB do ESP32-S3 (uma das duas ou ambas), fonte de alimentação padrão (recomendado)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pinos "
+                  },
+                  {
+                    "t": "num",
+                    "v": "5V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " e G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pinos 3V3 e G (GND)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

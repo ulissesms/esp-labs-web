@@ -1,0 +1,19 @@
+{
+  "title": "Começar o desenvolvimento de aplicações",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Antes de ligar a placa, verifique se ela está em boas condições e sem sinais evidentes de dano."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

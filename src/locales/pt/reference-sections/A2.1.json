@@ -1,0 +1,24 @@
+{
+  "title": "Diagrama de blocos",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "O diagrama de blocos abaixo mostra os componentes da ESP32-S3-DevKitC-1 e suas interconexões."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-ESP32-S3-DevKitC-1_v2-SystemBlock.png",
+      "alt": "Figura A-3. Diagrama de blocos da ESP32-S3-DevKitC-1"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "title": "Hardware necessário",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3-DevKitC-1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Cabo USB 2.0 (Standard-A para Micro-B)"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Computador com Windows, Linux ou macOS"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 4,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Nota:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Certifique-se de usar um cabo USB adequado."
+                }
+              ],
+              "warn": true
+            },
+            {
+              "n": 5,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Alguns cabos servem apenas para carregamento e não possuem as linhas de dados necessárias nem funcionam para programar as placas."
+                }
+              ],
+              "warn": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
