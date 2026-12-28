@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SOURCE_LOCALE } from "@/i18n/locales";
+import { LOCALE_INFO, SOURCE_LOCALE } from "@/i18n/locales";
 import { useLocale } from "@/i18n/use-locale";
 import { nextCount, weightOf } from "../logic/progressive";
 import { passageRange } from "../logic/text";
@@ -21,9 +21,19 @@ const idle = (run: () => void): (() => void) => {
  * The section's blocks, rendered a slice at a time: the first screens (and the passage to
  * highlight) at once, the rest on idle, so a 100 KB register chapter opens without a jank.
  */
-export function SectionBody({ blocks, target }: { blocks: readonly Block[]; target: number | null }) {
+export function SectionBody({
+  blocks,
+  target,
+  translated = false,
+}: {
+  blocks: readonly Block[];
+  target: number | null;
+  translated?: boolean;
+}) {
   const { t } = useTranslation("chip");
   const locale = useLocale();
+  const isEnglish = locale === SOURCE_LOCALE || !translated;
+  const info = isEnglish ? LOCALE_INFO[SOURCE_LOCALE] : LOCALE_INFO[locale];
   const weights = blocks.map(weightOf);
   const targetIndex =
     target === null
@@ -39,10 +49,10 @@ export function SectionBody({ blocks, target }: { blocks: readonly Block[]; targ
   }, [count, weights]);
   return (
     <>
-      {locale !== SOURCE_LOCALE ? (
+      {locale !== SOURCE_LOCALE && !translated ? (
         <p className={styles.englishNote}>{t("reader.englishNote")}</p>
       ) : null}
-      <div className={styles.body} lang="en" dir="ltr">
+      <div className={styles.body} lang={info.tag} dir={info.dir}>
         {blocks.slice(0, count).map((b, i) => (
           <BlockView key={i} block={b} />
         ))}

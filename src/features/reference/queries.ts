@@ -2,6 +2,7 @@ import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { env } from "@/config/env";
 import type { Locale } from "@/i18n/locales";
 import { fetchJson } from "@/lib/http";
+import { applyTranslatedSection, loadTranslatedSection } from "./localized-sections";
 import { ReferenceIndexSchema, SectionSchema } from "./schema";
 import { loadTitles, withTitle } from "./titles";
 
@@ -37,11 +38,12 @@ export const referenceSectionQuery = (id: string, locale: Locale) =>
   queryOptions({
     queryKey: ["reference", "section", id, locale] as const,
     queryFn: async ({ signal }) => {
-      const [section, titles] = await Promise.all([
+      const [section, titles, translated] = await Promise.all([
         fetchJson(url(env.referenceUrl ?? "./reference/", `sections/${encodeURIComponent(id)}.json`), SectionSchema, signal),
         loadTitles(locale),
+        loadTranslatedSection(locale, id),
       ]);
-      return withTitle(section, titles);
+      return applyTranslatedSection(withTitle(section, titles), translated);
     },
     staleTime: "static",
     gcTime: 10 * 60_000,

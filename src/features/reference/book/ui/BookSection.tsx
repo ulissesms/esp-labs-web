@@ -105,7 +105,7 @@ function SectionText({ id }: { id: string }) {
     <ReaderContext value={context}>
       <div ref={box} className={styles.text}>
         <KeyInfo info={collectKeyInfo(section.blocks)} />
-        <SectionBody blocks={section.blocks} target={null} />
+        <SectionBody blocks={section.blocks} target={null} translated={section.isTranslated} />
       </div>
     </ReaderContext>
   );

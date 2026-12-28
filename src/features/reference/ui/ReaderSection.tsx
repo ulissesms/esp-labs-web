@@ -63,7 +63,7 @@ export function ReaderSection({ id, titleId, onClose }: { id: string; titleId: s
         <div className={styles.measure}>
           {cited.length > 0 ? <WhyHere texts={cited} target={target} /> : null}
           <KeyInfo info={collectKeyInfo(section.blocks)} />
-          <SectionBody blocks={section.blocks} target={target} />
+          <SectionBody blocks={section.blocks} target={target} translated={section.isTranslated} />
           <ReaderFooter id={id} doc={section.doc} nav={nav} onClose={onClose} />
         </div>
       </div>
