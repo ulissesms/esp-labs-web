@@ -207,6 +207,7 @@
     "close": "Cerrar",
     "tagline": "Qué es esto, y qué no es.",
     "intro": "Una guía libre y gratuita del <b>ESP32-S3</b>: laboratorios prácticos que cableas y flasheas en una DevKitC-1 real, simuladores para probar sin placa, una placa en 3D con su pinout, un lector que explica el firmware línea a línea y la hoja de datos del chip hecha legible.",
+    "fork": "Esta versión es un fork del proyecto original, con actualizaciones y mejoras realizadas por <github>ulissesms</github>, y se libera de forma gratuita para su uso en el entorno <b>dukystudio</b> como incentivo para la mejora educativa de jóvenes y adultos.",
     "disclaimer": "Es un proyecto no oficial e independiente, sin relación con Espressif ni respaldado por ella. Cada laboratorio se construye y se ejecuta en una placa real, pero el cableado, los pinouts y las cifras se revisan, nunca se garantizan: las serigrafías de tu placa y los documentos de Espressif siempre mandan.",
     "feedback": "¿Has visto un error o quieres un laboratorio nuevo? <issues>Una incidencia en GitHub</issues> es la forma más rápida de arreglarlo.",
     "madeBy": "Hecho por <b>Abderrahmen Gharsallah (Abdu)</b>.",
@@ -216,6 +217,7 @@
     "links": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
+      "forkGithub": "GitHub (ulissesms)",
       "x": "X",
       "coffee": "Invítame a un café"
     },

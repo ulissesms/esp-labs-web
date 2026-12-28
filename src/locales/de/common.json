@@ -206,6 +206,7 @@
     "close": "Schließen",
     "tagline": "Was das ist, und was nicht.",
     "intro": "Ein freier, kostenloser Leitfaden zum <b>ESP32-S3</b>: Praxis-Labs, die du auf einem echten DevKitC-1 verdrahtest und flashst, Simulatoren zum Ausprobieren ohne Board, ein 3D-Board mit Pinbelegung, ein Reader, der die Firmware Zeile für Zeile erklärt, und das Datenblatt des Chips, lesbar gemacht.",
+    "fork": "Diese Version ist ein Fork des ursprünglichen Projekts, mit Aktualisierungen und Verbesserungen von <github>ulissesms</github>, kostenlos freigegeben für die Nutzung in der <b>dukystudio</b>-Umgebung zur Förderung der Bildung von Jugendlichen und Erwachsenen.",
     "disclaimer": "Dies ist ein inoffizielles, unabhängiges Projekt, weder mit Espressif verbunden noch von Espressif unterstützt. Jedes Lab wird auf einem echten Board gebaut und ausgeführt, aber Verdrahtung, Pinbelegung und Werte sind geprüft, nie garantiert: Die Beschriftung auf deinem Board und Espressifs eigene Dokumente haben immer Vorrang.",
     "feedback": "Einen Fehler entdeckt oder ein neues Lab gewünscht? <issues>Ein Issue auf GitHub</issues> ist der schnellste Weg zur Korrektur.",
     "madeBy": "Gemacht von <b>Abderrahmen Gharsallah (Abdu)</b>.",
@@ -215,6 +216,7 @@
     "links": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
+      "forkGithub": "GitHub (ulissesms)",
       "x": "X",
       "coffee": "Spendier mir einen Kaffee"
     },

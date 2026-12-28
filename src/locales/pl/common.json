@@ -234,6 +234,7 @@
     "close": "Zamknij",
     "tagline": "Czym to jest, a czym nie jest.",
     "intro": "Darmowy, otwarty przewodnik po <b>ESP32-S3</b>: praktyczne laboratoria, które podłączasz i wgrywasz na prawdziwą płytkę DevKitC-1, symulatory do wypróbowania bez płytki, płytka w 3D z wyprowadzeniami, czytnik objaśniający firmware linia po linii i karta katalogowa układu w czytelnej formie.",
+    "fork": "Ta wersja jest forkiem oryginalnego projektu, z aktualizacjami i ulepszeniami wprowadzonymi przez <github>ulissesms</github>, udostępniona bezpłatnie w środowisku <b>dukystudio</b> jako wsparcie dla rozwoju edukacji młodzieży i dorosłych.",
     "disclaimer": "To nieoficjalny, niezależny projekt, niezwiązany z firmą Espressif ani przez nią nie popierany. Każde laboratorium jest zbudowane i uruchomione na prawdziwej płytce, ale okablowanie, wyprowadzenia i wartości są sprawdzane, nigdy gwarantowane: oznaczenia na Twojej płytce i dokumenty Espressif są zawsze ważniejsze.",
     "feedback": "Widzisz błąd albo chcesz nowe laboratorium? <issues>Zgłoszenie na GitHubie</issues> to najszybszy sposób, by to naprawić.",
     "madeBy": "Autor: <b>Abderrahmen Gharsallah (Abdu)</b>.",
@@ -243,6 +244,7 @@
     "links": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
+      "forkGithub": "GitHub (ulissesms)",
       "x": "X",
       "coffee": "Postaw mi kawę"
     },

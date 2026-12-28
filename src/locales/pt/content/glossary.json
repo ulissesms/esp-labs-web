@@ -58,7 +58,7 @@
     "arrow": {
       "short": "Usa um membro da coisa para a qual um ponteiro aponta: <code>p->x</code> é o mesmo que <code>(*p).x</code>.",
       "simple": "Um ponto (<code>.</code>) fala com um objeto que você segura; a seta fala com um objeto do qual você só tem o endereço.",
-      "deep": "Acesso de membro atrav?s de um ponteiro. Handlers da Web recebem <code>AsyncWebServerRequest *req</code>, ent?o ? <code>req->send(...)</code>. Seguir um <code>nullptr</code> derruba o ESP32 com um p?nico LoadProhibited ou StoreProhibited, por isso os ponteiros s?o verificados primeiro."
+      "deep": "Acesso de membro através de um ponteiro. Handlers da Web recebem <code>AsyncWebServerRequest *req</code>, então é <code>req->send(...)</code>. Seguir um <code>nullptr</code> derruba o ESP32 com um pânico LoadProhibited ou StoreProhibited, por isso os ponteiros são verificados primeiro."
     },
     "maths": {
       "short": "Ajudantes matemáticos da biblioteca C: seno, cosseno, raiz quadrada, arredondamento, valor absoluto e amigos.",
