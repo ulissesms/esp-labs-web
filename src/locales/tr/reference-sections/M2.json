@@ -1,0 +1,15 @@
+{
+  "title": "Blok diyagramı",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "Şekil M2-1. ESP32-S3-WROOM-1 blok diyagramı"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "Şekil M2-2. ESP32-S3-WROOM-1U blok diyagramı"
+    }
+  ]
+}

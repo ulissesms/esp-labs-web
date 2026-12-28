@@ -1,0 +1,137 @@
+{
+  "title": "Perfil de reflow",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Solde o módulo em um único ciclo de reflow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-12-1.png",
+      "alt": "Figura M12-1. Perfil de reflow"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Valores do perfil mostrados na figura: rampa de subida "
+            },
+            {
+              "t": "num",
+              "v": "25 – 150 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": ", 60 – 90 s, "
+            },
+            {
+              "t": "num",
+              "v": "1 – 3 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": "/s, pré-aquecimento "
+            },
+            {
+              "t": "num",
+              "v": "150 – 200 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": ", 60 – 120 s, soldagem > "
+            },
+            {
+              "t": "num",
+              "v": "217 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": ", 60 – 90 s, resfriamento < "
+            },
+            {
+              "t": "num",
+              "v": "180 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": ", –5 ~ "
+            },
+            {
+              "t": "num",
+              "v": "–1 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": "/s."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Temperatura de pico: "
+            },
+            {
+              "t": "num",
+              "v": "235 – 250 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Tempo de pico: 30 – 70 s."
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Tempo de soldagem: > 30 s."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "Solda: sem chumbo Sn-Ag-Cu (SAC305)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

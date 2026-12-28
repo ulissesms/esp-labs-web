@@ -1,0 +1,70 @@
+{
+  "title": "Condizioni di conservazione",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "I prodotti sigillati in sacchetti barriera all’umidità (MBB) vanno conservati senza condensa a < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " e 90% UR."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Il modulo ha livello di sensibilità all’umidità (MSL) 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Dopo l’apertura, il modulo va saldato entro 168 ore a 25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " e 60% UR."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Se le condizioni non sono rispettate, il modulo deve essere sottoposto a baking."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

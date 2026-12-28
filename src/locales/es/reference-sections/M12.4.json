@@ -1,0 +1,37 @@
+{
+  "title": "Vibración ultrasónica",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Evita exponer los módulos Espressif a vibraciones de equipos ultrasónicos, como soldadores o limpiadores ultrasónicos."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Esta vibración puede inducir resonancia en el cristal interno del módulo y provocar fallos o averías."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Como consecuencia, el módulo puede dejar de funcionar o deteriorar su rendimiento."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

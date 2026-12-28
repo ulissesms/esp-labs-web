@@ -1,0 +1,53 @@
+{
+  "title": "Descarga electrostática (ESD)",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Modelo de cuerpo humano (HBM): "
+                  },
+                  {
+                    "t": "num",
+                    "v": "±2000 V",
+                    "k": "voltage"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Modelo de dispositivo cargado (CDM): "
+                  },
+                  {
+                    "t": "num",
+                    "v": "±500 V",
+                    "k": "voltage"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

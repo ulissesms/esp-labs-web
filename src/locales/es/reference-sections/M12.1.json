@@ -1,0 +1,70 @@
+{
+  "title": "Condiciones de almacenamiento",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Los productos sellados en bolsas barrera contra la humedad (MBB) deben almacenarse en un ambiente sin condensación de < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " y 90% HR."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "El módulo tiene nivel de sensibilidad a la humedad (MSL) 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Tras abrir el paquete, debe soldarse en un plazo de 168 horas bajo condiciones de fábrica de 25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " y 60% HR."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Si no se cumplen estas condiciones, es necesario hornear el módulo."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

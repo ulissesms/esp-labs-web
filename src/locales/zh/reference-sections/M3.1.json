@@ -1,0 +1,112 @@
+{
+  "title": "引脚布局",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "下面的引脚图展示了模组上各引脚的大致位置。"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "实际按比例绘制的尺寸图请参阅 "
+            },
+            {
+              "t": "xref",
+              "id": "M10.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "图 M10-1"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-3-1.png",
+      "alt": "图 M3-1. 引脚布局（俯视图）"
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 3,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "注意："
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " 该引脚图适用于 ESP32-S3-WROOM-1 和 ESP32-S3-WROOM-1U，但后者没有天线净空区。"
+                }
+              ]
+            },
+            {
+              "n": 4,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "关于底板上模组天线净空区的更多信息，请参阅 "
+                },
+                {
+                  "t": "link",
+                  "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "ESP32-S3 Hardware Design Guidelines"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " 中的章节 "
+                },
+                {
+                  "t": "i",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "General Principles of PCB Layout for Modules"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Ultrasonik titreşim",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Espressif modüllerini ultrasonik kaynak veya temizleyici gibi cihazların titreşimlerine maruz bırakmayın."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Bu titreşim modül içindeki kristalde rezonansa yol açarak arızaya veya bozulmaya neden olabilir."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sonuç olarak modül çalışmayı durdurabilir veya performansı düşebilir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

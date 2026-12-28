@@ -1,0 +1,53 @@
+{
+  "title": "Elektrostatische Entladung (ESD)",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Human Body Model (HBM): "
+                  },
+                  {
+                    "t": "num",
+                    "v": "±2000 V",
+                    "k": "voltage"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Charged-Device Model (CDM): "
+                  },
+                  {
+                    "t": "num",
+                    "v": "±500 V",
+                    "k": "voltage"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

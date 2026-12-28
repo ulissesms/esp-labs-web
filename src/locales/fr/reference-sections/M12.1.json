@@ -1,0 +1,70 @@
+{
+  "title": "Conditions de stockage",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Les produits scellés en sachets barrière à l’humidité (MBB) doivent être stockés sans condensation à < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " et 90 % HR."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Le module est classé niveau de sensibilité à l’humidité (MSL) 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Après ouverture, le module doit être soudé sous 168 heures en conditions d’usine 25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " et 60 % HR."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Si ces conditions ne sont pas respectées, le module doit être étuvé (baking)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

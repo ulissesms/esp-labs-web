@@ -1,0 +1,112 @@
+{
+  "title": "ピン配置",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "以下のピン図はモジュール上のピンの概略位置を示しています。"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "実際の縮尺図については "
+            },
+            {
+              "t": "xref",
+              "id": "M10.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "図 M10-1"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-3-1.png",
+      "alt": "図 M3-1. ピン配置（上面図）"
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 3,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "注意:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " このピン図は ESP32-S3-WROOM-1 と ESP32-S3-WROOM-1U に適用されますが、後者にはアンテナ禁止領域がありません。"
+                }
+              ]
+            },
+            {
+              "n": 4,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ベースボード上のアンテナ禁止領域の詳細は "
+                },
+                {
+                  "t": "link",
+                  "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "ESP32-S3 Hardware Design Guidelines"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " のセクション "
+                },
+                {
+                  "t": "i",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "General Principles of PCB Layout for Modules"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

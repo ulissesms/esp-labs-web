@@ -1,0 +1,104 @@
+{
+  "title": "Accensione e reset del chip",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sequenza e temporizzazione di accensione e reset (t_STBL ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ", t_RST ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ") sono identiche al chip: vedi "
+            },
+            {
+              "t": "xref",
+              "id": "C2.5.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.5.3 Accensione e reset"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sul modulo, il pin "
+            },
+            {
+              "t": "field",
+              "v": "CHIP_PU"
+            },
+            {
+              "t": "text",
+              "v": " del chip è esposto come "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "EN"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "V_IL_nRST per il modulo è nella "
+            },
+            {
+              "t": "xref",
+              "id": "M6.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabella M6-3"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

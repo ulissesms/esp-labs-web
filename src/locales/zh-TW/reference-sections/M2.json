@@ -1,0 +1,15 @@
+{
+  "title": "方塊圖",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "圖 M2-1. ESP32-S3-WROOM-1 方塊圖"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "圖 M2-2. ESP32-S3-WROOM-1U 方塊圖"
+    }
+  ]
+}

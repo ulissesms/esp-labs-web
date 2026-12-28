@@ -1,0 +1,15 @@
+{
+  "title": "Diagrama de bloques",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "Figura M2-1. Diagrama de bloques de ESP32-S3-WROOM-1"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "Figura M2-2. Diagrama de bloques de ESP32-S3-WROOM-1U"
+    }
+  ]
+}

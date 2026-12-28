@@ -1,0 +1,15 @@
+{
+  "title": "ブロック図",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "図 M2-1. ESP32-S3-WROOM-1 ブロック図"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "図 M2-2. ESP32-S3-WROOM-1U ブロック図"
+    }
+  ]
+}

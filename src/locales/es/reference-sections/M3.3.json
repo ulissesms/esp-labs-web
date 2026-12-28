@@ -1,0 +1,163 @@
+{
+  "title": "Notas de pines específicas del módulo",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Los pines "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO35",
+                    "n": 35
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO36",
+                    "n": 36
+                  },
+                  {
+                    "t": "text",
+                    "v": " y "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO37",
+                    "n": 37
+                  },
+                  {
+                    "t": "text",
+                    "v": " (pines 28 ~ 30) no están disponibles en módulos con Octal "
+                  },
+                  {
+                    "t": "block",
+                    "v": "SPI",
+                    "id": "spi"
+                  },
+                  {
+                    "t": "text",
+                    "v": " "
+                  },
+                  {
+                    "t": "block",
+                    "v": "PSRAM",
+                    "id": "flash-psram"
+                  },
+                  {
+                    "t": "text",
+                    "v": " (ver nota [b] arriba)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "pin",
+                    "v": "GPIO47",
+                    "n": 47
+                  },
+                  {
+                    "t": "text",
+                    "v": " y "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "GPIO48",
+                    "n": 48
+                  },
+                  {
+                    "t": "text",
+                    "v": " operan a "
+                  },
+                  {
+                    "t": "num",
+                    "v": "1.8 V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " en módulos con ESP32-S3R16V (ver nota [c] arriba)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "No todas las señales de E/S del chip están expuestas en el módulo (hasta 36 GPIOs, 4 de strapping), por lo que parte de la información de la "
+                  },
+                  {
+                    "t": "xref",
+                    "id": "C2",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "hoja de datos del chip"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " y del manual técnico puede no aplicarse a ESP32-S3-WROOM-1 y -1U."
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Para más detalles sobre señales de periféricos, consulta el Manual de Referencia Técnica ESP32-S3, sección "
+                  },
+                  {
+                    "t": "i",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Peripheral Signals via GPIO Matrix"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (ver Parte T, capítulo IO MUX y GPIO Matrix)."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

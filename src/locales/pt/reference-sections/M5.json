@@ -1,0 +1,168 @@
+{
+  "title": "Periféricos",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "As descrições de periféricos da folha de dados do módulo ("
+            },
+            {
+              "t": "block",
+              "v": "UART",
+              "id": "uart"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2C",
+              "id": "i2c"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2S",
+              "id": "i2s"
+            },
+            {
+              "t": "text",
+              "v": ", LCD e câmera, "
+            },
+            {
+              "t": "block",
+              "v": "SPI",
+              "id": "spi"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "TWAI",
+              "id": "twai"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB OTG",
+              "id": "usb-otg"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB Serial/JTAG",
+              "id": "usb-serial-jtag"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SD/MMC",
+              "id": "sdmmc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "MCPWM",
+              "id": "mcpwm"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "RMT",
+              "id": "rmt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "PCNT",
+              "id": "pcnt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SAR ADC",
+              "id": "adc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "temperature sensor",
+              "id": "temp-sensor"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "touch sensor",
+              "id": "touch"
+            },
+            {
+              "t": "text",
+              "v": ") repetem a descrição funcional do chip e estão cobertas na folha de dados do chip e nos capítulos da Parte T."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "A disponibilidade de pinos específica do módulo está em "
+            },
+            {
+              "t": "xref",
+              "id": "M3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "M3.3 Notas de pinos específicas do módulo"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

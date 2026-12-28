@@ -1,0 +1,104 @@
+{
+  "title": "Inicialização e reset do chip",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "A sequência e os tempos de inicialização e reset (t_STBL ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ", t_RST ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ") são iguais aos do chip: veja "
+            },
+            {
+              "t": "xref",
+              "id": "C2.5.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.5.3 Inicialização e reset do chip"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "No módulo, o pino "
+            },
+            {
+              "t": "field",
+              "v": "CHIP_PU"
+            },
+            {
+              "t": "text",
+              "v": " do chip é exposto como "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "EN"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "O valor de V_IL_nRST para o módulo está na "
+            },
+            {
+              "t": "xref",
+              "id": "M6.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabela M6-3"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Mise sous tension et réinitialisation",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "La séquence et la temporisation de mise sous tension et reset (t_STBL ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ", t_RST ≥ "
+            },
+            {
+              "t": "num",
+              "v": "50 µs",
+              "k": "time"
+            },
+            {
+              "t": "text",
+              "v": ") sont identiques à la puce : voir "
+            },
+            {
+              "t": "xref",
+              "id": "C2.5.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.5.3 Mise sous tension et reset"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sur le module, la broche "
+            },
+            {
+              "t": "field",
+              "v": "CHIP_PU"
+            },
+            {
+              "t": "text",
+              "v": " est exposée sous le nom "
+            },
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "EN"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "V_IL_nRST pour le module figure dans le "
+            },
+            {
+              "t": "xref",
+              "id": "M6.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tableau M6-3"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

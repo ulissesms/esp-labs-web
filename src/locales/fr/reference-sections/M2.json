@@ -1,0 +1,15 @@
+{
+  "title": "Schéma bloc",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "Figure M2-1. Schéma bloc de l’ESP32-S3-WROOM-1"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "Figure M2-2. Schéma bloc de l’ESP32-S3-WROOM-1U"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "مخطط الكتل",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "الشكل M2-1. مخطط كتل ESP32-S3-WROOM-1"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "الشكل M2-2. مخطط كتل ESP32-S3-WROOM-1U"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Pin yerleşimi",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Aşağıdaki pin diyagramı modül üzerindeki pinlerin yaklaşık konumlarını gösterir."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Ölçekli gerçek çizim için lütfen "
+            },
+            {
+              "t": "xref",
+              "id": "M10.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Şekil M10-1"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-3-1.png",
+      "alt": "Şekil M3-1. Pin yerleşimi (üstten görünüm)"
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 3,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Not:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " Pin diyagramı ESP32-S3-WROOM-1 ve ESP32-S3-WROOM-1U için geçerlidir ancak ikincisinde anten yasak bölgesi yoktur."
+                }
+              ]
+            },
+            {
+              "n": 4,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Ana kart üzerindeki anten yasak bölgesi hakkında daha fazla bilgi için bkz. "
+                },
+                {
+                  "t": "link",
+                  "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "ESP32-S3 Hardware Design Guidelines"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": ", Bölüm "
+                },
+                {
+                  "t": "i",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "General Principles of PCB Layout for Modules"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

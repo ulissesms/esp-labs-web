@@ -1,0 +1,112 @@
+{
+  "title": "Disposición de pines",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "El diagrama de pines inferior muestra la ubicación aproximada de los pines en el módulo."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Para el diagrama real a escala, consulta la "
+            },
+            {
+              "t": "xref",
+              "id": "M10.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Figura M10-1"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-3-1.png",
+      "alt": "Figura M3-1. Disposición de pines (vista superior)"
+    },
+    {
+      "t": "quote",
+      "c": [
+        {
+          "t": "p",
+          "s": [
+            {
+              "n": 3,
+              "warn": true,
+              "c": [
+                {
+                  "t": "b",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "Nota:"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": " El diagrama es aplicable a ESP32-S3-WROOM-1 y ESP32-S3-WROOM-1U, pero este último no tiene zona de exclusión de antena."
+                }
+              ]
+            },
+            {
+              "n": 4,
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Para saber más sobre la zona de exclusión de la antena en la placa base, consulta "
+                },
+                {
+                  "t": "link",
+                  "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "ESP32-S3 Hardware Design Guidelines"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": ", sección "
+                },
+                {
+                  "t": "i",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "General Principles of PCB Layout for Modules"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

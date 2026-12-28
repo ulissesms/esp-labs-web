@@ -1,0 +1,163 @@
+{
+  "title": "Modüle özel pin notları",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pinler "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO35",
+                    "n": 35
+                  },
+                  {
+                    "t": "text",
+                    "v": ", "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO36",
+                    "n": 36
+                  },
+                  {
+                    "t": "text",
+                    "v": " ve "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "IO37",
+                    "n": 37
+                  },
+                  {
+                    "t": "text",
+                    "v": " (pin 28 ~ 30) Octal "
+                  },
+                  {
+                    "t": "block",
+                    "v": "SPI",
+                    "id": "spi"
+                  },
+                  {
+                    "t": "text",
+                    "v": " "
+                  },
+                  {
+                    "t": "block",
+                    "v": "PSRAM",
+                    "id": "flash-psram"
+                  },
+                  {
+                    "t": "text",
+                    "v": " içeren modüllerde kullanılamaz (yukarıdaki [b] notuna bakın)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "pin",
+                    "v": "GPIO47",
+                    "n": 47
+                  },
+                  {
+                    "t": "text",
+                    "v": " ve "
+                  },
+                  {
+                    "t": "pin",
+                    "v": "GPIO48",
+                    "n": 48
+                  },
+                  {
+                    "t": "text",
+                    "v": " pinleri ESP32-S3R16V içeren modüllerde "
+                  },
+                  {
+                    "t": "num",
+                    "v": "1.8 V",
+                    "k": "voltage"
+                  },
+                  {
+                    "t": "text",
+                    "v": " seviyesinde çalışır (yukarıdaki [c] notuna bakın)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Çipin tüm IO sinyalleri modülde dışarı verilmediğinden (en fazla 36 GPIO, 4'ü strapping), "
+                  },
+                  {
+                    "t": "xref",
+                    "id": "C2",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "çip veri sayfası"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " ve teknik referans kılavuzundaki bazı bilgiler WROOM-1 ve -1U için geçerli olmayabilir."
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Çevre birimi sinyalleri için bkz. ESP32-S3 Technical Reference Manual, Bölüm "
+                  },
+                  {
+                    "t": "i",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Peripheral Signals via GPIO Matrix"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " (Bölüm T, IO MUX ve GPIO Matrix)."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

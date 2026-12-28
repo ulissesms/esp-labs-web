@@ -1,0 +1,70 @@
+{
+  "title": "Warunki przechowywania",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Produkty zapakowane w worki barierowe (MBB) należy przechowywać bez kondensacji w temperaturze < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " i wilgotności 90% RH."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Moduł ma poziom wrażliwości na wilgoć (MSL) 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Po rozpakowaniu moduł należy przylutować w ciągu 168 godzin w warunkach 25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " i 60% RH."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Jeśli warunki nie są spełnione, moduł należy wygrzać (baking)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

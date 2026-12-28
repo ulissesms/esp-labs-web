@@ -1,0 +1,15 @@
+{
+  "title": "Blockdiagramm",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "Abbildung M2-1. ESP32-S3-WROOM-1 Blockdiagramm"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "Abbildung M2-2. ESP32-S3-WROOM-1U Blockdiagramm"
+    }
+  ]
+}

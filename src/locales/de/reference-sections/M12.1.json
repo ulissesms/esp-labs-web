@@ -1,0 +1,70 @@
+{
+  "title": "Lagerbedingungen",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Produkte in versiegelten Feuchtigkeitsschutzbeuteln (MBB) müssen in einer nicht kondensierenden Umgebung bei < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " und 90 % rel. Luftfeuchte gelagert werden."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Das Modul hat die Feuchtigkeitsempfindlichkeitsstufe (MSL) 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Nach dem Öffnen muss das Modul innerhalb von 168 Stunden bei 25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " und 60 % rel. Luftfeuchte gelötet werden."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Werden die Bedingungen nicht eingehalten, muss das Modul gebacken werden."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "title": "Çevre birimleri",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Modül veri sayfasındaki çevre birimi açıklamaları ("
+            },
+            {
+              "t": "block",
+              "v": "UART",
+              "id": "uart"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2C",
+              "id": "i2c"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2S",
+              "id": "i2s"
+            },
+            {
+              "t": "text",
+              "v": ", LCD ve kamera, "
+            },
+            {
+              "t": "block",
+              "v": "SPI",
+              "id": "spi"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "TWAI",
+              "id": "twai"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB OTG",
+              "id": "usb-otg"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB Serial/JTAG",
+              "id": "usb-serial-jtag"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SD/MMC",
+              "id": "sdmmc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "MCPWM",
+              "id": "mcpwm"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "RMT",
+              "id": "rmt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "PCNT",
+              "id": "pcnt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SAR ADC",
+              "id": "adc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "temperature sensor",
+              "id": "temp-sensor"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "touch sensor",
+              "id": "touch"
+            },
+            {
+              "t": "text",
+              "v": ") çip işlevsel açıklamasını tekrarlar ve çip veri sayfası ile Bölüm T'de ele alınır."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Modüle özel pin kullanılabilirliği burada verilmiştir: "
+            },
+            {
+              "t": "xref",
+              "id": "M3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "M3.3 Modüle özel pin notları"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

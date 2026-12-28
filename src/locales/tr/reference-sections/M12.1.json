@@ -1,0 +1,70 @@
+{
+  "title": "Depolama koşulları",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Nem bariyerli torbalarda (MBB) mühürlü ürünler yoğuşmasız ortamda < "
+            },
+            {
+              "t": "num",
+              "v": "40 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": " ve %90 bağıl nemde saklanmalıdır."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Modülün nem duyarlılık seviyesi (MSL) 3'tür."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "warn": true,
+          "c": [
+            {
+              "t": "text",
+              "v": "Paket açıldıktan sonra modül fabrika koşullarında (25±"
+            },
+            {
+              "t": "num",
+              "v": "5 °C",
+              "k": "other"
+            },
+            {
+              "t": "text",
+              "v": ", %60 RH) 168 saat içinde lehimlenmelidir."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Yukarıdaki koşullar sağlanmazsa modülün fırınlanması gerekir."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

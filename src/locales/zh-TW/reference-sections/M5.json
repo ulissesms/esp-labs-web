@@ -1,0 +1,168 @@
+{
+  "title": "周邊",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "模組資料手冊中的周邊說明（"
+            },
+            {
+              "t": "block",
+              "v": "UART",
+              "id": "uart"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2C",
+              "id": "i2c"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "I2S",
+              "id": "i2s"
+            },
+            {
+              "t": "text",
+              "v": "、LCD 與攝影機、"
+            },
+            {
+              "t": "block",
+              "v": "SPI",
+              "id": "spi"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "TWAI",
+              "id": "twai"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB OTG",
+              "id": "usb-otg"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "USB Serial/JTAG",
+              "id": "usb-serial-jtag"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SD/MMC",
+              "id": "sdmmc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "MCPWM",
+              "id": "mcpwm"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "RMT",
+              "id": "rmt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "PCNT",
+              "id": "pcnt"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "SAR ADC",
+              "id": "adc"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "temperature sensor",
+              "id": "temp-sensor"
+            },
+            {
+              "t": "text",
+              "v": ", "
+            },
+            {
+              "t": "block",
+              "v": "touch sensor",
+              "id": "touch"
+            },
+            {
+              "t": "text",
+              "v": "）與晶片功能說明重複，詳見晶片資料手冊與第 T 部分各章。"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "模組特定的腳位可用性見 "
+            },
+            {
+              "t": "xref",
+              "id": "M3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "M3.3 模組專用腳位說明"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

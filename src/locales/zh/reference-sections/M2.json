@@ -1,0 +1,15 @@
+{
+  "title": "框图",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "图 M2-1. ESP32-S3-WROOM-1 框图"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "图 M2-2. ESP32-S3-WROOM-1U 框图"
+    }
+  ]
+}

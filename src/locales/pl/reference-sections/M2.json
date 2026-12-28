@@ -1,0 +1,15 @@
+{
+  "title": "Schemat blokowy",
+  "blocks": [
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-1.png",
+      "alt": "Rysunek M2-1. Schemat blokowy ESP32-S3-WROOM-1"
+    },
+    {
+      "t": "fig",
+      "src": "images/mod-fig-2-2.png",
+      "alt": "Rysunek M2-2. Schemat blokowy ESP32-S3-WROOM-1U"
+    }
+  ]
+}
