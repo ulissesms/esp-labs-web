@@ -34,7 +34,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Complies with IEEE 802.11b/g/n"
+                    "v": "IEEE 802.11b/g/n uyumlu"
                   }
                 ]
               }
@@ -50,7 +50,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supports "
+                    "v": "Desteklenen bant genişliği: "
                   },
                   {
                     "t": "num",
@@ -59,7 +59,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " and "
+                    "v": " ve "
                   },
                   {
                     "t": "num",
@@ -68,7 +68,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " bandwidth in "
+                    "v": " ("
                   },
                   {
                     "t": "num",
@@ -77,7 +77,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " band"
+                    "v": " bandında)"
                   }
                 ]
               }
@@ -93,7 +93,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "1T1R mode with data rate up to "
+                    "v": "1T1R modu, veri hızı en fazla "
                   },
                   {
                     "t": "num",
@@ -146,7 +146,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Immediate Block ACK"
+                    "v": "Anında Block ACK"
                   }
                 ]
               }
@@ -162,7 +162,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fragmentation and defragmentation"
+                    "v": "Parçalama ve yeniden birleştirme"
                   }
                 ]
               }
@@ -178,7 +178,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Automatic Beacon monitoring (hardware TSF)"
+                    "v": "Otomatik Beacon izleme (donanımsal TSF)"
                   }
                 ]
               }
@@ -194,7 +194,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four virtual Wi-Fi interfaces"
+                    "v": "Dört sanal Wi-Fi arayüzü"
                   }
                 ]
               }
@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Simultaneous support for Infrastructure BSS in Station, SoftAP, or Station + SoftAP modes."
+                    "v": "Station, SoftAP veya Station + SoftAP modlarında eşzamanlı destek."
                   }
                 ]
               },
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Note that when ESP32-S3 scans in Station mode, the SoftAP channel will change along with the Station channel"
+                    "v": "Not: ESP32-S3 Station modunda tarama yaparken SoftAP kanalı da Station kanalıyla birlikte değişir"
                   }
                 ]
               }
@@ -235,7 +235,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna diversity"
+                    "v": "Anten çeşitliliği"
                   }
                 ]
               }
@@ -313,7 +313,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "High-power mode with up to "
+                    "v": "Yüksek güç modu, en fazla "
                   },
                   {
                     "t": "num",
@@ -322,7 +322,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " transmission power"
+                    "v": " iletim gücü"
                   }
                 ]
               }
@@ -386,7 +386,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Advertising Extensions"
+                    "v": "LE Yayın Uzantıları"
                   }
                 ]
               }
@@ -402,7 +402,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple Advertising Sets"
+                    "v": "Çoklu Yayın Kümeleri"
                   }
                 ]
               }
@@ -418,7 +418,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Channel Selection Algorithm #2"
+                    "v": "LE Kanal Seçim Algoritması #2"
                   }
                 ]
               }
@@ -434,7 +434,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "Aynı anteni paylaşan Wi-Fi ve Bluetooth için dahili birlikte çalışma mekanizması"
                   }
                 ]
               }
@@ -475,7 +475,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Xtensa dual-core "
+                    "v": "Xtensa çift çekirdekli "
                   },
                   {
                     "t": "num",
@@ -484,7 +484,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor"
+                    "v": " LX7 mikroişlemci"
                   }
                 ]
               }
@@ -521,7 +521,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "CoreMark score:"
+                    "v": "CoreMark puanı:"
                   }
                 ]
               }
@@ -540,7 +540,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two cores at "
+                          "v": "İki çekirdek @ "
                         },
                         {
                           "t": "num",
@@ -568,7 +568,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Five-stage pipeline"
+                    "v": "Beş aşamalı pipeline"
                   }
                 ]
               }
@@ -589,7 +589,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " data bus and dedicated SIMD instructions"
+                    "v": " veri yolu ve özel SIMD komutları"
                   }
                 ]
               }
@@ -605,7 +605,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Single precision floating point unit (FPU)"
+                    "v": "Tek duyarlıklı kayan nokta birimi (FPU)"
                   }
                 ]
               }
@@ -621,7 +621,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Ultra-Low-Power ("
+                    "v": "Ultra düşük güçlü ("
                   },
                   {
                     "t": "block",
@@ -630,7 +630,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ") coprocessors:"
+                    "v": ") yardımcı işlemciler:"
                   }
                 ]
               }
@@ -649,7 +649,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-RISC-V coprocessor"
+                          "v": "ULP-RISC-V yardımcı işlemcisi"
                         }
                       ]
                     }
@@ -665,7 +665,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-FSM coprocessor"
+                          "v": "ULP-FSM yardımcı işlemcisi"
                         }
                       ]
                     }
@@ -684,7 +684,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "General DMA controller, with 5 transmit channels and 5 receive channels"
+                    "v": "Genel DMA denetleyici (5 TX / 5 RX kanal)"
                   }
                 ]
               }
@@ -700,7 +700,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "L1 cache"
+                    "v": "L1 önbellek"
                   }
                 ]
               }
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "RTC içinde SRAM: "
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": " bellek, kullanıcı için en fazla 1792 bit"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "Desteklenen "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " protokolleri: flash, harici RAM ve diğer SPI cihazları için SPI, Dual SPI, Quad SPI, Octal SPI, QPI ve OPI"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "Önbellekli Flash denetleyicisi desteklenir"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "Devre içi Flash programlama (ICP) desteklenir"
                   }
                 ]
               }
@@ -910,7 +910,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 strapping GPIO"
                         }
                       ]
                     }
@@ -926,7 +926,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "GPIOs allocated for in-package memory:"
+                          "v": "Paket içi belleğe ayrılmış GPIO'lar:"
                         }
                       ]
                     }
@@ -945,7 +945,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "6 GPIOs for either in-package flash or "
+                                "v": "Paket içi flash veya "
                               },
                               {
                                 "t": "block",
@@ -966,7 +966,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "7 GPIOs when both in-package flash and PSRAM are integrated"
+                                "v": "Hem flash hem PSRAM entegre ise 7 GPIO"
                               }
                             ]
                           }
@@ -988,7 +988,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Connectivity interfaces:"
+                    "v": "Bağlantı arayüzleri:"
                   }
                 ]
               }
@@ -1007,7 +1007,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three "
+                          "v": "Üç "
                         },
                         {
                           "t": "block",
@@ -1016,7 +1016,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " arayüzü"
                         }
                       ]
                     }
@@ -1032,7 +1032,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "İki "
                         },
                         {
                           "t": "block",
@@ -1041,7 +1041,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " arayüzü"
                         }
                       ]
                     }
@@ -1057,7 +1057,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "İki "
                         },
                         {
                           "t": "block",
@@ -1066,7 +1066,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " arayüzü"
                         }
                       ]
                     }
@@ -1082,7 +1082,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "LCD interface"
+                          "v": "LCD arayüzü"
                         }
                       ]
                     }
@@ -1112,7 +1112,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " DVP camera interface"
+                          "v": " DVP kamera arayüzü"
                         }
                       ]
                     }
@@ -1128,7 +1128,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two SPI ports for communication with flash and RAM"
+                          "v": "Flash ve RAM için iki SPI portu"
                         }
                       ]
                     }
@@ -1144,7 +1144,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two general-purpose SPI ports"
+                          "v": "İki genel amaçlı SPI portu"
                         }
                       ]
                     }
@@ -1165,7 +1165,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, compatible with ISO 11898-1 (CAN Specification 2.0)"
+                          "v": " denetleyici, ISO 11898-1 (CAN 2.0) uyumlu"
                         }
                       ]
                     }
@@ -1181,7 +1181,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Full-speed "
+                          "v": "Tam hızlı "
                         },
                         {
                           "t": "block",
@@ -1207,7 +1207,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller"
+                          "v": " denetleyici"
                         }
                       ]
                     }
@@ -1228,7 +1228,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " host controller with 2 slots"
+                          "v": " 2 yuvalı ana denetleyici"
                         }
                       ]
                     }
@@ -1249,7 +1249,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, up to 8 channels"
+                          "v": " denetleyici, en fazla 8 kanal"
                         }
                       ]
                     }
@@ -1265,7 +1265,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two Motor Control PWM ("
+                          "v": "İki Motor Kontrol PWM ("
                         },
                         {
                           "t": "block",
@@ -1311,7 +1311,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Pulse count controller"
+                          "v": "Darbe sayma denetleyicisi"
                         }
                       ]
                     }
@@ -1330,7 +1330,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Analog signal processing:"
+                    "v": "Analog sinyal işleme:"
                   }
                 ]
               }
@@ -1349,7 +1349,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "İki "
                         },
                         {
                           "t": "num",
@@ -1358,7 +1358,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " SAR ADCs, up to 20 channels"
+                          "v": " SAR ADC, en fazla 20 kanal"
                         }
                       ]
                     }
@@ -1391,7 +1391,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "14 capacitive touch sensing IOs"
+                          "v": "14 kapasitif dokunmatik giriş"
                         }
                       ]
                     }
@@ -1410,7 +1410,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Timers:"
+                    "v": "Zamanlayıcılar:"
                   }
                 ]
               }
@@ -1429,7 +1429,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Four "
+                          "v": "Dört "
                         },
                         {
                           "t": "num",
@@ -1438,7 +1438,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " general-purpose timers"
+                          "v": " genel amaçlı zamanlayıcı"
                         }
                       ]
                     }
@@ -1459,7 +1459,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " system timer"
+                          "v": " sistem zamanlayıcısı"
                         }
                       ]
                     }
@@ -1475,7 +1475,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three watchdog timers"
+                          "v": "Üç watchdog zamanlayıcı"
                         }
                       ]
                     }
@@ -1519,7 +1519,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fine-resolution power control, including clock frequency, duty cycle, Wi-Fi operating modes, and individual internal component control"
+                    "v": "Hassas güç kontrolü (saat frekansı, görev döngüsü, Wi-Fi modları ve dahili bileşenler)"
                   }
                 ]
               }
@@ -1535,7 +1535,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep"
+                    "v": "Dört güç modu: Active, Modem-sleep, Light-sleep, Deep-sleep"
                   }
                 ]
               }
@@ -1572,7 +1572,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "RTC memory remains powered on in Deep-sleep mode"
+                    "v": "Deep-sleep modunda RTC belleği beslenmeye devam eder"
                   }
                 ]
               }
@@ -1613,7 +1613,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Secure boot - permission control on accessing internal and external memory"
+                    "v": "Güvenli önyükleme – dahili ve harici belleğe erişim kontrolü"
                   }
                 ]
               }
@@ -1629,7 +1629,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash encryption - memory encryption and decryption"
+                    "v": "Flash şifreleme – bellek şifreleme ve çözme"
                   }
                 ]
               }
@@ -1645,7 +1645,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Cryptographic hardware acceleration:"
+                    "v": "Kriptografik donanım hızlandırma:"
                   }
                 ]
               }
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " Accelerator (FIPS PUB 180-4)"
+                          "v": " hızlandırıcı (FIPS PUB 180-4)"
                         }
                       ]
                     }
@@ -1685,7 +1685,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "AES Accelerator (FIPS PUB 197)"
+                          "v": "AES hızlandırıcı (FIPS PUB 197)"
                         }
                       ]
                     }
@@ -1701,7 +1701,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Accelerator"
+                          "v": "RSA hızlandırıcı"
                         }
                       ]
                     }
@@ -1717,7 +1717,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "HMAC Accelerator"
+                          "v": "HMAC hızlandırıcı"
                         }
                       ]
                     }
@@ -1733,7 +1733,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Digital Signature Peripheral (RSA_DS)"
+                          "v": "RSA Dijital İmza Birimi (RSA_DS)"
                         }
                       ]
                     }
@@ -1749,7 +1749,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Random Number Generator ("
+                          "v": "Rastgele Sayı Üreteci ("
                         },
                         {
                           "t": "block",
@@ -1802,7 +1802,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna switches, RF balun, power amplifier, low-noise receive amplifier"
+                    "v": "Anten anahtarları, RF balun, güç yükselteci ve düşük gürültülü alıcı yükselteç"
                   }
                 ]
               }
@@ -1827,7 +1827,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11b transmission"
+                    "v": " (802.11b iletim gücü)"
                   }
                 ]
               }
@@ -1852,7 +1852,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11n transmission"
+                    "v": " (802.11n iletim gücü)"
                   }
                 ]
               }
@@ -1877,7 +1877,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of sensitivity for Bluetooth LE receiver ("
+                    "v": " (Bluetooth LE alıcı hassasiyeti: "
                   },
                   {
                     "t": "num",

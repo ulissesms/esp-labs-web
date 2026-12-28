@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Suporte simultâneo nos modos Station, SoftAP ou Station + SoftAP."
+                    "v": "Suporte simultâneo de Infrastructure BSS nos modos Station, SoftAP ou Station + SoftAP."
                   }
                 ]
               },
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Nota: ao escanear no modo Station, o canal SoftAP muda junto com o canal Station."
+                    "v": "Nota: ao escanear no modo Station, o canal SoftAP muda junto com o canal Station"
                   }
                 ]
               }
@@ -386,7 +386,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Advertising Extensions"
+                    "v": "Extensões de anúncio LE"
                   }
                 ]
               }
@@ -402,7 +402,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple Advertising Sets"
+                    "v": "Múltiplos conjuntos de anúncios"
                   }
                 ]
               }
@@ -418,7 +418,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Channel Selection Algorithm #2"
+                    "v": "Algoritmo de seleção de canal LE #2"
                   }
                 ]
               }
@@ -475,7 +475,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Xtensa dual-core "
+                    "v": "Microprocessador dual-core Xtensa "
                   },
                   {
                     "t": "num",
@@ -484,7 +484,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor"
+                    "v": " LX7"
                   }
                 ]
               }
@@ -521,7 +521,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "CoreMark score:"
+                    "v": "Pontuação CoreMark:"
                   }
                 ]
               }
@@ -540,7 +540,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two cores at "
+                          "v": "Dois núcleos a "
                         },
                         {
                           "t": "num",
@@ -621,7 +621,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Ultra-Low-Power ("
+                    "v": "Ultrabaixo consumo ("
                   },
                   {
                     "t": "block",
@@ -630,7 +630,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ") coprocessors:"
+                    "v": "):"
                   }
                 ]
               }
@@ -649,7 +649,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-RISC-V coprocessor"
+                          "v": "Coprocessador ULP-RISC-V"
                         }
                       ]
                     }
@@ -665,7 +665,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-FSM coprocessor"
+                          "v": "Coprocessador ULP-FSM"
                         }
                       ]
                     }
@@ -700,7 +700,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "L1 cache"
+                    "v": "Cache L1"
                   }
                 ]
               }
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "SRAM no RTC: "
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": " de memória, até 1792 bits para usuários"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "Protocolos "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " suportados: SPI, Dual SPI, Quad SPI, Octal SPI, QPI e OPI para flash, RAM externa e outros dispositivos SPI"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "Controlador Flash com cache suportado"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "Programação Flash em circuito (ICP) suportada"
                   }
                 ]
               }
@@ -926,7 +926,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "GPIOs allocated for in-package memory:"
+                          "v": "GPIOs alocados para memória no encapsulamento:"
                         }
                       ]
                     }
@@ -945,7 +945,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "6 GPIOs for either in-package flash or "
+                                "v": "6 GPIOs para flash ou "
                               },
                               {
                                 "t": "block",
@@ -966,7 +966,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "7 GPIOs when both in-package flash and PSRAM are integrated"
+                                "v": "7 GPIOs quando flash e PSRAM estão integradas"
                               }
                             ]
                           }
@@ -1007,7 +1007,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three "
+                          "v": "Três interfaces "
                         },
                         {
                           "t": "block",
@@ -1016,7 +1016,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1032,7 +1032,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "Duas interfaces "
                         },
                         {
                           "t": "block",
@@ -1041,7 +1041,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1057,7 +1057,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "Duas interfaces "
                         },
                         {
                           "t": "block",
@@ -1066,7 +1066,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1082,7 +1082,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "LCD interface"
+                          "v": "Interface LCD"
                         }
                       ]
                     }
@@ -1112,7 +1112,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " DVP camera interface"
+                          "v": " interface de câmera DVP"
                         }
                       ]
                     }
@@ -1128,7 +1128,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two SPI ports for communication with flash and RAM"
+                          "v": "Duas portas SPI para comunicação com flash e RAM"
                         }
                       ]
                     }
@@ -1144,7 +1144,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two general-purpose SPI ports"
+                          "v": "Duas portas SPI de uso geral"
                         }
                       ]
                     }
@@ -1165,7 +1165,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, compatible with ISO 11898-1 (CAN Specification 2.0)"
+                          "v": ", compatível com ISO 11898-1 (CAN 2.0)"
                         }
                       ]
                     }
@@ -1207,7 +1207,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller"
+                          "v": " controlador"
                         }
                       ]
                     }
@@ -1228,7 +1228,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " host controller with 2 slots"
+                          "v": " host com 2 slots"
                         }
                       ]
                     }
@@ -1249,7 +1249,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, up to 8 channels"
+                          "v": ", até 8 canais"
                         }
                       ]
                     }
@@ -1265,7 +1265,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two Motor Control PWM ("
+                          "v": "Dois PWM de controle de motor ("
                         },
                         {
                           "t": "block",
@@ -1311,7 +1311,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Pulse count controller"
+                          "v": "Controlador de contagem de pulsos"
                         }
                       ]
                     }
@@ -1349,7 +1349,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "Duas interfaces "
                         },
                         {
                           "t": "num",
@@ -1358,7 +1358,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " SAR ADCs, up to 20 channels"
+                          "v": " ADCs SAR, até 20 canais"
                         }
                       ]
                     }
@@ -1391,7 +1391,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "14 capacitive touch sensing IOs"
+                          "v": "14 E/S de toque capacitivo"
                         }
                       ]
                     }
@@ -1429,7 +1429,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Four "
+                          "v": "Quatro temporizadores de uso geral "
                         },
                         {
                           "t": "num",
@@ -1438,7 +1438,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " general-purpose timers"
+                          "v": ""
                         }
                       ]
                     }
@@ -1459,7 +1459,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " system timer"
+                          "v": " temporizador de sistema"
                         }
                       ]
                     }
@@ -1475,7 +1475,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three watchdog timers"
+                          "v": "Três temporizadores watchdog"
                         }
                       ]
                     }
@@ -1519,7 +1519,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fine-resolution power control, including clock frequency, duty cycle, Wi-Fi operating modes, and individual internal component control"
+                    "v": "Controle fino de energia (clock, ciclo de trabalho, modos Wi-Fi e componentes internos)"
                   }
                 ]
               }
@@ -1535,7 +1535,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep"
+                    "v": "Quatro modos de energia: Active, Modem-sleep, Light-sleep e Deep-sleep"
                   }
                 ]
               }
@@ -1613,7 +1613,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Secure boot - permission control on accessing internal and external memory"
+                    "v": "Inicialização segura – controle de permissão à memória interna e externa"
                   }
                 ]
               }
@@ -1629,7 +1629,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash encryption - memory encryption and decryption"
+                    "v": "Criptografia de Flash – criptografia e descriptografia de memória"
                   }
                 ]
               }
@@ -1645,7 +1645,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Cryptographic hardware acceleration:"
+                    "v": "Aceleração criptográfica em hardware:"
                   }
                 ]
               }
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " Accelerator (FIPS PUB 180-4)"
+                          "v": " acelerador (FIPS PUB 180-4)"
                         }
                       ]
                     }
@@ -1685,7 +1685,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "AES Accelerator (FIPS PUB 197)"
+                          "v": "Acelerador AES (FIPS PUB 197)"
                         }
                       ]
                     }
@@ -1701,7 +1701,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Accelerator"
+                          "v": "Acelerador RSA"
                         }
                       ]
                     }
@@ -1717,7 +1717,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "HMAC Accelerator"
+                          "v": "Acelerador HMAC"
                         }
                       ]
                     }
@@ -1733,7 +1733,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Digital Signature Peripheral (RSA_DS)"
+                          "v": "Periférico de assinatura digital RSA (RSA_DS)"
                         }
                       ]
                     }
@@ -1749,7 +1749,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Random Number Generator ("
+                          "v": "Gerador de números aleatórios ("
                         },
                         {
                           "t": "block",
@@ -1802,7 +1802,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna switches, RF balun, power amplifier, low-noise receive amplifier"
+                    "v": "Chaves de antena, balun RF, amplificador de potência e amplificador de recepção de baixo ruído"
                   }
                 ]
               }
@@ -1827,7 +1827,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11b transmission"
+                    "v": " de potência em transmissão 802.11b"
                   }
                 ]
               }
@@ -1852,7 +1852,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11n transmission"
+                    "v": " de potência em transmissão 802.11n"
                   }
                 ]
               }
@@ -1877,7 +1877,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of sensitivity for Bluetooth LE receiver ("
+                    "v": " de sensibilidade do receptor Bluetooth LE ("
                   },
                   {
                     "t": "num",

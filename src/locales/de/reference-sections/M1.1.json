@@ -110,7 +110,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " SRAM in RTC"
+                    "v": " SRAM im RTC"
                   }
                 ]
               }
@@ -503,7 +503,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", LCD interface, Camera interface, "
+                    "v": ", LCD-Schnittstelle, Kameraschnittstelle, "
                   },
                   {
                     "t": "block",
@@ -530,7 +530,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", remote control, pulse counter, "
+                    "v": ", Fernbedienung, Pulszähler, "
                   },
                   {
                     "t": "block",
@@ -539,7 +539,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", full-speed USB 2.0 OTG, "
+                    "v": ", Full-Speed-USB-2.0-OTG, "
                   },
                   {
                     "t": "block",
@@ -548,7 +548,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " controller, "
+                    "v": "-Controller, "
                   },
                   {
                     "t": "block",
@@ -566,7 +566,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " host controller, "
+                    "v": "-Host-Controller, "
                   },
                   {
                     "t": "block",
@@ -584,7 +584,7 @@
                   },
                   {
                     "t": "text",
-                    "v": "® controller (compatible with ISO 11898-1), "
+                    "v": "®-Controller (kompatibel mit ISO 11898-1), "
                   },
                   {
                     "t": "block",
@@ -611,7 +611,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", timers and watchdogs"
+                    "v": ", Timer und Watchdogs"
                   }
                 ]
               }
@@ -631,7 +631,7 @@
               "c": [
                 {
                   "t": "text",
-                  "v": "Integrierte Komponenten"
+                  "v": "Integrierte Komponenten auf dem Modul"
                 }
               ]
             }

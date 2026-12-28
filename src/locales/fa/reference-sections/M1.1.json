@@ -33,7 +33,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3 series of SoCs embedded, Xtensa® dual-core "
+                    "v": "سری SoCهای ESP32-S3 داخلی، ریزپردازنده دوهسته‌ای Xtensa® "
                   },
                   {
                     "t": "num",
@@ -42,7 +42,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor (with single precision FPU), up to "
+                    "v": " LX7 (با FPU تک‌دقتی)، تا "
                   },
                   {
                     "t": "num",
@@ -68,7 +68,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " ROM"
+                    "v": " حافظه ROM"
                   }
                 ]
               }
@@ -89,7 +89,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " SRAM"
+                    "v": " حافظه SRAM"
                   }
                 ]
               }
@@ -110,7 +110,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " SRAM in RTC"
+                    "v": " حافظه SRAM در RTC"
                   }
                 ]
               }
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "A-MPDU and A-MSDU aggregation"
+                    "v": "تجمیع A-MPDU و A-MSDU"
                   }
                 ]
               }
@@ -240,7 +240,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " guard interval support"
+                    "v": " پشتیبانی از بازه محافظ"
                   }
                 ]
               }
@@ -256,7 +256,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Center frequency range of operating channel: "
+                    "v": "محدوده فرکانس مرکزی کانال کاری: "
                   },
                   {
                     "t": "num",
@@ -371,7 +371,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Advertising extensions"
+                    "v": "افزونه‌های تبلیغاتی (Advertising)"
                   }
                 ]
               }
@@ -387,7 +387,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple advertisement sets"
+                    "v": "چندین مجموعه تبلیغاتی"
                   }
                 ]
               }
@@ -403,7 +403,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Channel selection algorithm #2"
+                    "v": "الگوریتم انتخاب کانال شماره ۲"
                   }
                 ]
               }
@@ -419,7 +419,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "مکانیسم همزیستی داخلی بین Wi-Fi و بلوتوث برای اشتراک یک آنتن"
                   }
                 ]
               }
@@ -460,7 +460,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "36 GPIOs"
+                    "v": "36 پایه GPIO"
                   }
                 ]
               }
@@ -479,7 +479,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 پایه GPIO تنظیمات اولیه (strapping)"
                         }
                       ]
                     }
@@ -503,7 +503,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", LCD interface, Camera interface, "
+                    "v": "، رابط LCD، رابط دوربین، "
                   },
                   {
                     "t": "block",
@@ -530,7 +530,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", remote control, pulse counter, "
+                    "v": "، کنترل از راه دور، شمارنده پالس، "
                   },
                   {
                     "t": "block",
@@ -539,7 +539,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", full-speed USB 2.0 OTG, "
+                    "v": "، USB 2.0 OTG پرسرعت، "
                   },
                   {
                     "t": "block",
@@ -548,7 +548,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " controller, "
+                    "v": " کنترلر، "
                   },
                   {
                     "t": "block",
@@ -566,7 +566,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " host controller, "
+                    "v": " کنترلر میزبان، "
                   },
                   {
                     "t": "block",
@@ -584,7 +584,7 @@
                   },
                   {
                     "t": "text",
-                    "v": "® controller (compatible with ISO 11898-1), "
+                    "v": "® کنترلر (سازگار با ISO 11898-1)، "
                   },
                   {
                     "t": "block",
@@ -611,7 +611,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", timers and watchdogs"
+                    "v": "، تایمرها و واچ‌داگ‌ها"
                   }
                 ]
               }
@@ -657,7 +657,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " crystal oscillator"
+                    "v": " اسیلاتور کریستالی"
                   }
                 ]
               }
@@ -682,7 +682,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " Quad SPI flash"
+                    "v": " فلش Quad SPI"
                   }
                 ]
               }
@@ -723,7 +723,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1: On-board PCB antenna"
+                    "v": "ESP32-S3-WROOM-1: آنتن داخلی PCB"
                   }
                 ]
               }
@@ -739,7 +739,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1U: External antenna via a connector"
+                    "v": "ESP32-S3-WROOM-1U: آنتن خارجی از طریق کانکتور"
                   }
                 ]
               }
@@ -825,7 +825,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " نسخه: "
                         },
                         {
                           "t": "num",
@@ -851,7 +851,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " نسخه: "
                         },
                         {
                           "t": "num",
@@ -877,7 +877,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " نسخه: "
                         },
                         {
                           "t": "num",

@@ -34,7 +34,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Complies with IEEE 802.11b/g/n"
+                    "v": "سازگار با IEEE 802.11b/g/n"
                   }
                 ]
               }
@@ -50,7 +50,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supports "
+                    "v": "پشتیبانی از پهنای باند "
                   },
                   {
                     "t": "num",
@@ -59,7 +59,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " and "
+                    "v": " و "
                   },
                   {
                     "t": "num",
@@ -68,7 +68,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " bandwidth in "
+                    "v": " در باند "
                   },
                   {
                     "t": "num",
@@ -77,7 +77,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " band"
+                    "v": ""
                   }
                 ]
               }
@@ -93,7 +93,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "1T1R mode with data rate up to "
+                    "v": "حالت 1T1R با نرخ داده تا "
                   },
                   {
                     "t": "num",
@@ -146,7 +146,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Immediate Block ACK"
+                    "v": "تأیید بلوکی فوری (Block ACK)"
                   }
                 ]
               }
@@ -162,7 +162,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fragmentation and defragmentation"
+                    "v": "تکه‌تکه‌سازی و بازسازی بسته‌ها"
                   }
                 ]
               }
@@ -178,7 +178,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Automatic Beacon monitoring (hardware TSF)"
+                    "v": "پایش خودکار Beacon (TSF سخت‌افزاری)"
                   }
                 ]
               }
@@ -194,7 +194,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four virtual Wi-Fi interfaces"
+                    "v": "چهار رابط مجازی Wi-Fi"
                   }
                 ]
               }
@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Simultaneous support for Infrastructure BSS in Station, SoftAP, or Station + SoftAP modes."
+                    "v": "پشتیبانی همزمان از حالت‌های Station، SoftAP یا هر دو."
                   }
                 ]
               },
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Note that when ESP32-S3 scans in Station mode, the SoftAP channel will change along with the Station channel"
+                    "v": "توجه: هنگام اسکن در حالت Station، کانال SoftAP هم‌زمان با کانال Station تغییر می‌کند"
                   }
                 ]
               }
@@ -235,7 +235,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna diversity"
+                    "v": "تنوع آنتن"
                   }
                 ]
               }
@@ -313,7 +313,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "High-power mode with up to "
+                    "v": "حالت پرتوان تا "
                   },
                   {
                     "t": "num",
@@ -322,7 +322,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " transmission power"
+                    "v": " توان ارسال"
                   }
                 ]
               }
@@ -386,7 +386,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Advertising Extensions"
+                    "v": "افزونه‌های تبلیغاتی LE"
                   }
                 ]
               }
@@ -402,7 +402,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple Advertising Sets"
+                    "v": "چندین مجموعه تبلیغاتی"
                   }
                 ]
               }
@@ -418,7 +418,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Channel Selection Algorithm #2"
+                    "v": "الگوریتم انتخاب کانال LE شماره ۲"
                   }
                 ]
               }
@@ -434,7 +434,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "مکانیسم همزیستی داخلی بین Wi-Fi و بلوتوث برای اشتراک یک آنتن"
                   }
                 ]
               }
@@ -475,7 +475,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Xtensa dual-core "
+                    "v": "ریزپردازنده دوهسته‌ای Xtensa "
                   },
                   {
                     "t": "num",
@@ -484,7 +484,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor"
+                    "v": " LX7"
                   }
                 ]
               }
@@ -521,7 +521,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "CoreMark score:"
+                    "v": "امتیاز CoreMark:"
                   }
                 ]
               }
@@ -540,7 +540,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two cores at "
+                          "v": "دو هسته در "
                         },
                         {
                           "t": "num",
@@ -568,7 +568,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Five-stage pipeline"
+                    "v": "پایپ‌لاین پنج‌مرحله‌ای"
                   }
                 ]
               }
@@ -589,7 +589,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " data bus and dedicated SIMD instructions"
+                    "v": " گذرگاه داده و دستورهای اختصاصی SIMD"
                   }
                 ]
               }
@@ -605,7 +605,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Single precision floating point unit (FPU)"
+                    "v": "واحد ممیز شناور تک‌دقتی (FPU)"
                   }
                 ]
               }
@@ -621,7 +621,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Ultra-Low-Power ("
+                    "v": "فوق کم‌مصرف ("
                   },
                   {
                     "t": "block",
@@ -630,7 +630,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ") coprocessors:"
+                    "v": "):"
                   }
                 ]
               }
@@ -649,7 +649,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-RISC-V coprocessor"
+                          "v": "کمک‌پردازنده ULP-RISC-V"
                         }
                       ]
                     }
@@ -665,7 +665,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-FSM coprocessor"
+                          "v": "کمک‌پردازنده ULP-FSM"
                         }
                       ]
                     }
@@ -684,7 +684,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "General DMA controller, with 5 transmit channels and 5 receive channels"
+                    "v": "کنترلر DMA عمومی با 5 کانال ارسال و 5 کانال دریافت"
                   }
                 ]
               }
@@ -700,7 +700,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "L1 cache"
+                    "v": "کش L1"
                   }
                 ]
               }
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "SRAM در RTC: "
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": " حافظه، تا 1792 بیت قابل استفاده"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "پروتکل‌های "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " پشتیبانی‌شده: SPI، Dual SPI، Quad SPI، Octal SPI، QPI و OPI برای اتصال به فلش، RAM خارجی و سایر دستگاه‌های SPI"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "کنترلر فلش با کش پشتیبانی می‌شود"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "برنامه‌ریزی فلش درون‌مداری (ICP) پشتیبانی می‌شود"
                   }
                 ]
               }
@@ -910,7 +910,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 پایه GPIO تنظیمات اولیه (strapping)"
                         }
                       ]
                     }
@@ -926,7 +926,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "GPIOs allocated for in-package memory:"
+                          "v": "پایه‌های GPIO اختصاص‌یافته به حافظه داخلی:"
                         }
                       ]
                     }
@@ -945,7 +945,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "6 GPIOs for either in-package flash or "
+                                "v": "6 پایه GPIO برای فلش یا "
                               },
                               {
                                 "t": "block",
@@ -966,7 +966,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "7 GPIOs when both in-package flash and PSRAM are integrated"
+                                "v": "7 پایه GPIO در صورت وجود همزمان فلش و PSRAM"
                               }
                             ]
                           }
@@ -988,7 +988,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Connectivity interfaces:"
+                    "v": "رابط‌های ارتباطی:"
                   }
                 ]
               }
@@ -1007,7 +1007,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three "
+                          "v": "سه رابط "
                         },
                         {
                           "t": "block",
@@ -1016,7 +1016,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1032,7 +1032,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "دو رابط "
                         },
                         {
                           "t": "block",
@@ -1041,7 +1041,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1057,7 +1057,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "دو رابط "
                         },
                         {
                           "t": "block",
@@ -1066,7 +1066,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": ""
                         }
                       ]
                     }
@@ -1082,7 +1082,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "LCD interface"
+                          "v": "رابط LCD"
                         }
                       ]
                     }
@@ -1112,7 +1112,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " DVP camera interface"
+                          "v": " رابط دوربین DVP"
                         }
                       ]
                     }
@@ -1128,7 +1128,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two SPI ports for communication with flash and RAM"
+                          "v": "دو پورت SPI برای ارتباط با فلش و RAM"
                         }
                       ]
                     }
@@ -1144,7 +1144,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two general-purpose SPI ports"
+                          "v": "دو پورت SPI همه‌منظوره"
                         }
                       ]
                     }
@@ -1165,7 +1165,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, compatible with ISO 11898-1 (CAN Specification 2.0)"
+                          "v": " سازگار با ISO 11898-1 (CAN 2.0)"
                         }
                       ]
                     }
@@ -1181,7 +1181,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Full-speed "
+                          "v": "پرسرعت "
                         },
                         {
                           "t": "block",
@@ -1207,7 +1207,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller"
+                          "v": " کنترلر"
                         }
                       ]
                     }
@@ -1228,7 +1228,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " host controller with 2 slots"
+                          "v": " میزبان با 2 اسلات"
                         }
                       ]
                     }
@@ -1249,7 +1249,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, up to 8 channels"
+                          "v": " تا 8 کانال"
                         }
                       ]
                     }
@@ -1265,7 +1265,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two Motor Control PWM ("
+                          "v": "دو PWM کنترل موتور ("
                         },
                         {
                           "t": "block",
@@ -1311,7 +1311,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Pulse count controller"
+                          "v": "کنترلر شمارش پالس"
                         }
                       ]
                     }
@@ -1330,7 +1330,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Analog signal processing:"
+                    "v": "پردازش سیگنال آنالوگ:"
                   }
                 ]
               }
@@ -1349,7 +1349,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "دو رابط "
                         },
                         {
                           "t": "num",
@@ -1358,7 +1358,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " SAR ADCs, up to 20 channels"
+                          "v": " ADC نوع SAR تا 20 کانال"
                         }
                       ]
                     }
@@ -1391,7 +1391,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "14 capacitive touch sensing IOs"
+                          "v": "14 پایه حسگر لمسی خازنی"
                         }
                       ]
                     }
@@ -1410,7 +1410,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Timers:"
+                    "v": "تایمرها:"
                   }
                 ]
               }
@@ -1429,7 +1429,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Four "
+                          "v": "چهار تایمر عمومی "
                         },
                         {
                           "t": "num",
@@ -1438,7 +1438,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " general-purpose timers"
+                          "v": ""
                         }
                       ]
                     }
@@ -1459,7 +1459,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " system timer"
+                          "v": " تایمر سیستم"
                         }
                       ]
                     }
@@ -1475,7 +1475,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three watchdog timers"
+                          "v": "سه تایمر واچ‌داگ"
                         }
                       ]
                     }
@@ -1519,7 +1519,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fine-resolution power control, including clock frequency, duty cycle, Wi-Fi operating modes, and individual internal component control"
+                    "v": "کنترل دقیق توان شامل فرکانس کلاک، چرخه کاری، حالت‌های Wi-Fi و اجزای داخلی"
                   }
                 ]
               }
@@ -1535,7 +1535,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep"
+                    "v": "چهار حالت توان: Active، Modem-sleep، Light-sleep، Deep-sleep"
                   }
                 ]
               }
@@ -1572,7 +1572,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "RTC memory remains powered on in Deep-sleep mode"
+                    "v": "حافظه RTC در حالت Deep-sleep روشن می‌ماند"
                   }
                 ]
               }
@@ -1613,7 +1613,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Secure boot - permission control on accessing internal and external memory"
+                    "v": "بوت امن – کنترل دسترسی به حافظه داخلی و خارجی"
                   }
                 ]
               }
@@ -1629,7 +1629,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash encryption - memory encryption and decryption"
+                    "v": "رمزنگاری فلش – رمزگذاری و رمزگشایی حافظه"
                   }
                 ]
               }
@@ -1645,7 +1645,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Cryptographic hardware acceleration:"
+                    "v": "شتاب‌دهنده سخت‌افزاری رمزنگاری:"
                   }
                 ]
               }
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " Accelerator (FIPS PUB 180-4)"
+                          "v": " شتاب‌دهنده (FIPS PUB 180-4)"
                         }
                       ]
                     }
@@ -1685,7 +1685,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "AES Accelerator (FIPS PUB 197)"
+                          "v": "شتاب‌دهنده AES (FIPS PUB 197)"
                         }
                       ]
                     }
@@ -1701,7 +1701,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Accelerator"
+                          "v": "شتاب‌دهنده RSA"
                         }
                       ]
                     }
@@ -1717,7 +1717,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "HMAC Accelerator"
+                          "v": "شتاب‌دهنده HMAC"
                         }
                       ]
                     }
@@ -1733,7 +1733,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Digital Signature Peripheral (RSA_DS)"
+                          "v": "واحد امضای دیجیتال RSA (RSA_DS)"
                         }
                       ]
                     }
@@ -1749,7 +1749,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Random Number Generator ("
+                          "v": "مولد اعداد تصادفی ("
                         },
                         {
                           "t": "block",
@@ -1802,7 +1802,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna switches, RF balun, power amplifier, low-noise receive amplifier"
+                    "v": "کلیدهای آنتن، بالن RF، تقویت‌کننده توان و تقویت‌کننده دریافت کم‌نویز"
                   }
                 ]
               }
@@ -1827,7 +1827,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11b transmission"
+                    "v": " توان ارسال 802.11b"
                   }
                 ]
               }
@@ -1852,7 +1852,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11n transmission"
+                    "v": " توان ارسال 802.11n"
                   }
                 ]
               }
@@ -1877,7 +1877,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of sensitivity for Bluetooth LE receiver ("
+                    "v": " حساسیت گیرنده Bluetooth LE ("
                   },
                   {
                     "t": "num",

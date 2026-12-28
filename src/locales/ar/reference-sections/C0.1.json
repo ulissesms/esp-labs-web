@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "دعم متزامن لوضع Station أو SoftAP أو كليهما."
+                    "v": "دعم متزامن لـ Infrastructure BSS في أوضاع Station أو SoftAP أو Station + SoftAP."
                   }
                 ]
               },
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "ذاكرة SRAM في RTC: "
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": "، حتى 1792 بت للمستخدمين"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "بروتوكولات "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " المدعومة: SPI وDual SPI وQuad SPI وOctal SPI وQPI وOPI للتوصيل بـ flash وRAM الخارجية وأجهزة SPI الأخرى"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "يدعم متحكم Flash مع ذاكرة تخزين مؤقت"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "يدعم برمجة Flash داخل الدائرة (ICP)"
                   }
                 ]
               }

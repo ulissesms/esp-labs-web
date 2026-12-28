@@ -33,7 +33,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3 series of SoCs embedded, Xtensa® dual-core "
+                    "v": "Serie SoC ESP32-S3 integrata, microprocessore dual-core Xtensa® "
                   },
                   {
                     "t": "num",
@@ -42,7 +42,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor (with single precision FPU), up to "
+                    "v": " LX7 (con FPU a singola precisione), fino a "
                   },
                   {
                     "t": "num",
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "A-MPDU and A-MSDU aggregation"
+                    "v": "Aggregazione A-MPDU e A-MSDU"
                   }
                 ]
               }
@@ -240,7 +240,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " guard interval support"
+                    "v": " supporto intervallo di guardia"
                   }
                 ]
               }
@@ -256,7 +256,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Center frequency range of operating channel: "
+                    "v": "Gamma di frequenza centrale del canale: "
                   },
                   {
                     "t": "num",
@@ -371,7 +371,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Advertising extensions"
+                    "v": "Estensioni advertising"
                   }
                 ]
               }
@@ -387,7 +387,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple advertisement sets"
+                    "v": "Set multipli di annunci"
                   }
                 ]
               }
@@ -403,7 +403,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Channel selection algorithm #2"
+                    "v": "Algoritmo di selezione canale #2"
                   }
                 ]
               }
@@ -419,7 +419,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "Meccanismo interno di coesistenza tra Wi-Fi e Bluetooth per condividere la stessa antenna"
                   }
                 ]
               }
@@ -460,7 +460,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "36 GPIOs"
+                    "v": "36 GPIO"
                   }
                 ]
               }
@@ -479,7 +479,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 GPIO di strapping"
                         }
                       ]
                     }
@@ -503,7 +503,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", LCD interface, Camera interface, "
+                    "v": ", interfaccia LCD, interfaccia fotocamera, "
                   },
                   {
                     "t": "block",
@@ -530,7 +530,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", remote control, pulse counter, "
+                    "v": ", telecomando, contatore di impulsi, "
                   },
                   {
                     "t": "block",
@@ -539,7 +539,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", full-speed USB 2.0 OTG, "
+                    "v": ", USB 2.0 OTG full-speed, "
                   },
                   {
                     "t": "block",
@@ -566,7 +566,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " host controller, "
+                    "v": " controller host, "
                   },
                   {
                     "t": "block",
@@ -584,7 +584,7 @@
                   },
                   {
                     "t": "text",
-                    "v": "® controller (compatible with ISO 11898-1), "
+                    "v": "® controller (compatibile con ISO 11898-1), "
                   },
                   {
                     "t": "block",
@@ -611,7 +611,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", timers and watchdogs"
+                    "v": ", timer e watchdog"
                   }
                 ]
               }
@@ -657,7 +657,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " crystal oscillator"
+                    "v": " oscillatore a cristallo"
                   }
                 ]
               }
@@ -682,7 +682,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " Quad SPI flash"
+                    "v": " flash Quad SPI"
                   }
                 ]
               }
@@ -723,7 +723,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1: On-board PCB antenna"
+                    "v": "ESP32-S3-WROOM-1: antenna PCB integrata"
                   }
                 ]
               }
@@ -739,7 +739,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1U: External antenna via a connector"
+                    "v": "ESP32-S3-WROOM-1U: antenna esterna tramite connettore"
                   }
                 ]
               }
@@ -825,7 +825,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " versione: "
                         },
                         {
                           "t": "num",
@@ -851,7 +851,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " versione: "
                         },
                         {
                           "t": "num",
@@ -877,7 +877,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " versione: "
                         },
                         {
                           "t": "num",

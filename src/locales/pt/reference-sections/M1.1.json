@@ -110,7 +110,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " SRAM in RTC"
+                    "v": " SRAM no RTC"
                   }
                 ]
               }
@@ -503,7 +503,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", LCD interface, Camera interface, "
+                    "v": ", interface LCD, interface de câmera, "
                   },
                   {
                     "t": "block",
@@ -530,7 +530,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", remote control, pulse counter, "
+                    "v": ", controle remoto, contador de pulsos, "
                   },
                   {
                     "t": "block",
@@ -539,7 +539,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", full-speed USB 2.0 OTG, "
+                    "v": ", USB 2.0 OTG full-speed, "
                   },
                   {
                     "t": "block",
@@ -548,7 +548,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " controller, "
+                    "v": " controlador, "
                   },
                   {
                     "t": "block",
@@ -566,7 +566,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " host controller, "
+                    "v": " controlador host, "
                   },
                   {
                     "t": "block",
@@ -584,7 +584,7 @@
                   },
                   {
                     "t": "text",
-                    "v": "® controller (compatible with ISO 11898-1), "
+                    "v": "® controlador (compatível com ISO 11898-1), "
                   },
                   {
                     "t": "block",
@@ -611,7 +611,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", timers and watchdogs"
+                    "v": ", temporizadores e watchdogs"
                   }
                 ]
               }

@@ -34,7 +34,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Complies with IEEE 802.11b/g/n"
+                    "v": "符合 IEEE 802.11b/g/n"
                   }
                 ]
               }
@@ -50,7 +50,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supports "
+                    "v": "支援 "
                   },
                   {
                     "t": "num",
@@ -59,7 +59,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " and "
+                    "v": " 與 "
                   },
                   {
                     "t": "num",
@@ -68,7 +68,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " bandwidth in "
+                    "v": " 頻寬（"
                   },
                   {
                     "t": "num",
@@ -77,7 +77,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " band"
+                    "v": " 頻段）"
                   }
                 ]
               }
@@ -93,7 +93,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "1T1R mode with data rate up to "
+                    "v": "1T1R 模式，資料速率最高 "
                   },
                   {
                     "t": "num",
@@ -146,7 +146,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Immediate Block ACK"
+                    "v": "立即區塊確認（Block ACK）"
                   }
                 ]
               }
@@ -162,7 +162,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fragmentation and defragmentation"
+                    "v": "分片與重組"
                   }
                 ]
               }
@@ -178,7 +178,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Automatic Beacon monitoring (hardware TSF)"
+                    "v": "自動 Beacon 監聽（硬體 TSF）"
                   }
                 ]
               }
@@ -194,7 +194,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four virtual Wi-Fi interfaces"
+                    "v": "4 個虛擬 Wi-Fi 介面"
                   }
                 ]
               }
@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Simultaneous support for Infrastructure BSS in Station, SoftAP, or Station + SoftAP modes."
+                    "v": "同時支援 Station、SoftAP 或 Station + SoftAP 模式。"
                   }
                 ]
               },
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Note that when ESP32-S3 scans in Station mode, the SoftAP channel will change along with the Station channel"
+                    "v": "注意：在 Station 模式下掃描時，SoftAP 通道會隨 Station 通道同步變更"
                   }
                 ]
               }
@@ -235,7 +235,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna diversity"
+                    "v": "天線分集"
                   }
                 ]
               }
@@ -313,7 +313,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "High-power mode with up to "
+                    "v": "高功率模式，發射功率最高 "
                   },
                   {
                     "t": "num",
@@ -322,7 +322,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " transmission power"
+                    "v": ""
                   }
                 ]
               }
@@ -386,7 +386,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Advertising Extensions"
+                    "v": "LE 廣播擴充"
                   }
                 ]
               }
@@ -402,7 +402,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple Advertising Sets"
+                    "v": "多廣播集"
                   }
                 ]
               }
@@ -418,7 +418,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Channel Selection Algorithm #2"
+                    "v": "LE 通道選擇演算法 #2"
                   }
                 ]
               }
@@ -434,7 +434,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "Wi-Fi 與藍牙共用同一天線的內部共存機制"
                   }
                 ]
               }
@@ -475,7 +475,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Xtensa dual-core "
+                    "v": "Xtensa 雙核 "
                   },
                   {
                     "t": "num",
@@ -484,7 +484,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor"
+                    "v": " LX7 微處理器"
                   }
                 ]
               }
@@ -521,7 +521,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "CoreMark score:"
+                    "v": "CoreMark 分數："
                   }
                 ]
               }
@@ -540,7 +540,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two cores at "
+                          "v": "雙核 "
                         },
                         {
                           "t": "num",
@@ -568,7 +568,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Five-stage pipeline"
+                    "v": "五級管線"
                   }
                 ]
               }
@@ -589,7 +589,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " data bus and dedicated SIMD instructions"
+                    "v": " 資料匯流排與專用 SIMD 指令"
                   }
                 ]
               }
@@ -605,7 +605,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Single precision floating point unit (FPU)"
+                    "v": "單精度浮點運算單元（FPU）"
                   }
                 ]
               }
@@ -621,7 +621,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Ultra-Low-Power ("
+                    "v": "超低功耗（"
                   },
                   {
                     "t": "block",
@@ -630,7 +630,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ") coprocessors:"
+                    "v": "）協處理器："
                   }
                 ]
               }
@@ -649,7 +649,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-RISC-V coprocessor"
+                          "v": "ULP-RISC-V 協處理器"
                         }
                       ]
                     }
@@ -665,7 +665,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-FSM coprocessor"
+                          "v": "ULP-FSM 協處理器"
                         }
                       ]
                     }
@@ -684,7 +684,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "General DMA controller, with 5 transmit channels and 5 receive channels"
+                    "v": "通用 DMA 控制器（5 個傳送通道與 5 個接收通道）"
                   }
                 ]
               }
@@ -700,7 +700,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "L1 cache"
+                    "v": "L1 快取"
                   }
                 ]
               }
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "RTC SRAM："
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": " 記憶體，最多 1792 位元可供使用者使用"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "支援的 "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " 通訊協定：SPI、Dual SPI、Quad SPI、Octal SPI、QPI 與 OPI，可連接 flash、外部 RAM 等 SPI 裝置"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "支援含快取的 Flash 控制器"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "支援 Flash 線上燒錄（ICP）"
                   }
                 ]
               }
@@ -910,7 +910,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 個 strapping GPIO"
                         }
                       ]
                     }
@@ -926,7 +926,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "GPIOs allocated for in-package memory:"
+                          "v": "分配給封裝內記憶體的 GPIO："
                         }
                       ]
                     }
@@ -945,7 +945,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "6 GPIOs for either in-package flash or "
+                                "v": "封裝內 flash 或 "
                               },
                               {
                                 "t": "block",
@@ -966,7 +966,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "7 GPIOs when both in-package flash and PSRAM are integrated"
+                                "v": "同時整合 flash 與 PSRAM 時佔用 7 個 GPIO"
                               }
                             ]
                           }
@@ -988,7 +988,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Connectivity interfaces:"
+                    "v": "連接介面："
                   }
                 ]
               }
@@ -1007,7 +1007,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three "
+                          "v": "3 個 "
                         },
                         {
                           "t": "block",
@@ -1016,7 +1016,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " 介面"
                         }
                       ]
                     }
@@ -1032,7 +1032,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 個 "
                         },
                         {
                           "t": "block",
@@ -1041,7 +1041,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " 介面"
                         }
                       ]
                     }
@@ -1057,7 +1057,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 個 "
                         },
                         {
                           "t": "block",
@@ -1066,7 +1066,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " 介面"
                         }
                       ]
                     }
@@ -1082,7 +1082,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "LCD interface"
+                          "v": "LCD 介面"
                         }
                       ]
                     }
@@ -1112,7 +1112,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " DVP camera interface"
+                          "v": " DVP 攝影機介面"
                         }
                       ]
                     }
@@ -1128,7 +1128,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two SPI ports for communication with flash and RAM"
+                          "v": "2 個用於連接 flash 與 RAM 的 SPI 介面"
                         }
                       ]
                     }
@@ -1144,7 +1144,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two general-purpose SPI ports"
+                          "v": "2 個通用 SPI 介面"
                         }
                       ]
                     }
@@ -1165,7 +1165,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, compatible with ISO 11898-1 (CAN Specification 2.0)"
+                          "v": " 控制器，相容於 ISO 11898-1（CAN 2.0）"
                         }
                       ]
                     }
@@ -1181,7 +1181,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Full-speed "
+                          "v": "全速 "
                         },
                         {
                           "t": "block",
@@ -1207,7 +1207,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller"
+                          "v": " 控制器"
                         }
                       ]
                     }
@@ -1228,7 +1228,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " host controller with 2 slots"
+                          "v": " 主機控制器（2 個卡槽）"
                         }
                       ]
                     }
@@ -1249,7 +1249,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, up to 8 channels"
+                          "v": " 控制器，最多 8 通道"
                         }
                       ]
                     }
@@ -1265,7 +1265,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two Motor Control PWM ("
+                          "v": "2 個馬達控制 PWM（"
                         },
                         {
                           "t": "block",
@@ -1311,7 +1311,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Pulse count controller"
+                          "v": "脈衝計數控制器"
                         }
                       ]
                     }
@@ -1330,7 +1330,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Analog signal processing:"
+                    "v": "類比訊號處理："
                   }
                 ]
               }
@@ -1349,7 +1349,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 個 "
                         },
                         {
                           "t": "num",
@@ -1358,7 +1358,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " SAR ADCs, up to 20 channels"
+                          "v": " SAR ADC，最多 20 通道"
                         }
                       ]
                     }
@@ -1391,7 +1391,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "14 capacitive touch sensing IOs"
+                          "v": "14 個電容式觸控感應 IO"
                         }
                       ]
                     }
@@ -1410,7 +1410,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Timers:"
+                    "v": "計時器："
                   }
                 ]
               }
@@ -1429,7 +1429,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Four "
+                          "v": "4 個 "
                         },
                         {
                           "t": "num",
@@ -1438,7 +1438,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " general-purpose timers"
+                          "v": " 通用計時器"
                         }
                       ]
                     }
@@ -1459,7 +1459,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " system timer"
+                          "v": " 系統計時器"
                         }
                       ]
                     }
@@ -1475,7 +1475,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three watchdog timers"
+                          "v": "3 個看門狗計時器"
                         }
                       ]
                     }
@@ -1519,7 +1519,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fine-resolution power control, including clock frequency, duty cycle, Wi-Fi operating modes, and individual internal component control"
+                    "v": "精細功耗控制（時脈頻率、工作週期、Wi-Fi 工作模式與各內部模組獨立控制）"
                   }
                 ]
               }
@@ -1535,7 +1535,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep"
+                    "v": "四種功耗模式：Active、Modem-sleep、Light-sleep、Deep-sleep"
                   }
                 ]
               }
@@ -1572,7 +1572,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "RTC memory remains powered on in Deep-sleep mode"
+                    "v": "Deep-sleep 模式下 RTC 記憶體維持供電"
                   }
                 ]
               }
@@ -1613,7 +1613,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Secure boot - permission control on accessing internal and external memory"
+                    "v": "安全啟動 – 控制內外部記憶體存取權限"
                   }
                 ]
               }
@@ -1629,7 +1629,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash encryption - memory encryption and decryption"
+                    "v": "Flash 加密 – 記憶體加解密"
                   }
                 ]
               }
@@ -1645,7 +1645,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Cryptographic hardware acceleration:"
+                    "v": "密碼學硬體加速："
                   }
                 ]
               }
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " Accelerator (FIPS PUB 180-4)"
+                          "v": " 加速器（FIPS PUB 180-4）"
                         }
                       ]
                     }
@@ -1685,7 +1685,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "AES Accelerator (FIPS PUB 197)"
+                          "v": "AES 加速器（FIPS PUB 197）"
                         }
                       ]
                     }
@@ -1701,7 +1701,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Accelerator"
+                          "v": "RSA 加速器"
                         }
                       ]
                     }
@@ -1717,7 +1717,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "HMAC Accelerator"
+                          "v": "HMAC 加速器"
                         }
                       ]
                     }
@@ -1733,7 +1733,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Digital Signature Peripheral (RSA_DS)"
+                          "v": "RSA 數位簽章周邊（RSA_DS）"
                         }
                       ]
                     }
@@ -1749,7 +1749,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Random Number Generator ("
+                          "v": "亂數產生器（"
                         },
                         {
                           "t": "block",
@@ -1802,7 +1802,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna switches, RF balun, power amplifier, low-noise receive amplifier"
+                    "v": "天線開關、射頻巴倫、功率放大器、低雜訊接收放大器"
                   }
                 ]
               }
@@ -1827,7 +1827,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11b transmission"
+                    "v": "（802.11b 發射功率）"
                   }
                 ]
               }
@@ -1852,7 +1852,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11n transmission"
+                    "v": "（802.11n 發射功率）"
                   }
                 ]
               }
@@ -1877,7 +1877,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of sensitivity for Bluetooth LE receiver ("
+                    "v": "（Bluetooth LE 接收靈敏度："
                   },
                   {
                     "t": "num",

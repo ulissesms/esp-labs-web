@@ -34,7 +34,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Complies with IEEE 802.11b/g/n"
+                    "v": "IEEE 802.11b/g/n 準拠"
                   }
                 ]
               }
@@ -50,7 +50,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supports "
+                    "v": "対応帯域幅: "
                   },
                   {
                     "t": "num",
@@ -59,7 +59,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " and "
+                    "v": " および "
                   },
                   {
                     "t": "num",
@@ -68,7 +68,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " bandwidth in "
+                    "v": "（"
                   },
                   {
                     "t": "num",
@@ -77,7 +77,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " band"
+                    "v": " 帯）"
                   }
                 ]
               }
@@ -93,7 +93,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "1T1R mode with data rate up to "
+                    "v": "1T1R モード、最大データレート "
                   },
                   {
                     "t": "num",
@@ -146,7 +146,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Immediate Block ACK"
+                    "v": "即時 Block ACK"
                   }
                 ]
               }
@@ -162,7 +162,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fragmentation and defragmentation"
+                    "v": "フラグメンテーションおよびデフラグメンテーション"
                   }
                 ]
               }
@@ -178,7 +178,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Automatic Beacon monitoring (hardware TSF)"
+                    "v": "自動ビーコン監視（ハードウェア TSF）"
                   }
                 ]
               }
@@ -194,7 +194,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four virtual Wi-Fi interfaces"
+                    "v": "4 つの仮想 Wi-Fi インターフェース"
                   }
                 ]
               }
@@ -210,7 +210,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Simultaneous support for Infrastructure BSS in Station, SoftAP, or Station + SoftAP modes."
+                    "v": "Station、SoftAP、または Station + SoftAP モードを同時サポート。"
                   }
                 ]
               },
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Note that when ESP32-S3 scans in Station mode, the SoftAP channel will change along with the Station channel"
+                    "v": "注意: Station モードでスキャンすると、SoftAP のチャネルも Station チャネルに合わせて変わります"
                   }
                 ]
               }
@@ -235,7 +235,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna diversity"
+                    "v": "アンテナダイバーシティ"
                   }
                 ]
               }
@@ -313,7 +313,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "High-power mode with up to "
+                    "v": "高出力モード、最大 "
                   },
                   {
                     "t": "num",
@@ -322,7 +322,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " transmission power"
+                    "v": " 送信出力"
                   }
                 ]
               }
@@ -386,7 +386,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Advertising Extensions"
+                    "v": "LE アドバタイジング拡張"
                   }
                 ]
               }
@@ -402,7 +402,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple Advertising Sets"
+                    "v": "複数アドバタイズセット"
                   }
                 ]
               }
@@ -418,7 +418,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "LE Channel Selection Algorithm #2"
+                    "v": "LE チャネル選択アルゴリズム #2"
                   }
                 ]
               }
@@ -434,7 +434,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "同一アンテナを共有する Wi-Fi / Bluetooth 内部共存機構"
                   }
                 ]
               }
@@ -475,7 +475,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Xtensa dual-core "
+                    "v": "Xtensa デュアルコア "
                   },
                   {
                     "t": "num",
@@ -484,7 +484,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor"
+                    "v": " LX7 マイクロプロセッサ"
                   }
                 ]
               }
@@ -521,7 +521,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "CoreMark score:"
+                    "v": "CoreMark スコア:"
                   }
                 ]
               }
@@ -540,7 +540,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two cores at "
+                          "v": "2 コア @ "
                         },
                         {
                           "t": "num",
@@ -568,7 +568,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Five-stage pipeline"
+                    "v": "5 段パイプライン"
                   }
                 ]
               }
@@ -589,7 +589,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " data bus and dedicated SIMD instructions"
+                    "v": " データバスおよび専用 SIMD 命令"
                   }
                 ]
               }
@@ -605,7 +605,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Single precision floating point unit (FPU)"
+                    "v": "単精度浮動小数点演算ユニット（FPU）"
                   }
                 ]
               }
@@ -621,7 +621,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Ultra-Low-Power ("
+                    "v": "超低消費電力（"
                   },
                   {
                     "t": "block",
@@ -630,7 +630,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ") coprocessors:"
+                    "v": "）コプロセッサ:"
                   }
                 ]
               }
@@ -649,7 +649,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-RISC-V coprocessor"
+                          "v": "ULP-RISC-V コプロセッサ"
                         }
                       ]
                     }
@@ -665,7 +665,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "ULP-FSM coprocessor"
+                          "v": "ULP-FSM コプロセッサ"
                         }
                       ]
                     }
@@ -684,7 +684,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "General DMA controller, with 5 transmit channels and 5 receive channels"
+                    "v": "汎用 DMA コントローラー（送信 5 ch / 受信 5 ch）"
                   }
                 ]
               }
@@ -700,7 +700,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "L1 cache"
+                    "v": "L1 キャッシュ"
                   }
                 ]
               }
@@ -758,7 +758,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "SRAM in RTC: "
+                    "v": "RTC 内 SRAM: "
                   },
                   {
                     "t": "num",
@@ -793,7 +793,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " memory, up to 1792 bits for users"
+                    "v": " メモリ（ユーザー利用可能最大 1792 ビット）"
                   }
                 ]
               }
@@ -809,7 +809,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Supported "
+                    "v": "対応 "
                   },
                   {
                     "t": "block",
@@ -818,7 +818,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " protocols: SPI, Dual SPI, Quad SPI, Octal SPI, QPI and OPI interfaces that allow connection to flash, external RAM, and other SPI devices"
+                    "v": " プロトコル: SPI、Dual SPI、Quad SPI、Octal SPI、QPI、OPI（フラッシュや外部 RAM 等を接続可能）"
                   }
                 ]
               }
@@ -834,7 +834,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash controller with cache is supported"
+                    "v": "キャッシュ付きフラッシュコントローラー対応"
                   }
                 ]
               }
@@ -850,7 +850,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash in-Circuit Programming (ICP) is supported"
+                    "v": "フラッシュ ICP（インサーキット書き込み）対応"
                   }
                 ]
               }
@@ -910,7 +910,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 個のストラッピング GPIO"
                         }
                       ]
                     }
@@ -926,7 +926,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "GPIOs allocated for in-package memory:"
+                          "v": "パッケージ内メモリに割り当てられた GPIO:"
                         }
                       ]
                     }
@@ -945,7 +945,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "6 GPIOs for either in-package flash or "
+                                "v": "内蔵フラッシュまたは "
                               },
                               {
                                 "t": "block",
@@ -966,7 +966,7 @@
                             "c": [
                               {
                                 "t": "text",
-                                "v": "7 GPIOs when both in-package flash and PSRAM are integrated"
+                                "v": "内蔵フラッシュと PSRAM の両方を搭載時は 7 個"
                               }
                             ]
                           }
@@ -988,7 +988,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Connectivity interfaces:"
+                    "v": "接続インターフェース:"
                   }
                 ]
               }
@@ -1007,7 +1007,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three "
+                          "v": "3 × "
                         },
                         {
                           "t": "block",
@@ -1016,7 +1016,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " インターフェース"
                         }
                       ]
                     }
@@ -1032,7 +1032,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 × "
                         },
                         {
                           "t": "block",
@@ -1041,7 +1041,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " インターフェース"
                         }
                       ]
                     }
@@ -1057,7 +1057,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 × "
                         },
                         {
                           "t": "block",
@@ -1066,7 +1066,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " interfaces"
+                          "v": " インターフェース"
                         }
                       ]
                     }
@@ -1082,7 +1082,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "LCD interface"
+                          "v": "LCD インターフェース"
                         }
                       ]
                     }
@@ -1112,7 +1112,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " DVP camera interface"
+                          "v": " DVP カメラインターフェース"
                         }
                       ]
                     }
@@ -1128,7 +1128,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two SPI ports for communication with flash and RAM"
+                          "v": "フラッシュおよび RAM 通信用 SPI ポート × 2"
                         }
                       ]
                     }
@@ -1144,7 +1144,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two general-purpose SPI ports"
+                          "v": "汎用 SPI ポート × 2"
                         }
                       ]
                     }
@@ -1165,7 +1165,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, compatible with ISO 11898-1 (CAN Specification 2.0)"
+                          "v": " コントローラー（ISO 11898-1 / CAN 2.0 準拠）"
                         }
                       ]
                     }
@@ -1181,7 +1181,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Full-speed "
+                          "v": "フルスピード "
                         },
                         {
                           "t": "block",
@@ -1207,7 +1207,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller"
+                          "v": " コントローラー"
                         }
                       ]
                     }
@@ -1228,7 +1228,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " host controller with 2 slots"
+                          "v": " ホストコントローラー（2 スロット）"
                         }
                       ]
                     }
@@ -1249,7 +1249,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " controller, up to 8 channels"
+                          "v": " コントローラー（最大 8 ch）"
                         }
                       ]
                     }
@@ -1265,7 +1265,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two Motor Control PWM ("
+                          "v": "モーター制御 PWM × 2（"
                         },
                         {
                           "t": "block",
@@ -1311,7 +1311,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Pulse count controller"
+                          "v": "パルスカウントコントローラー"
                         }
                       ]
                     }
@@ -1330,7 +1330,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Analog signal processing:"
+                    "v": "アナログ信号処理:"
                   }
                 ]
               }
@@ -1349,7 +1349,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Two "
+                          "v": "2 × "
                         },
                         {
                           "t": "num",
@@ -1358,7 +1358,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " SAR ADCs, up to 20 channels"
+                          "v": " SAR ADC（最大 20 ch）"
                         }
                       ]
                     }
@@ -1391,7 +1391,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "14 capacitive touch sensing IOs"
+                          "v": "14 個の静電容量式タッチセンサー IO"
                         }
                       ]
                     }
@@ -1410,7 +1410,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Timers:"
+                    "v": "タイマー:"
                   }
                 ]
               }
@@ -1429,7 +1429,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Four "
+                          "v": "4 × "
                         },
                         {
                           "t": "num",
@@ -1438,7 +1438,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " general-purpose timers"
+                          "v": " 汎用タイマー"
                         }
                       ]
                     }
@@ -1459,7 +1459,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " system timer"
+                          "v": " システムタイマー"
                         }
                       ]
                     }
@@ -1475,7 +1475,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Three watchdog timers"
+                          "v": "3 個のウォッチドッグタイマー"
                         }
                       ]
                     }
@@ -1519,7 +1519,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Fine-resolution power control, including clock frequency, duty cycle, Wi-Fi operating modes, and individual internal component control"
+                    "v": "クロック周波数・デューティ比・Wi-Fi 動作モード・各内部モジュールの細かな電力制御"
                   }
                 ]
               }
@@ -1535,7 +1535,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Four power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep"
+                    "v": "4 つの電源モード: Active、Modem-sleep、Light-sleep、Deep-sleep"
                   }
                 ]
               }
@@ -1572,7 +1572,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "RTC memory remains powered on in Deep-sleep mode"
+                    "v": "Deep-sleep モード中も RTC メモリへの給電を維持"
                   }
                 ]
               }
@@ -1613,7 +1613,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Secure boot - permission control on accessing internal and external memory"
+                    "v": "セキュアブート – 内外メモリのアクセス権制御"
                   }
                 ]
               }
@@ -1629,7 +1629,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Flash encryption - memory encryption and decryption"
+                    "v": "フラッシュ暗号化 – メモリの暗号化と復号"
                   }
                 ]
               }
@@ -1645,7 +1645,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Cryptographic hardware acceleration:"
+                    "v": "暗号ハードウェアアクセラレーション:"
                   }
                 ]
               }
@@ -1669,7 +1669,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " Accelerator (FIPS PUB 180-4)"
+                          "v": " アクセラレータ（FIPS PUB 180-4）"
                         }
                       ]
                     }
@@ -1685,7 +1685,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "AES Accelerator (FIPS PUB 197)"
+                          "v": "AES アクセラレータ（FIPS PUB 197）"
                         }
                       ]
                     }
@@ -1701,7 +1701,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Accelerator"
+                          "v": "RSA アクセラレータ"
                         }
                       ]
                     }
@@ -1717,7 +1717,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "HMAC Accelerator"
+                          "v": "HMAC アクセラレータ"
                         }
                       ]
                     }
@@ -1733,7 +1733,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "RSA Digital Signature Peripheral (RSA_DS)"
+                          "v": "RSA デジタル署名ペリフェラル（RSA_DS）"
                         }
                       ]
                     }
@@ -1749,7 +1749,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "Random Number Generator ("
+                          "v": "乱数生成器（"
                         },
                         {
                           "t": "block",
@@ -1802,7 +1802,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Antenna switches, RF balun, power amplifier, low-noise receive amplifier"
+                    "v": "アンテナスイッチ、RF バラン、パワーアンプ、低雑音受信アンプ"
                   }
                 ]
               }
@@ -1827,7 +1827,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11b transmission"
+                    "v": "（802.11b 送信出力）"
                   }
                 ]
               }
@@ -1852,7 +1852,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of power for an 802.11n transmission"
+                    "v": "（802.11n 送信出力）"
                   }
                 ]
               }
@@ -1877,7 +1877,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " of sensitivity for Bluetooth LE receiver ("
+                    "v": "（Bluetooth LE 受信感度："
                   },
                   {
                     "t": "num",

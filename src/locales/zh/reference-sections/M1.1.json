@@ -33,7 +33,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3 series of SoCs embedded, Xtensa® dual-core "
+                    "v": "内置 ESP32-S3 系列 SoC，Xtensa® 双核 "
                   },
                   {
                     "t": "num",
@@ -42,7 +42,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " LX7 microprocessor (with single precision FPU), up to "
+                    "v": " LX7 微处理器（带单精度 FPU），最高 "
                   },
                   {
                     "t": "num",
@@ -110,7 +110,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " SRAM in RTC"
+                    "v": " RTC SRAM"
                   }
                 ]
               }
@@ -219,7 +219,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "A-MPDU and A-MSDU aggregation"
+                    "v": "A-MPDU 和 A-MSDU 聚合"
                   }
                 ]
               }
@@ -240,7 +240,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " guard interval support"
+                    "v": " 保护间隔支持"
                   }
                 ]
               }
@@ -256,7 +256,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Center frequency range of operating channel: "
+                    "v": "工作信道中心频率范围："
                   },
                   {
                     "t": "num",
@@ -371,7 +371,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Advertising extensions"
+                    "v": "广播扩展"
                   }
                 ]
               }
@@ -387,7 +387,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Multiple advertisement sets"
+                    "v": "多广播集"
                   }
                 ]
               }
@@ -403,7 +403,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Channel selection algorithm #2"
+                    "v": "信道选择算法 #2"
                   }
                 ]
               }
@@ -419,7 +419,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "Internal co-existence mechanism between Wi-Fi and Bluetooth to share the same antenna"
+                    "v": "Wi-Fi 与蓝牙共享同一天线的内部共存机制"
                   }
                 ]
               }
@@ -460,7 +460,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "36 GPIOs"
+                    "v": "36 个 GPIO"
                   }
                 ]
               }
@@ -479,7 +479,7 @@
                       "c": [
                         {
                           "t": "text",
-                          "v": "4 strapping GPIOs"
+                          "v": "4 个 strapping GPIO"
                         }
                       ]
                     }
@@ -503,7 +503,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", LCD interface, Camera interface, "
+                    "v": "、LCD 接口、摄像头接口、"
                   },
                   {
                     "t": "block",
@@ -530,7 +530,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", remote control, pulse counter, "
+                    "v": "、遥控、脉冲计数器、"
                   },
                   {
                     "t": "block",
@@ -539,7 +539,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", full-speed USB 2.0 OTG, "
+                    "v": "、全速 USB 2.0 OTG、"
                   },
                   {
                     "t": "block",
@@ -548,7 +548,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " controller, "
+                    "v": " 控制器、"
                   },
                   {
                     "t": "block",
@@ -566,7 +566,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " host controller, "
+                    "v": " 主机控制器、"
                   },
                   {
                     "t": "block",
@@ -584,7 +584,7 @@
                   },
                   {
                     "t": "text",
-                    "v": "® controller (compatible with ISO 11898-1), "
+                    "v": "® 控制器（兼容 ISO 11898-1）、"
                   },
                   {
                     "t": "block",
@@ -611,7 +611,7 @@
                   },
                   {
                     "t": "text",
-                    "v": ", timers and watchdogs"
+                    "v": "、定时器及看门狗"
                   }
                 ]
               }
@@ -657,7 +657,7 @@
                   },
                   {
                     "t": "text",
-                    "v": " crystal oscillator"
+                    "v": " 晶振"
                   }
                 ]
               }
@@ -723,7 +723,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1: On-board PCB antenna"
+                    "v": "ESP32-S3-WROOM-1：板载 PCB 天线"
                   }
                 ]
               }
@@ -739,7 +739,7 @@
                 "c": [
                   {
                     "t": "text",
-                    "v": "ESP32-S3-WROOM-1U: External antenna via a connector"
+                    "v": "ESP32-S3-WROOM-1U：通过连接器接入外部天线"
                   }
                 ]
               }
@@ -825,7 +825,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " 版本："
                         },
                         {
                           "t": "num",
@@ -851,7 +851,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " 版本："
                         },
                         {
                           "t": "num",
@@ -877,7 +877,7 @@
                         },
                         {
                           "t": "text",
-                          "v": " version: "
+                          "v": " 版本："
                         },
                         {
                           "t": "num",
