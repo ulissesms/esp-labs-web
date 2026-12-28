@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/ulissesms/esp-labs/issues
     about: Crashes, wrong pins, build or flash errors belong in the esp-labs repo.
   - name: Open the live guide
-    url: https://esp-lab.duystudio.com.br/
+    url: https://esp-lab.dukystudio.com.br/
     about: Check whether the problem still happens on the latest version.

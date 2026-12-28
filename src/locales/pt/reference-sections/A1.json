@@ -1,0 +1,116 @@
+{
+  "title": "Começando",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "A ESP32-S3-DevKitC-1 é uma placa de desenvolvimento de entrada equipada com ESP32-S3-WROOM-1, ESP32-S3-WROOM-1U ou ESP32-S3-WROOM-2, um módulo MCU de uso geral com "
+            },
+            {
+              "t": "block",
+              "v": "Wi-Fi",
+              "id": "wifi"
+            },
+            {
+              "t": "text",
+              "v": " + Bluetooth® Low Energy que integra funções completas de Wi-Fi e Bluetooth Low Energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "A maioria dos pinos de E/S do módulo é levada aos conectores de pinos em ambos os lados da placa para facilitar a conexão."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Os desenvolvedores podem conectar periféricos com fios jumper ou montar a ESP32-S3-DevKitC-1 em uma protoboard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Esta seção (versão v1.1 da placa) apresenta uma breve introdução à ESP32-S3-DevKitC-1, instruções de como fazer a configuração inicial de hardware e como gravar o firmware nela."
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Fonte: "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "guia do usuário da ESP32-S3-DevKitC-1 v1.1"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "c": [
+            {
+              "t": "text",
+              "v": "A versão anterior: "
+            },
+            {
+              "t": "link",
+              "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3-DevKitC-1 v1.0"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/board-esp32-s3-devkitc-1-v1.1-isometric.png",
+      "alt": "Figura A-1. ESP32-S3-DevKitC-1 com módulo ESP32-S3-WROOM-1"
+    }
+  ]
+}

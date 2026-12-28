@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyTranslatedSection } from "./localized-sections";
+import { applyTranslatedSection, TranslatedSectionSchema } from "./localized-sections";
 import type { Block } from "./schema";
 
 describe("applyTranslatedSection", () => {
@@ -33,5 +33,17 @@ describe("applyTranslatedSection", () => {
       blocks: ptBlocks,
       isTranslated: true,
     });
+  });
+});
+
+const translatedSections = import.meta.glob<unknown>(
+  "../../locales/*/reference-sections/*.json",
+  { import: "default", eager: true },
+);
+
+describe("translated reference sections", () => {
+  const entries = Object.entries(translatedSections);
+  it.each(entries)("%s matches TranslatedSectionSchema", (_path, data) => {
+    expect(TranslatedSectionSchema.safeParse(data).success).toBe(true);
   });
 });
