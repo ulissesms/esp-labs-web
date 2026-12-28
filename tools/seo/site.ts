@@ -27,7 +27,7 @@ export const SITE: Site = {
   title: "ESP32-S3 Bench Guide · Hands-on labs, simulators and pinout",
   description:
     "Learn the ESP32-S3 hands-on: labs you wire and flash, live simulators, a 3D board and pinout, the firmware explained line by line, and a readable datasheet.",
-  repo: "https://github.com/agharsallah/esp-labs-web",
+  repo: "https://github.com/ulissesms/esp-labs-web",
   author: {
     name: "Abderrahmen Gharsallah",
     url: "https://github.com/agharsallah",

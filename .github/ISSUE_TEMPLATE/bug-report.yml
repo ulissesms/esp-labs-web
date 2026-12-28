@@ -83,5 +83,5 @@ body:
     attributes:
       label: Before you send
       options:
-        - label: I searched the [open issues](https://github.com/agharsallah/esp-labs-web/issues) and this is not already there.
+        - label: I searched the [open issues](https://github.com/ulissesms/esp-labs-web/issues) and this is not already there.
           required: true

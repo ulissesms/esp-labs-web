@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/agharsallah/esp-labs-web/security/advisories/new
+    url: https://github.com/ulissesms/esp-labs-web/security/advisories/new
     about: Privately, never in a public issue. See SECURITY.md.
   - name: The board or the firmware misbehaves
     url: https://github.com/ulissesms/esp-labs/issues

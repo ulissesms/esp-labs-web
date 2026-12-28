@@ -11,7 +11,7 @@ An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-6.0_strict-3178c6?logo=typescript&logoColor=white)](tsconfig.app.json)
 [![Vite 8](https://img.shields.io/badge/Vite-8.3-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![13 languages](https://img.shields.io/badge/languages-13_incl._RTL-b5651d)](docs/I18N.md)
-[![CI](https://github.com/agharsallah/esp-labs-web/actions/workflows/ci.yml/badge.svg)](https://github.com/agharsallah/esp-labs-web/actions/workflows/ci.yml)
+[![CI](https://github.com/ulissesms/esp-labs-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesms/esp-labs-web/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-1f7a55)](CONTRIBUTING.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-1f7a55)](LICENSE)
 
@@ -19,8 +19,8 @@ An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3
 [Firmware (esp-labs)](https://github.com/ulissesms/esp-labs) ·
 [Architecture](docs/ARCHITECTURE.md) ·
 [Contributing](CONTRIBUTING.md) ·
-[Report a bug](https://github.com/agharsallah/esp-labs-web/issues/new?template=bug-report.yml) ·
-[Propose a lab](https://github.com/agharsallah/esp-labs-web/issues/new?template=new-lab.yml)
+[Report a bug](https://github.com/ulissesms/esp-labs-web/issues/new?template=bug-report.yml) ·
+[Propose a lab](https://github.com/ulissesms/esp-labs-web/issues/new?template=new-lab.yml)
 
 <img src="docs/media/labs-map.gif" alt="The labs map: a progress readout, the 3D ESP32-S3 DevKitC-1 with its parts lighting up one by one, then every lab grouped by theme" width="800">
 
@@ -128,13 +128,13 @@ Contributions of every size are welcome. These need no React at all:
 
 | You want to…                          | Start here                                                                                                         |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Report something broken               | [Bug report](https://github.com/agharsallah/esp-labs-web/issues/new?template=bug-report.yml)                       |
-| Suggest a lab or a theme              | [Lab proposal](https://github.com/agharsallah/esp-labs-web/issues/new?template=new-lab.yml)                        |
-| Fix or improve a translation          | [Translation issue](https://github.com/agharsallah/esp-labs-web/issues/new?template=translation.yml) or edit `src/locales/<lang>/` |
+| Report something broken               | [Bug report](https://github.com/ulissesms/esp-labs-web/issues/new?template=bug-report.yml)                       |
+| Suggest a lab or a theme              | [Lab proposal](https://github.com/ulissesms/esp-labs-web/issues/new?template=new-lab.yml)                        |
+| Fix or improve a translation          | [Translation issue](https://github.com/ulissesms/esp-labs-web/issues/new?template=translation.yml) or edit `src/locales/<lang>/` |
 | Fix a typo or a confusing step        | Edit the lesson in `src/content/lessons/<track>.ts` (or `<track>/<id>.ts`) and open a PR                          |
 | Add a lab, a simulator or a language  | [CONTRIBUTING.md](CONTRIBUTING.md): step by step, with the checks to run                                          |
 
-Issues labelled [`good first issue`](https://github.com/agharsallah/esp-labs-web/labels/good%20first%20issue) are a good place to start. Please read the [code of conduct](CODE_OF_CONDUCT.md); report security problems privately ([SECURITY.md](SECURITY.md)). How CI and the review rules work: [docs/MAINTAINING.md](docs/MAINTAINING.md).
+Issues labelled [`good first issue`](https://github.com/ulissesms/esp-labs-web/labels/good%20first%20issue) are a good place to start. Please read the [code of conduct](CODE_OF_CONDUCT.md); report security problems privately ([SECURITY.md](SECURITY.md)). How CI and the review rules work: [docs/MAINTAINING.md](docs/MAINTAINING.md).
 
 ## Commands
 
@@ -175,7 +175,7 @@ Configuration is in `vercel.json` (Vite preset, Bun, cache and security headers)
 
 The code reader bundles the firmware from the separate [esp-labs](https://github.com/ulissesms/esp-labs) repository at build time. Locally and in GitHub Actions it reads the sibling `../esp-labs` checkout. On Vercel, where that checkout is not available, the `build:vercel` script (`vercel.json`) shallow-clones `https://github.com/ulissesms/esp-labs.git` into `.firmware/esp-labs` and builds with `FIRMWARE_DIR` pointing there. The default `SITE_URL` is `https://esp-lab.duystudio.com.br/`; set it (and any other variable from `.env.example`) in the Vercel project's environment settings when serving from a different address.
 
-**Deploy production from GitHub.** Pushes to `main` build and deploy through the Vercel Git integration. To publish a tagged release as well, run the [Deploy](.github/workflows/deploy.yml) workflow (Actions → **Deploy → Run workflow**, or `gh workflow run Deploy`). It checks that CI passed on `main`'s latest commit, checks it out with the firmware, runs `vercel build --prod` and uploads it. Then it tags the commit `vX.Y.Z` and publishes a [release](https://github.com/agharsallah/esp-labs-web/releases) with its notes: the version follows the PR titles since the last tag (`feat` bumps the minor, anything else the patch, a breaking change the major from 1.0.0), and the notes group them by kind with the live URL. It also removes preview deployments older than 30 days. It needs, once (see [docs/MAINTAINING.md](docs/MAINTAINING.md#production-deploys)): a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables.
+**Deploy production from GitHub.** Pushes to `main` build and deploy through the Vercel Git integration. To publish a tagged release as well, run the [Deploy](.github/workflows/deploy.yml) workflow (Actions → **Deploy → Run workflow**, or `gh workflow run Deploy`). It checks that CI passed on `main`'s latest commit, checks it out with the firmware, runs `vercel build --prod` and uploads it. Then it tags the commit `vX.Y.Z` and publishes a [release](https://github.com/ulissesms/esp-labs-web/releases) with its notes: the version follows the PR titles since the last tag (`feat` bumps the minor, anything else the patch, a breaking change the major from 1.0.0), and the notes group them by kind with the live URL. It also removes preview deployments older than 30 days. It needs, once (see [docs/MAINTAINING.md](docs/MAINTAINING.md#production-deploys)): a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables.
 
 Preview deploys, and production from your machine if you need it:
 

@@ -4,7 +4,7 @@ esp-labs-web is a static site: it has no server, no accounts and stores nothing 
 
 ## Report a vulnerability
 
-Please report it privately through [GitHub's private vulnerability reporting](https://github.com/agharsallah/esp-labs-web/security/advisories/new), not in a public issue or pull request. Include the link or the steps that show the problem and what an attacker could do with it.
+Please report it privately through [GitHub's private vulnerability reporting](https://github.com/ulissesms/esp-labs-web/security/advisories/new), not in a public issue or pull request. Include the link or the steps that show the problem and what an attacker could do with it.
 
 You can expect a first answer within a week. Once a fix is out, the advisory is published and you are credited unless you'd rather not be.
 
