@@ -1,6 +1,7 @@
 node_modules
 dist
-docs-llm
+.vercel
+.firmware
 .env
 .env.*
 !.env.example

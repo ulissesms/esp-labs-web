@@ -21,7 +21,7 @@ export interface Site {
 }
 
 export const SITE: Site = {
-  url: "https://esp-labs-web.vercel.app/",
+  url: "https://esp-lab.duystudio.com.br/",
   name: "ESP32-S3 Bench Guide",
   shortName: "ESP32 Labs",
   title: "ESP32-S3 Bench Guide · Hands-on labs, simulators and pinout",

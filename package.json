@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:vercel": "bun tools/firmware/vercel-build.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",

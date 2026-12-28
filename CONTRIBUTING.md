@@ -21,19 +21,21 @@ Thanks for helping. This guide covers everything from a one-word typo fix to a b
 | A step is confusing or a fact is wrong               | Edit the lesson in `src/content/lessons/<track>.ts` and open a PR                           |
 | You want to build something                          | Pick an issue labelled [`good first issue`](https://github.com/agharsallah/esp-labs-web/labels/good%20first%20issue) or [`help wanted`](https://github.com/agharsallah/esp-labs-web/labels/help%20wanted), and say so in a comment |
 
-The firmware lives in its own repo, [esp-labs](https://github.com/agharsallah/esp-labs). A problem with what the board itself does (a crash, a wrong pin, a library) belongs there. A problem with the guide (text, simulator, layout, code reader) belongs here.
+The firmware lives in its own repo, [esp-labs](https://github.com/ulissesms/esp-labs). A problem with what the board itself does (a crash, a wrong pin, a library) belongs there. A problem with the guide (text, simulator, layout, code reader) belongs here.
 
 ## Set up
 
 You need Node 24.14+ and Bun 1.5+ ([bun.sh](https://bun.sh); the version used locally, in CI and on Vercel). Clone both repos side by side so the code reader can show the firmware:
 
 ```sh
-git clone https://github.com/agharsallah/esp-labs.git
-git clone https://github.com/agharsallah/esp-labs-web.git
+git clone https://github.com/ulissesms/esp-labs.git
+git clone https://github.com/ulissesms/esp-labs-web.git
 cd esp-labs-web
 bun install
 bun run dev     # http://localhost:5180
 ```
+
+If you only need a production build, `bun run build:vercel` clones the firmware into `.firmware/esp-labs` automatically when `../esp-labs` is absent (the Vercel build runs the same script).
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before a larger change. It is short and it names the contracts the code relies on.
 
@@ -53,11 +55,11 @@ These are checked by `bun run check` where a tool can check them. A reviewer che
 
 ## Add a lab
 
-A lab has two halves: the firmware that runs on the board ([esp-labs](https://github.com/agharsallah/esp-labs)) and the lesson that teaches it (here). You can open the lesson PR first with `status: "planned"`, or after the firmware is merged.
+A lab has two halves: the firmware that runs on the board ([esp-labs](https://github.com/ulissesms/esp-labs)) and the lesson that teaches it (here). You can open the lesson PR first with `status: "planned"`, or after the firmware is merged.
 
 ### 1. The firmware, in esp-labs
 
-Follow [esp-labs: Adding a lab](https://github.com/agharsallah/esp-labs#adding-a-lab): a `labs/<lab>/` PlatformIO project with `extra_configs = ../../common.ini`, shared code in `kit/lib/`, an entry in `labs.json` and a README.
+Follow [esp-labs: Adding a lab](https://github.com/ulissesms/esp-labs#adding-a-lab): a `labs/<lab>/` PlatformIO project with `extra_configs = ../../common.ini`, shared code in `kit/lib/`, an entry in `labs.json` and a README.
 
 ### 2. The lesson, here
 

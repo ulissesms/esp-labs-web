@@ -60,7 +60,7 @@ JSON
 
 ## Production deploys
 
-[Deploy](../.github/workflows/deploy.yml) puts `main` on Vercel production when you run it (merging does not deploy), and refuses a commit whose CI has not passed. After a successful deploy:
+Pushes to `main` build and deploy through the Vercel Git integration (`build:vercel` clones the separate `esp-labs` repository when needed). [Deploy](../.github/workflows/deploy.yml) also deploys `main` to Vercel production and publishes its release when you run it; it refuses a commit whose CI has not passed. After a successful deploy:
 
 - **Release.** `tools/deploy/` picks the next version from the Conventional Commits since the last `v*` tag (breaking: major, or minor below 1.0.0; `feat`: minor; anything else: patch; the first release is `package.json`'s version), tags the deployed commit and publishes a GitHub release marked latest. The notes group the changes (breaking first, then features, fixes, performance, docs, maintenance) with their PRs, and link the live URL, the commit, the run and the comparison with the previous tag. Redeploying a commit that is already tagged makes no new release. Tags are the version; `package.json`'s stays the starting point.
 - **Metadata.** The Vercel deployment carries the commit, branch, message and release tag (`--meta`), so the dashboard shows what each deployment is; GitHub's `production` environment lists each deploy with its URL.

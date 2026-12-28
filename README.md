@@ -5,7 +5,7 @@
 **Wire it, flash it, watch it, then read the code.**<br>
 An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3D board, a pinout, a reader that explains the firmware line by line, and the chip's datasheet made readable.
 
-[![Open the live guide](https://img.shields.io/badge/open_the_live_guide-esp--labs--web.vercel.app-1f7a55?style=for-the-badge)](https://esp-labs-web.vercel.app)
+[![Open the live guide](https://img.shields.io/badge/open_the_live_guide-esp--lab.duystudio.com.br-1f7a55?style=for-the-badge)](https://esp-lab.duystudio.com.br/)
 
 [![React 19](https://img.shields.io/badge/React-19.3-149eca?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-6.0_strict-3178c6?logo=typescript&logoColor=white)](tsconfig.app.json)
@@ -15,8 +15,8 @@ An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-1f7a55)](CONTRIBUTING.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-1f7a55)](LICENSE)
 
-[Live guide](https://esp-labs-web.vercel.app) ·
-[Firmware (esp-labs)](https://github.com/agharsallah/esp-labs) ·
+[Live guide](https://esp-lab.duystudio.com.br/) ·
+[Firmware (esp-labs)](https://github.com/ulissesms/esp-labs) ·
 [Architecture](docs/ARCHITECTURE.md) ·
 [Contributing](CONTRIBUTING.md) ·
 [Report a bug](https://github.com/agharsallah/esp-labs-web/issues/new?template=bug-report.yml) ·
@@ -49,13 +49,13 @@ Each lesson is one sheet: the goal, the pins it uses on a live pinout, the wirin
 
 ### A code reader that never overwhelms
 
-**Read the code** opens the real firmware the lab flashes, taken from [esp-labs](https://github.com/agharsallah/esp-labs) at build time. **Tour** walks it a few lines at a time and asks you to guess first. **Story** follows the program as it runs, from `setup()` into every call. **Explore** explains any line you tap. New C++ words come up three at a time, and the phrasebook remembers the ones you've already met.
+**Read the code** opens the real firmware the lab flashes, taken from [esp-labs](https://github.com/ulissesms/esp-labs) at build time. **Tour** walks it a few lines at a time and asks you to guess first. **Story** follows the program as it runs, from `setup()` into every call. **Explore** explains any line you tap. New C++ words come up three at a time, and the phrasebook remembers the ones you've already met.
 
 <p align="center"><img src="docs/media/code-reader.gif" alt="The code reader: tour stops with guess-first quizzes and new-word cards, then the Story mode following setup()" width="800"></p>
 
 ### The datasheet, made for makers
 
-The new **Datasheet** section ([`#/datasheet`](https://esp-labs-web.vercel.app/#/datasheet)) is about the ESP32-S3 itself. **Explore** keeps the 10% of Espressif's documents a maker needs: the chip at a glance with a 3D dive from the board down to the die, every pin and its jobs, an atlas of all 32 peripheral blocks with a page each, and memory, clocks and power modes. Each fact cites its section of the reference, the "things that bite" are called out, and the blocks your labs have used light up as you tick steps.
+The new **Datasheet** section ([`#/datasheet`](https://esp-lab.duystudio.com.br/#/datasheet)) is about the ESP32-S3 itself. **Explore** keeps the 10% of Espressif's documents a maker needs: the chip at a glance with a 3D dive from the board down to the die, every pin and its jobs, an atlas of all 32 peripheral blocks with a page each, and memory, clocks and power modes. Each fact cites its section of the reference, the "things that bite" are called out, and the blocks your labs have used light up as you tick steps.
 
 A citation opens that section of the reference in a side reader, and **Read** turns the board guide, module datasheet, chip datasheet and technical reference into one book you can read cover to cover, with section ticks and "Continue at". Titles follow your language; the text stays Espressif's English.
 
@@ -79,7 +79,7 @@ The guide is in English, French, Spanish, Italian, German, Polish, Turkish, Chin
 
 - **Meet the board**: the DevKitC-1 in 3D (three.js) with six callouts. Each one lights up its part and lists the labs that use it.
 - **Progress**: your ticks, the last lesson you opened and the variants you picked stay in your browser, with no account.
-- **The parts library** at [`#/parts`](https://esp-labs-web.vercel.app/#/parts): 42 isometric drawings of every component on the bench, coloured from design tokens only.
+- **The parts library** at [`#/parts`](https://esp-lab.duystudio.com.br/#/parts): 42 isometric drawings of every component on the bench, coloured from design tokens only.
 
 ## The labs
 
@@ -93,21 +93,21 @@ The guide is in English, French, Spanish, Italian, German, Polish, Turkish, Chin
 | **Sound**         | S1 Hear → S8 Voice FX                                                                      | Loudness, clap control, a recorder, a spectrum, a speaker |
 | **Sensors**       | *planned*                                                                                  | Temperature, air and motion over I2C                    |
 
-The firmware for every lab is a standalone PlatformIO project in [esp-labs](https://github.com/agharsallah/esp-labs). Each lesson links to its folder on GitHub.
+The firmware for every lab is a standalone PlatformIO project in [esp-labs](https://github.com/ulissesms/esp-labs). Each lesson links to its folder on GitHub.
 
 ## Quick start
 
 You need **Node 24.14+** and **Bun 1.5+** ([bun.sh](https://bun.sh); used locally, in CI and on Vercel). The code reader shows the firmware from a sibling checkout of `esp-labs`, so clone both repos side by side:
 
 ```sh
-git clone https://github.com/agharsallah/esp-labs.git
-git clone https://github.com/agharsallah/esp-labs-web.git
+git clone https://github.com/ulissesms/esp-labs.git
+git clone https://github.com/ulissesms/esp-labs-web.git
 cd esp-labs-web
 bun install
 bun run dev           # http://localhost:5180
 ```
 
-Without `../esp-labs`, everything else still works: the lessons and the simulators. Only the code reader has nothing to show. Point `FIRMWARE_DIR` elsewhere if your checkout lives somewhere else ([Configuration](#configuration)).
+Without `../esp-labs`, everything else still works: the lessons and the simulators. Only the code reader has nothing to show. `bun run build:vercel` shallow-clones the firmware into `.firmware/esp-labs` automatically when no sibling checkout is found, and `FIRMWARE_DIR` points at a checkout somewhere else ([Configuration](#configuration)).
 
 ## How it is built
 
@@ -157,12 +157,12 @@ Copy `.env.example` to `.env` to override:
 | Variable               | Default                                               | Meaning                                                       |
 | ---------------------- | ----------------------------------------------------- | ------------------------------------------------------------- |
 | `VITE_FIRMWARE_URL`    | `./firmware/`                                         | Where the bundled lab code is read                            |
-| `VITE_LABS_SOURCE_URL` | `https://github.com/agharsallah/esp-labs/tree/main/labs/` | Where each lesson's "code on GitHub" link points          |
+| `VITE_LABS_SOURCE_URL` | `https://github.com/ulissesms/esp-labs/tree/main/labs/` | Where each lesson's "code on GitHub" link points        |
 | `VITE_LOG_LEVEL`       | `info`                                                | `debug`, `info`, `warn`, `error` or `silent`                  |
-| `FIRMWARE_DIR`         | `../esp-labs`                                         | Build time only: the firmware checkout the code reader shows  |
+| `FIRMWARE_DIR`         | `../esp-labs`                                         | Build time only: the firmware checkout the code reader shows (`build:vercel` clones to `.firmware/esp-labs` when absent) |
 | `REFERENCE_FILE`       | `docs-llm/esp32-s3/ESP32-S3_REFERENCE.md`             | Build time only: Espressif's reference (with its `images/`) for the datasheet reader and book; absent, they are off |
 | `VITE_REFERENCE_URL`   | `./reference/`                                        | Where the reference sections are read (set to `""` when there is no reference) |
-| `SITE_URL`             | `https://esp-labs-web.vercel.app/`                    | Build time only: the public address used by link previews, hreflang, `robots.txt` and `sitemap.xml` |
+| `SITE_URL`             | `https://esp-lab.duystudio.com.br/`                   | Build time only: the public address used by link previews, hreflang, `robots.txt` and `sitemap.xml` |
 
 ## Deploy to Vercel
 
@@ -173,9 +173,9 @@ Copy `.env.example` to `.env` to override:
 
 Configuration is in `vercel.json` (Vite preset, Bun, cache and security headers). The app uses a hash router, so no rewrite rules are needed.
 
-The code reader bundles the firmware from the sibling `esp-labs` checkout at build time, and that checkout is not on Vercel's build servers. So Vercel never builds: the build runs elsewhere (`vercel build`, using `../esp-labs`) and the result is uploaded with `--prebuilt`. Git-triggered builds are turned off in `vercel.json` for the same reason.
+The code reader bundles the firmware from the separate [esp-labs](https://github.com/ulissesms/esp-labs) repository at build time. Locally and in GitHub Actions it reads the sibling `../esp-labs` checkout. On Vercel, where that checkout is not available, the `build:vercel` script (`vercel.json`) shallow-clones `https://github.com/ulissesms/esp-labs.git` into `.firmware/esp-labs` and builds with `FIRMWARE_DIR` pointing there. The default `SITE_URL` is `https://esp-lab.duystudio.com.br/`; set it (and any other variable from `.env.example`) in the Vercel project's environment settings when serving from a different address.
 
-**Deploy production from GitHub.** Merging to `main` does not deploy. When you want `main` live, run the [Deploy](.github/workflows/deploy.yml) workflow (Actions → **Deploy → Run workflow**, or `gh workflow run Deploy`). It checks that CI passed on `main`'s latest commit, checks it out with the firmware, runs `vercel build --prod` and uploads it. Then it tags the commit `vX.Y.Z` and publishes a [release](https://github.com/agharsallah/esp-labs-web/releases) with its notes: the version follows the PR titles since the last tag (`feat` bumps the minor, anything else the patch, a breaking change the major from 1.0.0), and the notes group them by kind with the live URL. It also removes preview deployments older than 30 days. It needs, once (see [docs/MAINTAINING.md](docs/MAINTAINING.md#production-deploys)): a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables.
+**Deploy production from GitHub.** Pushes to `main` build and deploy through the Vercel Git integration. To publish a tagged release as well, run the [Deploy](.github/workflows/deploy.yml) workflow (Actions → **Deploy → Run workflow**, or `gh workflow run Deploy`). It checks that CI passed on `main`'s latest commit, checks it out with the firmware, runs `vercel build --prod` and uploads it. Then it tags the commit `vX.Y.Z` and publishes a [release](https://github.com/agharsallah/esp-labs-web/releases) with its notes: the version follows the PR titles since the last tag (`feat` bumps the minor, anything else the patch, a breaking change the major from 1.0.0), and the notes group them by kind with the live URL. It also removes preview deployments older than 30 days. It needs, once (see [docs/MAINTAINING.md](docs/MAINTAINING.md#production-deploys)): a `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` variables.
 
 Preview deploys, and production from your machine if you need it:
 
@@ -250,7 +250,7 @@ Open source under the [MIT License](LICENSE). In one line: **do what you like wi
 - You don't need to ask permission or tell anyone.
 - Your own changes can carry any license you choose, as long as the original notice stays with the original code.
 - It comes as is: no warranty, and the authors aren't liable for what you do with it.
-- Third-party libraries keep their own licenses, and the firmware in [esp-labs](https://github.com/agharsallah/esp-labs) has its own.
+- Third-party libraries keep their own licenses, and the firmware in [esp-labs](https://github.com/ulissesms/esp-labs) has its own.
 - Espressif, ESP32 and other product names are trademarks of their owners; the license covers this code, not those names.
 
 This summary is a plain-language guide; the [LICENSE](LICENSE) file is the legal text and wins if they ever differ.

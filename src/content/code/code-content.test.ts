@@ -6,6 +6,7 @@ import { writtenStops } from "@/domain/code/tour";
 import { isActive, type LessonEntry } from "@/domain/lesson";
 import { envOfCommand } from "@/features/code/queries";
 import { collectFirmware } from "../../../tools/firmware/collect";
+import { existingFirmwareDir } from "../../../tools/firmware/firmware-dir";
 import { bleLessons } from "../lessons/ble";
 import { displayLessons } from "../lessons/display";
 import { introLessons } from "../lessons/intro";
@@ -16,9 +17,12 @@ import { GLOSSARY } from "./glossary";
 import { TOURS } from "./tours";
 
 // The guide and the firmware live side by side: these checks keep them in step.
-// Vitest runs from the project folder; the esp-labs checkout sits next to it.
-const firmwareDir = process.env.FIRMWARE_DIR ?? "../esp-labs";
-const firmware = collectFirmware(resolve(process.cwd(), firmwareDir));
+// Vitest runs from the project folder; the esp-labs checkout sits next to it (or in .firmware/
+// when `bun run build:vercel` cloned it).
+const firmwareDir =
+  existingFirmwareDir(process.cwd(), [process.env.FIRMWARE_DIR, "../esp-labs", ".firmware/esp-labs"]) ??
+  resolve(process.cwd(), process.env.FIRMWARE_DIR ?? "../esp-labs");
+const firmware = collectFirmware(firmwareDir);
 const byEnv = new Map(firmware.map((e) => [e.env, e]));
 
 describe("code content", () => {

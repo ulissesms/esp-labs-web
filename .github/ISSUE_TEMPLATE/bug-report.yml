@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. A problem with what the **board** does (a crash, a wrong pin, a library) belongs in [esp-labs](https://github.com/agharsallah/esp-labs/issues). A problem with the **guide** (text, simulator, layout, code reader) belongs here.
+        Thanks for taking the time. A problem with what the **board** does (a crash, a wrong pin, a library) belongs in [esp-labs](https://github.com/ulissesms/esp-labs/issues). A problem with the **guide** (text, simulator, layout, code reader) belongs here.
   - type: input
     id: link
     attributes:
       label: Link
       description: Copy the address bar. It carries the lesson, the tab and the language.
-      placeholder: https://esp-labs-web.vercel.app/#/lessons/R3?lang=en
+      placeholder: https://esp-lab.duystudio.com.br/#/lessons/R3?lang=en
     validations:
       required: true
   - type: dropdown
