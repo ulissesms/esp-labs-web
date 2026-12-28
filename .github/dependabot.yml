@@ -2,7 +2,7 @@
 # compromised or broken publish has time to be caught before it reaches this repo.
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly

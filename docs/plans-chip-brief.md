@@ -39,6 +39,6 @@ Each agent owns the files its task lists. If you need a change in a file you don
 - Pure logic goes in `.ts` with Vitest tests. Components stay small, one job per file. Match the surrounding code's comment density, naming and idiom.
 - Colour tokens only, no raw colours. Logical CSS (`inline-start`, `margin-inline`…). Reduced motion respected (`useReducedMotion`, `:root[data-motion="reduced"]`, `prefers-reduced-motion`). Accessible names and roles. No horizontal scroll at 390 px.
 - No inline user-visible text: use `t()` from the `chip` namespace (`src/locales/en/chip.json`), or content data that goes through the overlay system.
-- Use pnpm, never npm. Don't add dependencies.
-- Before reporting, run `pnpm typecheck`, `pnpm lint` and the tests for your files (`pnpm vitest run <paths>`). If a test seems stale, delete `node_modules/.vitest-cache` and rerun. Do not commit.
+- Use Bun, never npm. Don't add dependencies.
+- Before reporting, run `bun run typecheck`, `bun run lint` and the tests for your files (`bunx vitest run <paths>`). If a test seems stale, delete `node_modules/.vitest-cache` and rerun. Do not commit.
 - Final report: the files you created or changed, the public API (exports and props), the checks you ran and their results, anything left open, and any change you need in files you don't own.

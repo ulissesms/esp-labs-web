@@ -25,21 +25,21 @@ The firmware lives in its own repo, [esp-labs](https://github.com/agharsallah/es
 
 ## Set up
 
-You need Node 24.14+ and pnpm 11 (`corepack enable` picks the version pinned in `package.json`). Clone both repos side by side so the code reader can show the firmware:
+You need Node 24.14+ and Bun 1.5+ ([bun.sh](https://bun.sh); the version used locally, in CI and on Vercel). Clone both repos side by side so the code reader can show the firmware:
 
 ```sh
 git clone https://github.com/agharsallah/esp-labs.git
 git clone https://github.com/agharsallah/esp-labs-web.git
 cd esp-labs-web
-pnpm install
-pnpm dev        # http://localhost:5180
+bun install
+bun run dev     # http://localhost:5180
 ```
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before a larger change. It is short and it names the contracts the code relies on.
 
 ## The rules every change follows
 
-These are checked by `pnpm check` where a tool can check them. A reviewer checks the rest.
+These are checked by `bun run check` where a tool can check them. A reviewer checks the rest.
 
 - **Pure logic in plain `.ts`**, small components, one responsibility per file. `domain/` and simulator logic never import React or the i18n instance.
 - **Strict TypeScript**: no `any`, no unchecked `!`, no disabled React Compiler lint rules. No hand-written `useMemo`/`useCallback`; the compiler does it.
@@ -49,7 +49,7 @@ These are checked by `pnpm check` where a tool can check them. A reviewer checks
 - **Accessible**: real buttons and links, labels on icon buttons, state never shown by colour alone, reduced motion respected.
 - **Phones count**: no horizontal page scroll at 390 px. Wide things scroll inside themselves (`ScrollBox`).
 - **Minimal tests for new logic** (Vitest, next to the module: `thing.ts` → `thing.test.ts`).
-- **Dependencies pinned exactly** with pnpm (`pnpm add -E`). Stay on TypeScript 6 until typescript-eslint supports 7.
+- **Dependencies pinned exactly** with Bun (`bun add --exact`; `bunfig.toml` sets `exact = true`). Stay on TypeScript 6 until typescript-eslint supports 7.
 
 ## Add a lab
 
@@ -87,7 +87,7 @@ Follow [esp-labs: Adding a lab](https://github.com/agharsallah/esp-labs#adding-a
 2. **List it** in the track's `lessonIds` in [`src/content/tracks.ts`](src/content/tracks.ts), in reading order.
 3. **Give it a part** in `LESSON_PART` in [`src/content/icons.ts`](src/content/icons.ts) (any name from `src/ui/parts/registry.ts`). The content test fails if one is missing. A new drawing is one function in `src/ui/parts/drawings/<theme>.tsx` and one registry line.
 4. **Pick a preview.** Reuse a widget the track already registers, or [add one](#add-a-simulator-or-explainer).
-5. **Extract the text** for translators: `pnpm i18n:extract`. This rewrites `src/locales/en/content/`; commit those files too. Other languages fall back to English until someone translates the new keys.
+5. **Extract the text** for translators: `bun run i18n:extract`. This rewrites `src/locales/en/content/`; commit those files too. Other languages fall back to English until someone translates the new keys.
 6. **Optional**: a hand-written code tour in `src/content/code/tours.ts` (stops anchored by text in the firmware; the content test checks the anchors). Without one, the reader builds an automatic tour from the code's own comments.
 7. **Check it** ([below](#before-you-open-a-pull-request)), open the lesson at `#/lessons/S9` at desktop and phone width, and open its **Read the code** tab.
 
@@ -114,7 +114,7 @@ A lab with a screen, buttons and a serial monitor (like the RFID, BLE and sound 
 Translations live in `src/locales/<lang>/` and nowhere else. Interface text is in one JSON file per namespace; lessons, the phrasebook and the code tours are in `content/`. Any file can be partial: missing text shows in English, so a half-done translation is safe to merge.
 
 - Keep the guide's voice: short sentences, plain words, second person, informal (`tu`, `du`, `tú`, `ty` in Polish, `sen` in Turkish, `تو` in Persian, `você` in Brazilian Portuguese), です/ます in Japanese. See [Translation style](docs/I18N.md#translation-style).
-- Keep the markup (`<b>`, `<code>`, `{{placeholders}}`) exactly as in English, and give each plural form your language needs. `pnpm check` tells you when one is off.
+- Keep the markup (`<b>`, `<code>`, `{{placeholders}}`) exactly as in English, and give each plural form your language needs. `bun run check` tells you when one is off.
 - Code, commands, pin names and what the board prints stay in English.
 - **A new language**: four steps in [docs/I18N.md](docs/I18N.md#adding-a-language).
 
@@ -123,8 +123,8 @@ Check your work at `http://localhost:5180/?lang=<code>`, including the 390 px la
 ## Before you open a pull request
 
 ```sh
-pnpm check     # typecheck, lint, tests
-pnpm build     # the production bundle builds
+bun run check     # typecheck, lint, tests
+bun run build     # the production bundle builds
 ```
 
 Then open the lessons you touched in a browser at desktop width and at 390 px. Check that the browser console shows no errors and that there is no horizontal page scroll. The pull request template has the full checklist.
@@ -140,7 +140,7 @@ Then open the lessons you touched in a browser at desktop width and at 390 px. C
 
 ### What CI checks
 
-Every pull request runs `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` (with the esp-labs firmware), lints the workflows, and runs CodeQL. A pull request that changes dependencies also gets a vulnerability review. On your first pull request a maintainer approves the CI run before it starts. All of these must pass, and the maintainer must approve, before a pull request merges.
+Every pull request runs `bun run typecheck`, `bun run lint`, `bun run test` and `bun run build` (with the esp-labs firmware), lints the workflows, and runs CodeQL. A pull request that changes dependencies also gets a vulnerability review. On your first pull request a maintainer approves the CI run before it starts. All of these must pass, and the maintainer must approve, before a pull request merges.
 
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report a security problem privately, as [SECURITY.md](SECURITY.md) describes, never in a public issue.
 

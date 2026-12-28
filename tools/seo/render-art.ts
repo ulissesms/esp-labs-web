@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { packIco } from "./ico.ts";
 
-// Renders the guide's icons and link preview into public/ (`pnpm art`). The outputs are committed:
+// Renders the guide's icons and link preview into public/ (`bun run art`). The outputs are committed:
 // run this only after changing the art in public/favicon.svg or tools/seo/art/.
 // Needs rsvg-convert (`brew install librsvg`) and Chrome (CHROME=/path/to/chrome elsewhere).
 

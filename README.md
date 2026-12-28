@@ -97,14 +97,14 @@ The firmware for every lab is a standalone PlatformIO project in [esp-labs](http
 
 ## Quick start
 
-You need **Node 24.14+** and **pnpm 11** (`corepack enable` gives you the pinned version). The code reader shows the firmware from a sibling checkout of `esp-labs`, so clone both repos side by side:
+You need **Node 24.14+** and **Bun 1.5+** ([bun.sh](https://bun.sh); used locally, in CI and on Vercel). The code reader shows the firmware from a sibling checkout of `esp-labs`, so clone both repos side by side:
 
 ```sh
 git clone https://github.com/agharsallah/esp-labs.git
 git clone https://github.com/agharsallah/esp-labs-web.git
 cd esp-labs-web
-pnpm install
-pnpm dev              # http://localhost:5180
+bun install
+bun run dev           # http://localhost:5180
 ```
 
 Without `../esp-labs`, everything else still works: the lessons and the simulators. Only the code reader has nothing to show. Point `FIRMWARE_DIR` elsewhere if your checkout lives somewhere else ([Configuration](#configuration)).
@@ -141,13 +141,13 @@ Issues labelled [`good first issue`](https://github.com/agharsallah/esp-labs-web
 Run them from this folder.
 
 ```sh
-pnpm install          # once
-pnpm dev              # http://localhost:5180
-pnpm check            # typecheck + lint + tests
-pnpm i18n:extract     # regenerate the English content catalogues after editing lessons
-pnpm build            # static bundle in dist/ (relative paths: serve it from any folder)
-pnpm preview          # serve dist/ locally (browsers will not run module scripts from file://)
-pnpm art              # re-render the icons and link preview into public/ (needs rsvg-convert and Chrome)
+bun install            # once
+bun run dev            # http://localhost:5180
+bun run check          # typecheck + lint + tests
+bun run i18n:extract   # regenerate the English content catalogues after editing lessons
+bun run build          # static bundle in dist/ (relative paths: serve it from any folder)
+bun run preview        # serve dist/ locally (browsers will not run module scripts from file://)
+bun run art            # re-render the icons and link preview into public/ (needs rsvg-convert and Chrome)
 ```
 
 ## Configuration
@@ -171,7 +171,7 @@ Copy `.env.example` to `.env` to override:
 
 <br>
 
-Configuration is in `vercel.json` (Vite preset, pnpm, cache and security headers). The app uses a hash router, so no rewrite rules are needed.
+Configuration is in `vercel.json` (Vite preset, Bun, cache and security headers). The app uses a hash router, so no rewrite rules are needed.
 
 The code reader bundles the firmware from the sibling `esp-labs` checkout at build time, and that checkout is not on Vercel's build servers. So Vercel never builds: the build runs elsewhere (`vercel build`, using `../esp-labs`) and the result is uploaded with `--prebuilt`. Git-triggered builds are turned off in `vercel.json` for the same reason.
 
@@ -182,11 +182,11 @@ Preview deploys, and production from your machine if you need it:
 ```sh
 vercel login          # once
 vercel link           # once: creates/links the project, writes .vercel/ (git-ignored)
-pnpm deploy:preview   # preview deployment, prints its URL
-pnpm deploy:prod      # production deployment
+bun run deploy:preview   # preview deployment, prints its URL
+bun run deploy:prod      # production deployment
 ```
 
-Web Analytics (`@vercel/analytics`) and Speed Insights (`@vercel/speed-insights`) are mounted by `src/app/VercelInsights.tsx` only in builds made for Vercel (`vercel build` sets `VERCEL`). Dev and a plain `pnpm build` load neither. Switch both on once per project in the dashboard (**Analytics** and **Speed Insights**, then **Enable**) and redeploy. Because the router is hash-based, `#/lessons/R3` is reported as the page `/lessons/R3`.
+Web Analytics (`@vercel/analytics`) and Speed Insights (`@vercel/speed-insights`) are mounted by `src/app/VercelInsights.tsx` only in builds made for Vercel (`vercel build` sets `VERCEL`). Dev and a plain `bun run build` load neither. Switch both on once per project in the dashboard (**Analytics** and **Speed Insights**, then **Enable**) and redeploy. Because the router is hash-based, `#/lessons/R3` is reported as the page `/lessons/R3`.
 
 </details>
 

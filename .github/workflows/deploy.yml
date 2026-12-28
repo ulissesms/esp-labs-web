@@ -1,5 +1,5 @@
 # Deploys main to Vercel production when you run it (Actions → Deploy → Run workflow, or
-# `gh workflow run Deploy`), instead of a local `pnpm deploy:prod`. The build runs here, not on
+# `gh workflow run Deploy`), instead of a local `bun run deploy:prod`. The build runs here, not on
 # Vercel, because the code reader bundles the esp-labs firmware checkout; Vercel only receives
 # the prebuilt output. The production environment only accepts main, and the commit must be green.
 #
@@ -66,9 +66,9 @@ jobs:
         id: plan
         run: node tools/deploy/cli.ts plan | tee -a "$GITHUB_OUTPUT"
       - name: Pull the production settings
-        run: pnpm dlx "$VERCEL_CLI" pull --yes --environment=production --token="$VERCEL_TOKEN"
+        run: bunx "$VERCEL_CLI" pull --yes --environment=production --token="$VERCEL_TOKEN"
       - name: Build
-        run: pnpm dlx "$VERCEL_CLI" build --prod --token="$VERCEL_TOKEN"
+        run: bunx "$VERCEL_CLI" build --prod --token="$VERCEL_TOKEN"
       # The meta shows the commit and the release on the deployment in Vercel's dashboard.
       - name: Deploy
         id: deploy
@@ -77,7 +77,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           message="$(git log -1 --format=%s)"
-          url="$(pnpm dlx "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN" \
+          url="$(bunx "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN" \
             --meta githubCommitSha="$GITHUB_SHA" --meta githubCommitRef="$REF" \
             --meta githubCommitMessage="$message" --meta githubRepo="${GITHUB_REPOSITORY#*/}" \
             --meta githubOrg="$GITHUB_REPOSITORY_OWNER" --meta release="$TAG")"

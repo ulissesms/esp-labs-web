@@ -68,7 +68,7 @@ src/content/chip/
   - `blockCoverage(blocks, lessons, ticks)` gives each block's most advanced lab state, reusing `lessonState`. "Used by a lab" is found from the lesson content: pins, track, and the widgets that name a block. This works like `partLessons` in `features/home/board3d/parts.ts`, so a new lesson lights up its blocks without anyone editing chip data.
   - `chipProgress(...)` gives the share of blocks touched, by state.
   - Unit-tested.
-- **Text**: titles and sentences go in a new `chip` i18n namespace (`src/locales/<lang>/chip.json`) through `t()`. Numbers and units stay in the data. Long explanations go through the content overlay path (`pnpm i18n:extract`), as lessons do.
+- **Text**: titles and sentences go in a new `chip` i18n namespace (`src/locales/<lang>/chip.json`) through `t()`. Numbers and units stay in the data. Long explanations go through the content overlay path (`bun run i18n:extract`), as lessons do.
 - **Content test** (`src/content/chip/chip-content.test.ts`) fails when:
   - a fact has no `SourceRef`, or a ref names a section missing from the reference index;
   - a block has no icon;
@@ -224,8 +224,8 @@ src/locales/<lang>/chip.json
 ## 9. Phases
 
 Each phase ends with:
-- `pnpm check`;
-- `pnpm build`;
+- `bun run check`;
+- `bun run build`;
 - a browser run of the new pages at desktop and 390 px in light, dark, Calm and RTL (`?lang=ar`), with no console errors.
 
 | Phase | Deliverable | Done when |

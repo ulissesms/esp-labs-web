@@ -58,7 +58,7 @@ export function firmwarePlugin(options: { root: string; required?: boolean }): P
       if (options.required && envs.length === 0) {
         this.error(
           `no firmware found in ${root}. The esp-labs checkout is not available here: build locally ` +
-            "and upload it with `pnpm deploy:prod` / `pnpm deploy:preview` (see README, Deploy to Vercel).",
+            "and upload it with `bun run deploy:prod` / `bun run deploy:preview` (see README, Deploy to Vercel).",
         );
       }
       for (const [name, doc] of documents(envs)) {

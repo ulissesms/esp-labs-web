@@ -13,7 +13,7 @@ import { wifiLessons } from "./lessons/wifi";
 import { CHIP_TEXT, GLOSSARY_TEXT, LESSON_TEXT, TOUR_TEXT } from "./text-policies";
 
 // The English content catalogues (src/locales/en/content) are generated from the TypeScript
-// source: `pnpm i18n:extract` rewrites them, and this test fails while they are out of date.
+// source: `bun run i18n:extract` rewrites them, and this test fails while they are out of date.
 // Every translation is then checked against them: no text the source lacks, same shapes, same
 // inline markup and placeholders.
 
@@ -37,7 +37,7 @@ const translations = import.meta.glob<unknown>("../locales/*/content/**/*.json",
 describe.each(CATALOGUES)("content catalogue $name", ({ name, source, policy }) => {
   const english = extractOverlay(source, policy);
 
-  it("the English catalogue is up to date (pnpm i18n:extract)", async () => {
+  it("the English catalogue is up to date (bun run i18n:extract)", async () => {
     await expect(`${JSON.stringify(english, null, 2)}\n`).toMatchFileSnapshot(
       `../locales/${SOURCE_LOCALE}/content/${name}.json`,
     );

@@ -8,10 +8,10 @@
 
 ## Checklist
 
-- [ ] `pnpm check` passes (typecheck, lint, tests)
-- [ ] `pnpm build` passes
+- [ ] `bun run check` passes (typecheck, lint, tests)
+- [ ] `bun run build` passes
 - [ ] I opened the affected lessons in a browser at desktop and 390 px: no console errors, no horizontal page scroll
-- [ ] New interface text goes through `t()`; lesson text changed → I ran `pnpm i18n:extract` and committed `src/locales/en/content/`
+- [ ] New interface text goes through `t()`; lesson text changed → I ran `bun run i18n:extract` and committed `src/locales/en/content/`
 - [ ] Colours from design tokens, logical CSS (`inline-start`/`inline-end`), reduced motion respected
 - [ ] New logic has a test
 - [ ] A firmware change it depends on is linked (esp-labs PR)

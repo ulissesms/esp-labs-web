@@ -244,7 +244,7 @@ The guide works with no network after its first visit. `vite-plugin-pwa` (Workbo
 
 ## Adding things
 
-- **Text**: never inline. Interface text goes in `src/locales/en/<namespace>.json` and through `t()`; content text is picked up by `pnpm i18n:extract`. Rules, RTL and adding a language: [I18N.md](I18N.md).
+- **Text**: never inline. Interface text goes in `src/locales/en/<namespace>.json` and through `t()`; content text is picked up by `bun run i18n:extract`. Rules, RTL and adding a language: [I18N.md](I18N.md).
 
 - **A lesson**: add it to `src/content/lessons/<track>.ts` (or a new `<track>/<id>.ts` listed in that folder's `index.ts`) and its id to the track's `lessonIds` in `tracks.ts`.
 - **A track**: an entry in `TRACKS`, a lessons file, a loader in `content/queries.ts`, a `labs/<track>/widgets.ts` spread into `widgets/registry.ts`, and a colour token.

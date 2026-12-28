@@ -90,7 +90,7 @@ export default defineConfig(({ mode }) => ({
     }),
   ],
   // Web Analytics and Speed Insights only work on a Vercel deployment (it serves their scripts);
-  // `vercel build` and Vercel's own builds set VERCEL, a plain `pnpm build` does not.
+  // `vercel build` and Vercel's own builds set VERCEL, a plain `bun run build` does not.
   define: { "import.meta.env.VITE_ON_VERCEL": JSON.stringify(process.env.VERCEL ? "1" : "") },
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   build: {

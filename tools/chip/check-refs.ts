@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { citedSections, headingIds, missingSections } from "./refs.ts";
 
-// `pnpm chip:refs`: checks that every SourceRef.section in src/content/chip names a heading of
+// `bun run chip:refs`: checks that every SourceRef.section in src/content/chip names a heading of
 // docs-llm/esp32-s3/ESP32-S3_REFERENCE.md (committed; CI runs it). Where the file is absent, as
 // with a custom REFERENCE_FILE, the check skips with a warning instead of failing.
 

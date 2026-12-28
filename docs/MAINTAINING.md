@@ -6,14 +6,14 @@ What runs on every pull request, what protects `main`, and the repository settin
 
 | Workflow                                                     | When                              | What it does                                                                                       |
 | ------------------------------------------------------------ | --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [CI](../.github/workflows/ci.yml)                            | every PR, push to `main`, merge queue | `pnpm typecheck`, `pnpm lint`, `pnpm test` (a stale translator catalogue fails), `pnpm chip:refs` (every chip citation names a section of the committed reference), `pnpm build` with the esp-labs firmware, actionlint on the workflows |
+| [CI](../.github/workflows/ci.yml)                            | every PR, push to `main`, merge queue | `bun run typecheck`, `bun run lint`, `bun run test` (a stale translator catalogue fails), `bun run chip:refs` (every chip citation names a section of the committed reference), `bun run build` with the esp-labs firmware, actionlint on the workflows |
 | [Deploy](../.github/workflows/deploy.yml)                    | by hand (Run workflow, `gh workflow run Deploy`) | once CI passed on `main`'s latest commit, builds it with the esp-labs firmware and the reference (`vercel build --prod`), deploys it to Vercel production, tags it `vX.Y.Z` with a GitHub release and its notes, and removes previews older than 30 days. Never runs a PR's code |
 | [CodeQL](../.github/workflows/codeql.yml)                    | every PR, push to `main`, weekly  | security analysis of the TypeScript and of the workflows                                          |
 | [Dependency review](../.github/workflows/dependency-review.yml) | PRs that touch dependencies or `.github/` | fails when a PR adds a dependency with a known moderate-or-worse vulnerability          |
 | [PR title](../.github/workflows/pr-title.yml)                | PR opened or edited               | the title (the squash commit) follows Conventional Commits, lower-case subject                    |
 | [PR limit](../.github/workflows/pr-limit.yml)                | PR opened or reopened             | closes a PR, with a kind comment, when its author already has 3 open. Owner, collaborators and bots are exempt. Change `MAX_OPEN_PRS` to adjust |
 | [Stale](../.github/workflows/stale.yml)                      | daily                             | PRs idle 30 days and issues idle 90 days get `stale`, then close 14 days later. `pinned`, `security`, `good first issue`, `help wanted` and drafts are exempt |
-| [Dependabot](../.github/dependabot.yml)                      | weekly                            | grouped npm and Actions updates, each release at least 14 days old; TypeScript stays on 6         |
+| [Dependabot](../.github/dependabot.yml)                      | weekly                            | grouped Bun and Actions updates, each release at least 14 days old; TypeScript stays on 6         |
 
 Every third-party action is pinned to a full commit SHA (Dependabot keeps the pins fresh), every workflow starts with a read-only token, and the two `pull_request_target` workflows never check out the PR's code. Keep both rules when you add a workflow.
 
@@ -64,7 +64,7 @@ JSON
 
 - **Release.** `tools/deploy/` picks the next version from the Conventional Commits since the last `v*` tag (breaking: major, or minor below 1.0.0; `feat`: minor; anything else: patch; the first release is `package.json`'s version), tags the deployed commit and publishes a GitHub release marked latest. The notes group the changes (breaking first, then features, fixes, performance, docs, maintenance) with their PRs, and link the live URL, the commit, the run and the comparison with the previous tag. Redeploying a commit that is already tagged makes no new release. Tags are the version; `package.json`'s stays the starting point.
 - **Metadata.** The Vercel deployment carries the commit, branch, message and release tag (`--meta`), so the dashboard shows what each deployment is; GitHub's `production` environment lists each deploy with its URL.
-- **Cleanup.** Preview deployments (`pnpm deploy:preview`) older than 30 days are removed. Production deployments are kept: they are Vercel's instant rollbacks. A cleanup failure does not fail the deploy.
+- **Cleanup.** Preview deployments (`bun run deploy:preview`) older than 30 days are removed. Production deployments are kept: they are Vercel's instant rollbacks. A cleanup failure does not fail the deploy.
 
 Undo a bad release by promoting the previous production deployment in Vercel (Instant Rollback), then fix forward; the next Deploy releases the fix.
 
@@ -84,7 +84,7 @@ gh variable set VERCEL_PROJECT_ID --repo $R --body "$(jq -r .projectId .vercel/p
 gh secret set VERCEL_TOKEN --repo $R --env production
 ```
 
-A secret set on the environment, rather than on the repository, is readable only by jobs that name that environment, so only Deploy sees the token. `pnpm deploy:prod` still works from your machine.
+A secret set on the environment, rather than on the repository, is readable only by jobs that name that environment, so only Deploy sees the token. `bun run deploy:prod` still works from your machine.
 
 [`.github/rulesets/release-tags.json`](../.github/rulesets/release-tags.json) keeps released `v*` tags from being moved or deleted (admins can bypass). Apply it once, as for `main`:
 

@@ -14,7 +14,7 @@ export interface Site {
   readonly description: string;
   readonly repo: string;
   readonly author: { readonly name: string; readonly url: string; readonly x: string; readonly sameAs: readonly string[] };
-  /** The link preview, in public/ (rendered by `pnpm art`). */
+  /** The link preview, in public/ (rendered by `bun run art`). */
   readonly image: { readonly path: string; readonly width: number; readonly height: number; readonly alt: string };
   /** The page background in each theme (src/styles/tokens.css --bg), and the board's green. */
   readonly colours: { readonly light: string; readonly dark: string; readonly board: string };
