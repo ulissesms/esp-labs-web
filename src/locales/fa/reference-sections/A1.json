@@ -1,0 +1,34 @@
+{
+  "title": "شروع کار",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            { "t": "text", "v": "برد ESP32-S3-DevKitC-1 یک برد توسعه پایه مجهز به ماژول ESP32-S3-WROOM-1، ESP32-S3-WROOM-1U یا ESP32-S3-WROOM-2 است؛ یک ماژول MCU همه‌منظوره با " },
+            { "t": "block", "v": "Wi-Fi", "id": "wifi" },
+            { "t": "text", "v": " + Bluetooth® Low Energy که قابلیت‌های کامل Wi-Fi و Bluetooth Low Energy را یکپارچه می‌کند." }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 2, "c": [{ "t": "text", "v": "بیشتر پایه‌های ورودی/خروجی ماژول برای اتصال آسان روی هدرهای دو طرف برد در دسترس قرار گرفته‌اند." }] },
+        { "n": 3, "c": [{ "t": "text", "v": "توسعه‌دهندگان می‌توانند تجهیزات جانبی را با سیم جامپر وصل کنند یا برد ESP32-S3-DevKitC-1 را روی بردبورد نصب کنند." }] }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 4, "c": [{ "t": "text", "v": "این بخش (نسخه v1.1 برد) معرفی کوتاهی از ESP32-S3-DevKitC-1 و دستورالعمل‌هایی برای راه‌اندازی اولیه سخت‌افزار و فلش کردن فرم‌ور روی آن ارائه می‌دهد." }] },
+        { "n": 5, "c": [{ "t": "text", "v": "منبع: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "c": [{ "t": "text", "v": "راهنمای کاربری ESP32-S3-DevKitC-1 v1.1" }] }, { "t": "text", "v": "." }] },
+        { "n": 6, "c": [{ "t": "text", "v": "نسخه قدیمی‌تر: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.0" }] }, { "t": "text", "v": "." }] }
+      ]
+    },
+    { "t": "fig", "src": "images/board-ESP32-S3-DevKitC-1-v1.1-isometric.png", "alt": "شکل A-1. برد ESP32-S3-DevKitC-1 با ماژول ESP32-S3-WROOM-1" }
+  ]
+}

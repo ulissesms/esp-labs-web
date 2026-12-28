@@ -1,0 +1,34 @@
+{
+  "title": "البدء",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            { "t": "text", "v": "لوحة ESP32-S3-DevKitC-1 هي لوحة تطوير للمبتدئين مزوّدة بوحدة ESP32-S3-WROOM-1 أو ESP32-S3-WROOM-1U أو ESP32-S3-WROOM-2، وهي وحدة MCU متعددة الأغراض تدعم " },
+            { "t": "block", "v": "Wi-Fi", "id": "wifi" },
+            { "t": "text", "v": " + Bluetooth® Low Energy وتدمج وظائف Wi-Fi وBluetooth Low Energy الكاملة." }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 2, "c": [{ "t": "text", "v": "تم إخراج معظم أطراف الإدخال/الإخراج (I/O) الخاصة بالوحدة إلى صفوف الأطراف على جانبي اللوحة لتسهيل التوصيل." }] },
+        { "n": 3, "c": [{ "t": "text", "v": "يمكن للمطورين توصيل الملحقات باستخدام أسلاك التوصيل (jumper wires) أو تركيب ESP32-S3-DevKitC-1 على لوحة تجارب (breadboard)." }] }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 4, "c": [{ "t": "text", "v": "يقدم هذا القسم (الإصدار v1.1 من اللوحة) مقدمة موجزة عن ESP32-S3-DevKitC-1، وتعليمات لإجراء الإعداد الأولي للأجهزة وكيفية تحميل البرنامج الثابت عليها." }] },
+        { "n": 5, "c": [{ "t": "text", "v": "المصدر: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "c": [{ "t": "text", "v": "دليل مستخدم ESP32-S3-DevKitC-1 v1.1" }] }, { "t": "text", "v": "." }] },
+        { "n": 6, "c": [{ "t": "text", "v": "الإصدار الأقدم: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.0" }] }, { "t": "text", "v": "." }] }
+      ]
+    },
+    { "t": "fig", "src": "images/board-ESP32-S3-DevKitC-1-v1.1-isometric.png", "alt": "الشكل A-1. لوحة ESP32-S3-DevKitC-1 مع وحدة ESP32-S3-WROOM-1" }
+  ]
+}

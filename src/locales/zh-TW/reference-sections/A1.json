@@ -1,0 +1,34 @@
+{
+  "title": "快速入門",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            { "t": "text", "v": "ESP32-S3-DevKitC-1 是一款入門級開發板，搭載 ESP32-S3-WROOM-1、ESP32-S3-WROOM-1U 或 ESP32-S3-WROOM-2——整合完整 Wi-Fi 與低功耗藍牙功能的通用型 " },
+            { "t": "block", "v": "Wi-Fi", "id": "wifi" },
+            { "t": "text", "v": " + Bluetooth® Low Energy MCU 模組。" }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 2, "c": [{ "t": "text", "v": "模組上的絕大多數 I/O 腳位皆已引出至開發板兩側的排針，方便連接介面。" }] },
+        { "n": 3, "c": [{ "t": "text", "v": "開發者既可以使用杜邦線連接周邊設備，也可以將 ESP32-S3-DevKitC-1 插在麵包板上使用。" }] }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 4, "c": [{ "t": "text", "v": "本節（開發板 v1.1 版本）簡要介紹 ESP32-S3-DevKitC-1，並說明如何進行初始硬體設定與燒錄韌體。" }] },
+        { "n": 5, "c": [{ "t": "text", "v": "來源：" }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.1 使用手冊" }] }, { "t": "text", "v": "。" }] },
+        { "n": 6, "c": [{ "t": "text", "v": "舊版本：" }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.0" }] }, { "t": "text", "v": "。" }] }
+      ]
+    },
+    { "t": "fig", "src": "images/board-ESP32-S3-DevKitC-1-v1.1-isometric.png", "alt": "圖 A-1. 搭載 ESP32-S3-WROOM-1 模組的 ESP32-S3-DevKitC-1" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Per iniziare",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            { "t": "text", "v": "La ESP32-S3-DevKitC-1 è una scheda di sviluppo entry-level dotata di ESP32-S3-WROOM-1, ESP32-S3-WROOM-1U o ESP32-S3-WROOM-2, un modulo MCU generico " },
+            { "t": "block", "v": "Wi-Fi", "id": "wifi" },
+            { "t": "text", "v": " + Bluetooth® Low Energy che integra funzioni complete Wi-Fi e Bluetooth Low Energy." }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 2, "c": [{ "t": "text", "v": "La maggior parte dei pin I/O del modulo è riportata sui connettori su entrambi i lati della scheda per semplificare il collegamento." }] },
+        { "n": 3, "c": [{ "t": "text", "v": "Gli sviluppatori possono collegare periferiche con cavi jumper oppure montare la ESP32-S3-DevKitC-1 su una breadboard." }] }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 4, "c": [{ "t": "text", "v": "Questa sezione (versione v1.1 della scheda) offre una breve introduzione alla ESP32-S3-DevKitC-1 e le istruzioni per la configurazione hardware iniziale e il caricamento del firmware." }] },
+        { "n": 5, "c": [{ "t": "text", "v": "Fonte: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "c": [{ "t": "text", "v": "guida utente ESP32-S3-DevKitC-1 v1.1" }] }, { "t": "text", "v": "." }] },
+        { "n": 6, "c": [{ "t": "text", "v": "La versione precedente: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.0" }] }, { "t": "text", "v": "." }] }
+      ]
+    },
+    { "t": "fig", "src": "images/board-ESP32-S3-DevKitC-1-v1.1-isometric.png", "alt": "Figura A-1. ESP32-S3-DevKitC-1 con modulo ESP32-S3-WROOM-1" }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "はじめに",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            { "t": "text", "v": "ESP32-S3-DevKitC-1 は、ESP32-S3-WROOM-1、ESP32-S3-WROOM-1U、または ESP32-S3-WROOM-2 を搭載したエントリーレベルの開発ボードで、完全な Wi-Fi および Bluetooth Low Energy 機能を統合した汎用 " },
+            { "t": "block", "v": "Wi-Fi", "id": "wifi" },
+            { "t": "text", "v": " + Bluetooth® Low Energy MCU モジュールを備えています。" }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 2, "c": [{ "t": "text", "v": "モジュールのほとんどの I/O ピンは、接続しやすいようにボード両側のピンヘッダーに引き出されています。" }] },
+        { "n": 3, "c": [{ "t": "text", "v": "ジャンパーワイヤーで周辺機器を接続することも、ESP32-S3-DevKitC-1 をブレッドボードに載せて使うこともできます。" }] }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        { "n": 4, "c": [{ "t": "text", "v": "このセクション（ボードのバージョン v1.1）では、ESP32-S3-DevKitC-1 の概要、初期ハードウェアセットアップ、ファームウェアの書き込み手順を紹介します。" }] },
+        { "n": 5, "c": [{ "t": "text", "v": "出典: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.1 ユーザーガイド" }] }, { "t": "text", "v": "。" }] },
+        { "n": 6, "c": [{ "t": "text", "v": "旧バージョン: " }, { "t": "link", "href": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html", "c": [{ "t": "text", "v": "ESP32-S3-DevKitC-1 v1.0" }] }, { "t": "text", "v": "。" }] }
+      ]
+    },
+    { "t": "fig", "src": "images/board-ESP32-S3-DevKitC-1-v1.1-isometric.png", "alt": "図 A-1. ESP32-S3-WROOM-1 モジュールを搭載した ESP32-S3-DevKitC-1" }
+  ]
+}
