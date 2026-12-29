@@ -1,1 +1,1 @@
-{"title":"Comunicação sem fio","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"This section describes the chip's wireless communication capabilities, spanning radio technology, "},{"t":"block","v":"Wi-Fi","id":"wifi"},{"t":"text","v":", Bluetooth, and 802.15.4."}]}]}],"partial":true}
+{"title":"Comunicação sem fio","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"Esta seção descreve os recursos de comunicação sem fio do chip, abrangendo tecnologia de rádio, "},{"t":"block","v":"Wi-Fi","id":"wifi"},{"t":"text","v":", Bluetooth e 802.15.4."}]}]}]}

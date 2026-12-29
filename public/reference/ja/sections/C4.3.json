@@ -1,1 +1,1 @@
-{"title":"無線通信","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"This section describes the chip's wireless communication capabilities, spanning radio technology, "},{"t":"block","v":"Wi-Fi","id":"wifi"},{"t":"text","v":", Bluetooth, and 802.15.4."}]}]}],"partial":true}
+{"title":"無線通信","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"本セクションでは、無線技術、"},{"t":"block","v":"Wi-Fi","id":"wifi"},{"t":"text","v":"、Bluetooth、802.15.4 にわたるチップの無線通信機能を説明します。"}]}]}]}
