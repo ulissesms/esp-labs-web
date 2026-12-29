@@ -1,6 +1,6 @@
 {
   "W1": {
-    "title": "Digitalize e participe",
+    "title": "Escanear e conectar",
     "heading": "Faça uma varredura no ar e entre na sua rede",
     "goal": "O primeiro laboratório Wi-Fi, com firmware próprio (wifi-lab-w1); o código que todo laboratório compartilha reside em kit/lib/wifi-kit. O ESP32 lista todas as redes de 2,4 GHz próximas e depois se junta à sua: você a escolhe na tabela de varredura e digita a senha uma vez. Está armazenado no chip, nunca em código. Uma visualização de status mostra o relógio (horário da Internet), endereço IP, bench.local e um gráfico de sinal ao vivo.",
     "learn": [
@@ -56,7 +56,7 @@
       "Mantenha a tela conectada como na lição 03. O botão (pino 5 + GND) é opcional: faz exatamente o que o BOOT faz.",
       "Grave com o comando acima (ou diga a Claude “vá”).",
       "Assista à primeira varredura. <b>Clique</b> nas visualizações: redes, canais, radar, status.",
-      "Abra <code>uv run pio device monitor</code>. Encontre o número da sua rede na tabela de digitalização.",
+      "Abra <code>uv run pio device monitor</code>. Encontre o número da sua rede na tabela de varredura.",
       "Digite <code>join 3</code> (seu número) e sua senha na próxima linha. Fica salvo no chip; o log mostra apenas seu comprimento.",
       "A visualização de status abre sozinha: relógio, endereço IP, <code>bench.local</code>, gráfico de sinais. Experimente <code>ping bench.local</code> em seu Mac e digite <code>ping</code> no monitor para testar o roteador pela lateral da placa.",
       "Desconecte e reconecte: ele se conecta sozinho. <code>forget</code> apaga a rede salva."
@@ -169,7 +169,7 @@
       "API REST",
       "Chamada de função de IA",
       "Gateway LLM (LiteLLM)",
-      "tarefas do trabalhador"
+      "tarefas em segundo plano (worker)"
     ],
     "pins": {
       "0": {

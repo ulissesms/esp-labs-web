@@ -2,7 +2,7 @@
   "controls": {
     "play": "▶ Brincar",
     "pause": "❚❚ Pausa",
-    "playAria": "Jogar",
+    "playAria": "Reproduzir",
     "pauseAria": "Pausa"
   },
   "kit": {
@@ -68,7 +68,7 @@
     "window": "janela de escuta",
     "windowAria": "Janela de verificação em porcentagem do intervalo",
     "percent": "{{value, number}}%",
-    "mode": "Modo de digitalização",
+    "mode": "Modo de varredura",
     "passive": "varredura passiva",
     "active": "verificação ativa",
     "aria": "A banda de 2,4 GHz com os 40 canais Bluetooth e três canais Wi-Fi, e abaixo dela uma linha do tempo de pacotes publicitários nos canais 37, 38 e 39 e as janelas de escuta do scanner.",
@@ -104,7 +104,7 @@
     "pdu": {
       "0": "ADV_IND (conectável, escaneável)",
       "2": "ADV_NONCONN_IND (somente transmissão)",
-      "6": "ADV_SCAN_IND (digitalizável)"
+      "6": "ADV_SCAN_IND (escaneável)"
     },
     "field": {
       "preamble": "preâmbulo",
@@ -453,7 +453,7 @@
   },
   "latency": {
     "group": "Intervalo e ritmo",
-    "play": "jogar",
+    "play": "reproduzir",
     "rhythm": "Ritmo",
     "rhythms": {
       "sixteenths": "semicolcheias em 240 bpm (62,5 ms)",
@@ -560,7 +560,7 @@
         "phoneCloser": "telefone: mais perto",
         "phoneWalkAway": "telefone: vá embora",
         "doubleClickNext": "clique duas vezes: próximo",
-        "longPressScan": "toque longo: digitalizar"
+        "longPressScan": "toque longo: escanear"
       }
     },
     "b2": {
@@ -1049,7 +1049,7 @@
           "0": {
             "msg": "requestDevice()",
             "title": "Peça à pessoa para escolher uma placa",
-            "text": "Uma página não pode ser digitalizada ou conectada sozinha. requestDevice() abre o seletor do navegador, filtrado para placas com o serviço Bench, nome que começa com “Bench”, ou BLE-MIDI. Somente os serviços listados aqui (mais os serviços opcionais) estarão acessíveis."
+            "text": "Uma página não pode escanear nem se conectar sozinha. requestDevice() abre o seletor do navegador, filtrado para placas com o serviço Bench, nome que começa com “Bench”, ou BLE-MIDI. Somente os serviços listados aqui (mais os serviços opcionais) estarão acessíveis."
           },
           "1": {
             "msg": "CONNECT_IND",

@@ -582,7 +582,7 @@
     },
     "attach-interrupt": {
       "short": "Executa uma função no instante em que um PIN muda, mesmo enquanto o restante do código está ocupado.",
-      "simple": "Uma campainha em vez de espiar pela janela: a placa é interrompido no momento em que alguém pressiona.",
+      "simple": "Uma campainha em vez de espiar pela janela: a placa é interrompida no momento em que alguém pressiona.",
       "deep": "<code>CHANGE</code>, <code>RISING</code> ou <code>FALLING</code> escolhe quais arestas disparam. <code>attachInterruptArg</code> também passa um <code>void *</code> (aqui <code>this</code>) para que um manipulador estático possa encontrar seu objeto. Os manipuladores devem ser curtos, marcados como <code>IRAM_ATTR</code> e tocar apenas <code>volatile</code> ou dados atômicos."
     },
     "digital-pin-to-interrupt": {

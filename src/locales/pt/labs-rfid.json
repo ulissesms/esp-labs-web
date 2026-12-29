@@ -406,7 +406,7 @@
     "prevBit": "Parte anterior",
     "nextBit": "Próxima parte",
     "pause": "Pausa",
-    "play": "Jogar",
+    "play": "Reproduzir",
     "playShort": "▶ Brincar",
     "diagram": "Visualização do analisador lógico de uma transferência SPI: seleção de chip, clock, MOSI e MISO em 16 ciclos de clock.",
     "dontCare": "não me importo",

@@ -17,7 +17,7 @@
       "varredura ativa vs passiva",
       "RSSI → distância",
       "endereços privados",
-      "ciclo de trabalho de digitalização"
+      "ciclo de trabalho de varredura"
     ],
     "pins": {
       "0": {
@@ -197,7 +197,7 @@
         "fix": "Não listado: puxe para baixo para atualizar; <code>adv on</code>. No iPhone, os dados do fabricante são exibidos como uma string hexadecimal: os mesmos bytes."
       },
       "3": {
-        "does": "Conta um pressionamento no pacote. A placa substitui os dados do an?ncio; o controlador envia os novos bytes a partir do pr?ximo evento.",
+        "does": "Conta um pressionamento no pacote. A placa substitui os dados do anúncio; o controlador envia os novos bytes a partir do próximo evento.",
         "see": "<code>- presses 1: in the next packet</code>; na visualização do pacote, duas células piscam em branco; no nRF Connect, o byte 4-5 dos dados do fabricante torna-se <code>01 00</code>.",
         "fix": ""
       },
@@ -1013,7 +1013,7 @@
     },
     "panels": {
       "0": {
-        "title": "Da digitalização ao pressionamento de tecla, passo a passo",
+        "title": "Da varredura ao pressionamento de tecla, passo a passo",
         "intro": "Tudo o que acontece entre a publicidade do seu teclado e um <b>h</b> aparecendo na placa, pacote por pacote. Escolha uma história: o primeiro emparelhamento, o retorno após desligar e ligar a energia ou explorar seu alto-falante JBL. Use ◀ ▶ ou deixe tocar; a caixa abaixo de cada etapa mostra os bytes reais."
       },
       "1": {

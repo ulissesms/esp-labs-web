@@ -25,7 +25,7 @@
   },
   "kit": {
     "title": "O que você tem na bancada?",
-    "intro": "Marque os componentes que você tem, ou procure por eles: os laboratórios que dá para montar acendem, e os que faltam só um componente mostram o que adicionar.",
+    "intro": "Marque os componentes que você tem, ou procure por eles: os laboratórios que dá para montar acendem, e aqueles em que falta só um componente mostram o que adicionar.",
     "basics": "Todo laboratório: a placa e um cabo USB-C de dados",
     "search": {
       "label": "Buscar componentes",
@@ -92,7 +92,7 @@
       },
       "antenna": {
         "title": "Antena de PCB",
-        "text": "Wi-Fi 4 e Bluetooth 5 saem deste zigue-zague de cobre: mantenha longe de metal."
+        "text": "Wi-Fi 4 e Bluetooth 5 saem deste zigue-zague de cobre: mantenha-a longe de metal."
       },
       "headers": {
         "title": "Fileiras de pinos",

@@ -7,12 +7,12 @@
     "aria": "Tela simulada de 320 por 170: verificação de cores e, em seguida, uma onda senoidal em movimento",
     "captions": {
       "check": "Etapa 1: verificação de cores (2,5 s). Da esquerda para a direita deve ler-se vermelho, verde, azul.",
-      "scope": "Etapa 2: o escopo da bancada. Sua tela real roda a 22 fps."
+      "scope": "Etapa 2: o osciloscópio de bancada. Sua tela real roda a 22 fps."
     }
   },
   "wiring": {
     "prev": "◀ Anterior",
-    "play": "Jogar",
+    "play": "Reproduzir",
     "pause": "Pausa",
     "next": "Próximo ▶",
     "showAll": "Mostrar tudo",
@@ -20,27 +20,27 @@
     "count_one": "Fio {{step}} / {{count}}",
     "count_other": "Fios {{step}} / {{count}}",
     "count_many": "Fios {{step}} / {{count}}",
-    "aria": "Diagrama de fiação: 8 fios de jumper do conector do display ao conector esquerdo do ESP32",
-    "displayModule": "MÓDULO DE EXIBIÇÃO DE 1,9″",
+    "aria": "Diagrama de ligação: 8 fios jumper do conector da tela ao conector esquerdo do ESP32",
+    "displayModule": "MÓDULO DE TELA DE 1,9″",
     "leftHeader": "ESP32-S3 · CONECTOR ESQUERDO",
     "start": {
       "title": "Desconecte o USB primeiro",
       "text": "Em seguida, pressione Reproduzir ou Próximo para colocar um fio de cada vez."
     },
     "done": {
-      "title_one": "Todos os fios {{count}} colocados",
-      "title_other": "Todos os fios {{count}} colocados",
-      "title_many": "Todos os fios {{count}} colocados",
+      "title_one": "Todos os {{count}} fios colocados",
+      "title_other": "Todos os {{count}} fios colocados",
+      "title_many": "Todos os {{count}} fios colocados",
       "text": "Verifique novamente se o VCC está em 3V3. Pressione Sinais para ver o que passa em cada fio."
     },
-    "wire": "Fio {{step}}: exibir {{disp}} → {{esp}}"
+    "wire": "Fio {{step}}: tela {{disp}} → {{esp}}"
   },
   "wires": {
     "GND": "Aterre primeiro. Ambas as placas precisam da mesma referência de 0 V ou nenhum sinal faz sentido.",
     "VCC": "Energia para a tela. Use 3V3, não 5V: os pinos do ESP32 falam 3,3 V.",
-    "SCL": "Relógio SPI. O ESP marca essa linha uma vez por bit, 40 milhões de vezes por segundo.",
+    "SCL": "Relógio SPI. O ESP pulsa essa linha uma vez por bit, 40 milhões de vezes por segundo.",
     "SDA": "Dados SPI (MOSI). Os próprios bits: a tela lê um em cada tique do relógio.",
-    "RES": "Reiniciar. Puxado para baixo uma vez na inicialização para reiniciar o chip controlador da tela.",
+    "RES": "Reset. Puxado para baixo uma vez na inicialização para reiniciar o chip controlador da tela.",
     "DC": "Dados/Comando. Baixo significa que o byte é um comando, alto significa que são dados de pixel.",
     "CS": "Seleção de chip. Baixo significa “estou falando com você”. Permite que vários dispositivos compartilhem um barramento SPI.",
     "BLK": "Luz de fundo. Alto acende a luz. Sem ele, a tela parece morta mesmo durante o desenho."
@@ -57,7 +57,7 @@
       "low": "dados de pixel, byte baixo → 0xF800 = um pixel vermelho"
     },
     "csHigh": "CS alto:",
-    "ignored": "a tela ignora o ônibus",
+    "ignored": "a tela ignora o barramento",
     "still": "SCL permanece parado, nada é enviado",
     "csLow": "CS baixo:",
     "listening": "a tela está ouvindo",
@@ -131,21 +131,21 @@
       "traces": "A linha amarela é o que o pino realmente faz; a verde é o que o programa confia.",
       "try": "Experimente um clique, um clique duplo e um toque longo.",
       "gesture": "gesto:",
-      "debounce": "debounce espera {{ms}} ms de silêncio antes de confiar em uma mudança"
+      "debounce": "debounce espera {{ms}} ms de estabilidade antes de confiar em uma mudança"
     },
     "gestures": {
       "click_one": "Clique → próxima cena ({{count}} repique filtrado)",
       "click_other": "Clique → próxima cena ({{count}} repiques filtrados)",
       "click_many": "Clique → próxima cena ({{count}} repiques filtrados)",
       "double": "Clique duplo → cena anterior",
-      "long": "Pressão longa → ligar/desligar ciclo automático"
+      "long": "Toque longo → ligar/desligar ciclo automático"
     }
   },
   "compare": {
     "aria": "Tela versus botão",
     "aspect": "Aspecto",
-    "output": "OUTPUT",
-    "input": "INPUT",
+    "output": "SAÍDA",
+    "input": "ENTRADA",
     "screen": "Tela",
     "button": "Botão",
     "rows": {
@@ -160,9 +160,9 @@
         "button": "2: GPIO 5 e GND"
       },
       "power": {
-        "label": "Poder",
+        "label": "Alimentação",
         "screen": "Precisa de 3V3 da placa para acender",
-        "button": "Nenhum. Um botão é apenas um interruptor"
+        "button": "Nenhuma. Um botão é apenas um interruptor"
       },
       "signal": {
         "label": "Sinal",
@@ -201,14 +201,14 @@
     "aria": "Exibição simulada mostrando cena {{n}}: {{name}}",
     "autoOn": "ciclo automático ativado · 12 s por cena",
     "autoOff": "ciclo automático desligado",
-    "terminal": "$ uv run monitor de dispositivo pio (saída esperada)",
+    "terminal": "$ uv run pio device monitor (saída esperada)",
     "boot": {
       "aria": "Botão BOOT: clique para a próxima cena, segure para ciclo automático",
-      "caption": "Clique em BOOT para a próxima cena, segure 0,6 s para alternar o ciclo automático, assim como o botão BOOT real. O painel aqui usa números de espaço reservado; sua placa mostra sua temperatura real, memória e tempos de quadro."
+      "caption": "Clique em BOOT para a próxima cena, segure 0,6 s para alternar o ciclo automático, assim como o botão BOOT real. O painel aqui usa números de exemplo; sua placa mostra temperatura real, memória e tempos de quadro."
     },
     "button": {
-      "aria": "Botão: clique para a próxima cena, clique duas vezes para a anterior, segure para o ciclo automático",
-      "caption": "Clique no BOTÃO para a próxima cena, clique duas vezes para a anterior, segure 0,6 s para alternar o ciclo automático, assim como seu botão. O painel aqui usa números de espaço reservado; sua placa mostra sua temperatura real, memória e tempos de quadro."
+      "aria": "Botão: clique para a próxima cena, clique duplo para a anterior, segure para o ciclo automático",
+      "caption": "Clique no BOTÃO para a próxima cena, clique duplo para a anterior, segure 0,6 s para alternar o ciclo automático, assim como seu botão. O painel aqui usa números de exemplo; sua placa mostra temperatura real, memória e tempos de quadro."
     }
   }
 }

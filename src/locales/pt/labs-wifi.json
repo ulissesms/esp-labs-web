@@ -19,22 +19,22 @@
     "views": "Visualizações",
     "viewChoice": "{{n}} {{view}}",
     "scannerScreen": "Tela simulada do scanner",
-    "scannerButton": "Botão: clique na próxima visualização, clique duas vezes em digitalizar, segure a verificação automática",
+    "scannerButton": "Botão: clique para próxima vista, clique duplo para escanear, segure para varredura automática",
     "join": "{{command}} (exemplo)",
-    "autoOn": "verificação automática ativada · a cada 10 s",
-    "autoOff": "verificação automática desativada",
-    "scannerCaption": "Exemplos de redes e endereços, não os seus. Clique = próxima visualização, clique duas vezes = digitalizar agora, segure 0,6 s = ativação/desativação da verificação automática. “{{join}}” mostra como é a união. Sua placa mostra as redes reais ao seu redor."
+    "autoOn": "varredura automática ativada · a cada 10 s",
+    "autoOff": "varredura automática desativada",
+    "scannerCaption": "Exemplos de redes e endereços, não os seus. Clique = próxima vista, clique duplo = escanear agora, segure 0,6 s = ativar/desativar varredura automática. “{{join}}” mostra como fica a conexão. Sua placa mostra as redes reais ao seu redor."
   },
   "phone": {
-    "page": "Página telefônica simulada",
-    "screen": "Tela de placa simulado",
+    "page": "Página de celular simulada",
+    "screen": "Tela simulada da placa",
     "caption": "A placa à esquerda desta página também mostra a cor do LED. Sua placa real faz tudo isso por Wi-Fi."
   },
   "weather": {
-    "screen": "Tempo simulado e tela do oráculo, dados de exemplo",
-    "button": "Botão: clique na próxima visualização, clique duas vezes em atualizar ou novo haiku",
-    "umbrella": "pergunte: guarda-chuva? (exemplo)",
-    "caption": "Exemplo de respostas de cidade, clima e oráculo, não ao vivo. Clique = próxima visualização, clique duplo = atualizar (visualização Oracle: um novo haiku). Sua placa mostra sua cidade e respostas reais do modelo que você escolher."
+    "screen": "Clima simulado e tela do oráculo, dados de exemplo",
+    "button": "Botão: clique para próxima vista, clique duplo para atualizar ou novo haiku",
+    "umbrella": "pergunta: guarda-chuva? (exemplo)",
+    "caption": "Exemplos de respostas de cidade, clima e oráculo, não ao vivo. Clique = próxima vista, clique duplo = atualizar (vista Oráculo: um novo haiku). Sua placa mostra sua cidade e respostas reais do modelo que você escolher."
   },
   "scan": {
     "goal": "O rádio visita cada canal de 2,4 GHz e pergunta “quem está aí?” (uma solicitação de sondagem) e escuta as respostas e os beacons que cada roteador envia cerca de 10 vezes por segundo. Uma passagem completa leva de 2 a 3 segundos.",
@@ -60,23 +60,23 @@
   },
   "web": {
     "drawing": "Desenho de arquitetura",
-    "drawingAlt": "O telefone fala diretamente com a placa. O aplicativo React se comunica com o servidor Node, que se comunica com a placa. A placa envia atualizações ao vivo de volta para WebSockets.",
-    "phone": "Telefone",
+    "drawingAlt": "O celular fala diretamente com a placa. O aplicativo React se comunica com o servidor Node, que se comunica com a placa. A placa envia atualizações ao vivo de volta por WebSocket.",
+    "phone": "Celular",
     "phoneSub": "página bench.local",
     "react": "Aplicativo React",
     "reactSub": "seu navegador no Mac",
-    "node": "Servidor de nó",
-    "nodeSub": "detém ESP_TOKEN",
-    "adminWire": "REST + WebSocket (token adicionado para administrador)",
+    "node": "Servidor Node",
+    "nodeSub": "guarda ESP_TOKEN",
+    "adminWire": "REST + WebSocket (token adicionado para admin)",
     "api": "A API web da placa",
     "rows": {
-      "status": "o que a placa está fazendo; última verificação",
-      "scan": "escaneie agora",
-      "view": "visualização da tela; varredura automática, brilho",
-      "led": "Cor dos LEDs; texto na tela",
+      "status": "o que a placa está fazendo; última varredura",
+      "scan": "escanear agora",
+      "view": "vista da tela; varredura automática, brilho",
+      "led": "cor do LED; texto na tela",
       "wifi": "salvar uma rede (aberta durante a configuração, <adm>admin</adm> depois)",
       "admin": "<adm>admin</adm>: esquecer, reiniciar, atualizar firmware",
-      "ws": "envia status a cada segundo, verifica, pressiona botões, atualiza o progresso"
+      "ws": "envia estado a cada segundo, varreduras, cliques de botão e progresso de atualização"
     }
   },
   "remote": {
@@ -89,12 +89,12 @@
     "publicSub": "ou seu servidor hospedado",
     "mac": "Seu Mac",
     "macSub": "contém chave + token",
-    "boardOut": "disca: wss /device",
+    "boardOut": "conecta: wss /device",
     "boardToken": "entra com seu token",
     "https": "HTTPS + chave",
-    "tunnel": "túnel (Mac disca)",
-    "wss": "wss (placa disca)",
-    "caption": "Servidor hospedado em vez de um túnel? O servidor Node roda lá (VPS, Fly.io, Render…) atrás de seu HTTPS, e a placa disca diretamente para ele: o túnel e seu Mac caem. Mesmo firmware, mesmo <code>relay wss://…</code>.",
+    "tunnel": "túnel (Mac conecta)",
+    "wss": "wss (placa conecta)",
+    "caption": "Servidor hospedado em vez de um túnel? O servidor Node roda lá (VPS, Fly.io, Render…) atrás de seu HTTPS, e a placa se conecta diretamente a ele: o túnel e seu Mac saem de cena. Mesmo firmware, mesmo <code>relay wss://…</code>.",
     "compare": "Variação 1 e variação 2 comparadas",
     "lan": "Variação 1 · no seu Wi-Fi",
     "remote": "Variação 2 · de qualquer lugar",
@@ -105,12 +105,12 @@
         "remote": "placa → seu servidor (saída)"
       },
       "away": {
-        "what": "Trabalha fora de casa",
+        "what": "Funciona fora de casa",
         "lan": "não",
         "remote": "sim, através do túnel"
       },
       "router": {
-        "what": "As configurações do roteador são importantes",
+        "what": "As configurações do roteador importam",
         "lan": "sim (isolamento de Wi-Fi)",
         "remote": "não"
       },
@@ -127,19 +127,19 @@
     }
   },
   "roadmap": {
-    "lessons": "Aulas Wi-Fi",
+    "lessons": "Lições de Wi-Fi",
     "lesson": "Lição",
-    "capability": "Capacidade Wi-Fi",
-    "needs": "Necessidades",
+    "capability": "Recurso de Wi-Fi",
+    "needs": "Precisa de",
     "rows": {
       "W1": {
-        "title": "Digitalize e participe",
-        "capability": "visualizações do scanner, ingresso na rede, senha armazenada no chip, reconecta sozinho, visualização do status com relógio, gráfico de IP e sinal, bench.local",
+        "title": "Escanear e conectar",
+        "capability": "vistas do scanner, conexão à rede, senha salva no chip, reconexão automática, vista de status com relógio, IP e gráfico de sinal, bench.local",
         "needs": "nada"
       },
       "W2": {
-        "title": "Controle de telefone",
-        "capability": "API REST + WebSocket, página telefônica em bench.local, configuração de rede, atualizações de firmware via HTTP, painel React + Node em seu Mac",
+        "title": "Controle pelo celular",
+        "capability": "API REST + WebSocket, página de celular em bench.local, configuração de rede, atualizações de firmware via HTTP, painel React + Node no seu Mac",
         "needs": "W1"
       },
       "W3": {
@@ -175,12 +175,12 @@
         "adds": "ESP-NOW sem roteador, controle remoto sem fio, uma placa como ponto de acesso e outra juntando-se"
       },
       "powerBank": {
-        "name": "Banco de potência",
-        "about": "você provavelmente tem um",
-        "adds": "Um scanner portátil: caminhe e mapeie o sinal sala por sala"
+        "name": "Bateria portátil (power bank)",
+        "about": "você provavelmente tem uma",
+        "adds": "Um scanner portátil: caminhe e mapeie o sinal cômodo por cômodo"
       },
       "encoder": {
-        "name": "Codificador rotativo",
+        "name": "Encoder rotativo",
         "about": "1–2 € · KY-040",
         "adds": "Role e selecione nos menus: seletor de rede, configurações"
       },
@@ -195,8 +195,8 @@
         "adds": "Meça o consumo de energia do Wi-Fi (picos de cerca de 300 mA) e o que os modos de suspensão economizam"
       },
       "buzzer": {
-        "name": "Campainha passiva",
-        "about": "€1",
+        "name": "Buzzer passivo",
+        "about": "1 €",
         "adds": "Alertas sonoros: rede perdida, valor acima do limite"
       }
     }
@@ -204,17 +204,17 @@
   "https": {
     "legend": {
       "msg": "mensagem (laranja: a etapa atual)",
-      "wait": "trabalhador esperando pela rede",
+      "wait": "worker aguardando a rede",
       "loop": "loop() continua desenhando quadros"
     },
     "weather": {
-      "label": "Tempo · Open-Meteo",
+      "label": "Clima · Open-Meteo",
       "lanes": {
         "loop": {
           "sub": "desenha a tela"
         },
         "worker": {
-          "name": "tarefa do trabalhador",
+          "name": "tarefa worker",
           "sub": "a rede"
         },
         "server": {
@@ -224,7 +224,7 @@
       "steps": {
         "job": {
           "title": "loop() entrega um trabalho",
-          "text": "A cada 15 minutos (ou com um clique duplo), loop() coloca um trabalho na caixa de correio do trabalhador e depois volta direto para o desenho. Ele nunca espera pela rede."
+          "text": "A cada 15 minutos (ou com um clique duplo), loop() coloca um trabalho na caixa de correio do worker e depois volta direto para o desenho. Ele nunca espera pela rede."
         },
         "connect": {
           "title": "Encontre o servidor e conecte-se",
@@ -248,11 +248,11 @@
         },
         "back": {
           "title": "Devolva o resultado",
-          "text": "O trabalhador coloca uma pequena estrutura na caixa de correio (sob um mutex, para que as duas tarefas nunca a toquem ao mesmo tempo) e digita um número de versão."
+          "text": "O worker coloca uma pequena struct na caixa de correio (sob um mutex, para que as duas tarefas nunca a toquem ao mesmo tempo) e incrementa um número de versão."
         },
         "draw": {
           "title": "O próximo quadro mostra isso",
-          "text": "loop() vê a nova versão, copia a estrutura e o próximo quadro desenha o novo céu. O contador de quadros à esquerda nunca parava."
+          "text": "loop() vê a nova versão, copia a struct e o próximo quadro desenha o novo céu. O contador de quadros à esquerda nunca parou."
         }
       }
     },
@@ -263,7 +263,7 @@
           "sub": "desenha a tela"
         },
         "worker": {
-          "name": "tarefa do trabalhador",
+          "name": "tarefa worker",
           "sub": "a rede"
         },
         "gateway": {
@@ -277,7 +277,7 @@
       "steps": {
         "job": {
           "title": "loop() descreve o momento",
-          "text": "loop() escreve o que a placa conhece como um pequeno texto JSON e o entrega ao trabalhador com o endereço do gateway, sua chave e o nome do modelo."
+          "text": "loop() escreve o que a placa conhece como um pequeno texto JSON e o entrega ao worker com o endereço do gateway, sua chave e o nome do modelo."
         },
         "request": {
           "title": "Uma solicitação padrão",
@@ -305,7 +305,7 @@
         },
         "parse": {
           "title": "JSON dentro de JSON",
-          "text": "Os argumentos chegam como uma string JSON dentro da resposta JSON, então a placa analisa duas vezes. Em seguida, ele dobra o texto para ASCII simples (as fontes da tela não têm é ou —) e transforma #5fa8ff em vermelho, verde, azul."
+          "text": "Os argumentos chegam como uma string JSON dentro da resposta JSON, então a placa analisa duas vezes. Em seguida, converte o texto para ASCII simples (as fontes da tela não têm é ou —) e transforma #5fa8ff em vermelho, verde e azul."
         },
         "show": {
           "title": "Tela e LED",
