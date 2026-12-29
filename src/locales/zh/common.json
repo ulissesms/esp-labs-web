@@ -209,7 +209,7 @@
     "disclaimer": "这是一个非官方的独立项目，与乐鑫（Espressif）无关，也未获其认可。每个实验都在真实开发板上搭建并运行，但接线、引脚图和数据都经过审核，而非保证：请始终以开发板上的丝印和乐鑫官方文档为准。",
     "feedback": "发现翻译错误或本分支的问题？请在<issues>本仓库提交 issue</issues>。基础项目的问题请参阅<upstream>原始仓库</upstream>。",
     "madeBy": "由 <b>Abderrahmen Gharsallah (Abdu)</b> 制作。",
-    "thanks": "感谢 GitHub 上这些贡献者的帮助：",
+    "thanks": "感谢原项目在 GitHub 上的以下贡献者：",
     "allContributors": "所有贡献者",
     "connect": "打个招呼，保持联系：",
     "links": {

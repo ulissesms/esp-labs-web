@@ -236,7 +236,7 @@
     "disclaimer": "Bu, Espressif ile bağlantılı olmayan ve onun tarafından onaylanmayan, resmî olmayan bağımsız bir projedir. Her laboratuvar gerçek bir kartta kurulup çalıştırılır, ancak kablolama, pin şemaları ve değerler gözden geçirilir, asla garanti edilmez: kartının üzerindeki yazılar ve Espressif'in kendi belgeleri her zaman önceliklidir.",
     "feedback": "Bu çatalda bir çeviri hatası veya sorun mu buldunuz? <issues>Bu depoda bir issue açın</issues>. Temel projeyle ilgili sorunlar için <upstream>orijinal depoya</upstream> bakın.",
     "madeBy": "<b>Abderrahmen Gharsallah (Abdu)</b> tarafından yapıldı.",
-    "thanks": "GitHub'daki bu katkıcıların yardımıyla:",
+    "thanks": "Orijinal projeye GitHub'da katkıda bulunanların yardımıyla:",
     "allContributors": "Tüm katkıda bulunanlar",
     "connect": "Merhaba de, bağlantı kuralım:",
     "links": {

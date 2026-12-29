@@ -237,8 +237,8 @@
     "disclaimer": "Este é um projeto independente e não oficial, sem vínculo nem endosso da Espressif. Todo laboratório é montado e executado em uma placa real, mas ligações, pinagens e figuras são revisadas, nunca garantidas: os rótulos impressos na sua placa e os documentos da própria Espressif sempre valem mais.",
     "feedback": "Encontrou erro de tradução ou no fork? Abra uma <issues>issue neste repositório</issues>. Para problemas do projeto base, consulte o <upstream>repositório original</upstream>.",
     "madeBy": "Feito por <b>Abderrahmen Gharsallah (Abdu)</b>.",
-    "thanks": "Com ajuda destes colaboradores no GitHub:",
-    "allContributors": "Todo mundo que contribuiu",
+    "thanks": "Com ajuda destes colaboradores do projeto original no GitHub:",
+    "allContributors": "Ver todos os colaboradores",
     "connect": "Diga oi e vamos nos conectar:",
     "links": {
       "linkedin": "LinkedIn",

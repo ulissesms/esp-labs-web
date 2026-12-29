@@ -210,7 +210,7 @@
     "disclaimer": "Dies ist ein inoffizielles, unabhängiges Projekt, weder mit Espressif verbunden noch von Espressif unterstützt. Jedes Lab wird auf einem echten Board gebaut und ausgeführt, aber Verdrahtung, Pinbelegung und Werte sind geprüft, nie garantiert: Die Beschriftung auf deinem Board und Espressifs eigene Dokumente haben immer Vorrang.",
     "feedback": "Übersetzungsfehler oder einen Fehler in diesem Fork gefunden? Öffne ein <issues>Issue in diesem Repository</issues>. Für Probleme im Basisprojekt siehe das <upstream>Original-Repository</upstream>.",
     "madeBy": "Gemacht von <b>Abderrahmen Gharsallah (Abdu)</b>.",
-    "thanks": "Mit Hilfe dieser Mitwirkenden auf GitHub:",
+    "thanks": "Mit Hilfe dieser Mitwirkenden des Originalprojekts auf GitHub:",
     "allContributors": "Alle Mitwirkenden",
     "connect": "Sag Hallo, und lass uns vernetzen:",
     "links": {

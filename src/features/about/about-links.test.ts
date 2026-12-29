@@ -23,9 +23,9 @@ describe("about links", () => {
     }
   });
 
-  it("point issues and contributors to the fork repository and upstream to the original", () => {
+  it("point issues to the fork repository and upstream/contributors to the original", () => {
     expect(ISSUES_URL).toContain("ulissesms/esp-labs-web");
-    expect(CONTRIBUTORS_URL).toContain("ulissesms/esp-labs-web");
+    expect(CONTRIBUTORS_URL).toContain("agharsallah/esp-labs-web");
     expect(UPSTREAM_REPO_URL).toContain("agharsallah/esp-labs-web");
   });
 });

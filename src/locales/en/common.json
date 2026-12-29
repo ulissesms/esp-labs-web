@@ -236,7 +236,7 @@
     "disclaimer": "This is an unofficial, independent project, not affiliated with or endorsed by Espressif. Every lab is built and run on a real board, but wiring, pinouts and figures are reviewed, never guaranteed: the labels printed on your board and Espressif's own documents always win.",
     "feedback": "Found a translation issue or a bug in this fork? Open an <issues>issue in this repository</issues>. For issues in the base project, see the <upstream>original repository</upstream>.",
     "madeBy": "Made by <b>Abderrahmen Gharsallah (Abdu)</b>.",
-    "thanks": "With help from these contributors on GitHub:",
+    "thanks": "With help from these contributors to the original project on GitHub:",
     "allContributors": "Everyone who contributed",
     "connect": "Say hello, and let's connect:",
     "links": {

@@ -211,7 +211,7 @@
     "disclaimer": "Ce projet est non officiel et indépendant, ni affilié à Espressif ni approuvé par Espressif. Chaque lab est construit et exécuté sur une vraie carte, mais câblages, brochages et chiffres sont relus, jamais garantis : les marquages de votre carte et les documents d'Espressif font toujours foi.",
     "feedback": "Une erreur de traduction ou un bug dans ce fork ? Ouvrez une <issues>issue dans ce dépôt</issues>. Pour les problèmes du projet de base, consultez le <upstream>dépôt original</upstream>.",
     "madeBy": "Réalisé par <b>Abderrahmen Gharsallah (Abdu)</b>.",
-    "thanks": "Avec l'aide de ces contributeurs sur GitHub :",
+    "thanks": "Avec l’aide de ces contributeurs du projet original sur GitHub :",
     "allContributors": "Tous les contributeurs",
     "connect": "Dites bonjour, et restons en contact :",
     "links": {
