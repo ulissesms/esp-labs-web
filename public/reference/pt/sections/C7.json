@@ -1,0 +1,1405 @@
+{
+  "title": "Encapsulamento",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Para informações sobre fita, carretel e marcação do produto, consulte "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://docs.espressif.com/projects/esp-packaging/en/latest/esp32s3/00-index/index_chip.html",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Informações de encapsulamento do chip ESP32-S3"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": "."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Os pinos do chip são numerados no sentido anti-horário a partir do pino 1 na vista superior."
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Para números e nomes dos pinos, veja também a Figura 2-1 "
+                  },
+                  {
+                    "t": "i",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Layout dos pinos ESP32-S3 (vista superior)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " ("
+                  },
+                  {
+                    "t": "xref",
+                    "id": "C2.1",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "C2.1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": ")."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "O padrão de pads recomendado — "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/chips-dxf/ESP32-S3_Footprint.asc",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "arquivo-fonte (asc)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " está disponível para download."
+                  }
+                ]
+              },
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Você pode importar o arquivo em softwares como PADS e Altium Designer."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Todas as variantes do ESP32-S3 têm o mesmo padrão de pads (Figura 7-1), exceto o ESP32-S3FH4R2 que possui um EPAD maior (Figura 7-2)."
+                  }
+                ]
+              },
+              {
+                "n": 7,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "The "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/chips-dxf/ESP32-S3_Footprint.asc",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "arquivo-fonte (asc)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " pode ser adaptado para o ESP32-S3FH4R2 alterando o tamanho do EPAD (veja as dimensões D2 e E2 na Figura 7-2)."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-fig-7-1.png",
+      "alt": "Figura 7-1. Encapsulamento QFN56 (7×7 mm)",
+      "caption": "Figura 7-1. Encapsulamento QFN56 (7×7 mm)"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 8,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Dimensões da Figura 7-1 (milímetros)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "REF."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Mín."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Nom."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Máx."
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 9,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.800"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.850"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.900"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 10,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 11,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 12,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "D"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "6.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 13,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "E"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "6.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 14,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "D2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "3.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 15,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "E2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "3.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 16,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "e"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 17,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.150"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.200"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.250"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 18,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "L"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.350"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.450"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 19,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tolerâncias de forma e posição"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "REF."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Valor"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "aaa"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 21,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "bbb"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 22,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ccc"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 23,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ddd"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.05"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 24,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "eee"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 25,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "fff"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 26,
+          "c": [
+            {
+              "t": "text",
+              "v": "Notas: 1."
+            }
+          ]
+        },
+        {
+          "n": 27,
+          "c": [
+            {
+              "t": "text",
+              "v": "Todas as dimensões estão em milímetros."
+            }
+          ]
+        },
+        {
+          "n": 28,
+          "c": [
+            {
+              "t": "text",
+              "v": "2."
+            }
+          ]
+        },
+        {
+          "n": 29,
+          "c": [
+            {
+              "t": "text",
+              "v": "Dimensionamento e tolerâncias conforme JEDEC MO-220."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-fig-7-2.png",
+      "alt": "Figura 7-2. Encapsulamento QFN56 (7×7 mm) (apenas para ESP32-S3FH4R2)",
+      "caption": "Figura 7-2. Encapsulamento QFN56 (7×7 mm) (apenas para ESP32-S3FH4R2)"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 30,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Dimensões da Figura 7-2 (milímetros)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Item"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Símbolo"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Mín."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Nom."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Máx."
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 31,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Espessura total"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.85"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.9"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 32,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Folga inferior"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.02"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.05"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 33,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Espessura do encapsulamento"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.65"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 34,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Espessura do leadframe"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 35,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Largura do terminal"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.15"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 36,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Tamanho do corpo X"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "D"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 37,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Tamanho do corpo Y"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "E"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 38,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Passo entre terminais"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "e"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 39,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Tamanho do EP X"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "D2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.6"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.7"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.8"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 40,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Tamanho do EP Y"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "E2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.6"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.7"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.8"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 41,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Comprimento do terminal"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "L"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.5"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 42,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Ponta do terminal à borda do EP"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "K"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 43,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Tolerância de borda do encapsulamento"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "aaa"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 44,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Planicidade do encapsulamento"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ccc"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 45,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Coplanaridade"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "eee"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 46,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Deslocamento do terminal"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "bbb"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 47,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Deslocamento do pad exposto (EP)"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "fff"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 48,
+          "c": [
+            {
+              "t": "text",
+              "v": "Notas: 1."
+            }
+          ]
+        },
+        {
+          "n": 49,
+          "c": [
+            {
+              "t": "text",
+              "v": "Consulte JEDEC MO-220; 2."
+            }
+          ]
+        },
+        {
+          "n": 50,
+          "c": [
+            {
+              "t": "text",
+              "v": "A coplanaridade aplica-se aos terminais, terminais de canto e pad térmico; 3."
+            }
+          ]
+        },
+        {
+          "n": 51,
+          "c": [
+            {
+              "t": "text",
+              "v": "Proibido o uso de substâncias ambientais de Nível 1; 4."
+            }
+          ]
+        },
+        {
+          "n": 52,
+          "c": [
+            {
+              "t": "text",
+              "v": "Acabamento: Cu/EP · Sn8~20s."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

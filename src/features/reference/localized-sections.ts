@@ -2,13 +2,10 @@ import * as z from "zod/mini";
 import { type Locale, SOURCE_LOCALE } from "@/i18n/locales";
 import { type Block, BlockSchema } from "./schema";
 
-// Optional per-section translations for Espressif's reference:
-// src/locales/<locale>/reference-sections/<id>.json -> { title?: string, blocks: Block[] }.
-// Loaded lazily on demand; when absent or invalid, the English section is shown unchanged.
-const TRANSLATED_SECTIONS = import.meta.glob<unknown>(
-  "../../locales/*/reference-sections/*.json",
-  { import: "default" },
-);
+// Optional per-section translations for Espressif's reference, served as static JSON files:
+//   <referenceUrl><locale>/sections/<id>.json -> { title?: string, blocks: Block[] }
+// A tiny manifest (<referenceUrl>localized-index.json) lists which section ids exist per locale
+// so untranslated sections never trigger a 404 request and Vite never bundles thousands of chunks.
 
 export const TranslatedSectionSchema = z.object({
   title: z.optional(z.string()),
@@ -20,16 +17,46 @@ export interface TranslatedSection {
   readonly blocks: readonly Block[];
 }
 
+const LocalizedIndexSchema = z.record(z.string(), z.array(z.string()));
+const indexCache = new Map<string, Promise<ReadonlyMap<string, ReadonlySet<string>>>>();
+
+function loadLocalizedIndex(base: string): Promise<ReadonlyMap<string, ReadonlySet<string>>> {
+  let cached = indexCache.get(base);
+  if (!cached) {
+    const href = new URL(`${base}localized-index.json`, document.baseURI).href;
+    cached = fetch(href)
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((raw: unknown) => {
+        const parsed = LocalizedIndexSchema.safeParse(raw);
+        const map = new Map<string, ReadonlySet<string>>();
+        if (parsed.success) {
+          for (const [locale, ids] of Object.entries(parsed.data)) {
+            map.set(locale, new Set(ids));
+          }
+        }
+        return map;
+      })
+      .catch(() => new Map<string, ReadonlySet<string>>());
+    indexCache.set(base, cached);
+  }
+  return cached;
+}
+
 /** Loads a language's translated body for one reference section, if present and valid. */
 export async function loadTranslatedSection(
   locale: Locale,
   id: string,
+  base = "./reference/",
+  signal?: AbortSignal,
 ): Promise<TranslatedSection | undefined> {
   if (locale === SOURCE_LOCALE) return undefined;
-  const load = TRANSLATED_SECTIONS[`../../locales/${locale}/reference-sections/${id}.json`];
-  if (!load) return undefined;
   try {
-    const parsed = TranslatedSectionSchema.safeParse(await load());
+    const index = await loadLocalizedIndex(base);
+    if (!index.get(locale)?.has(id)) return undefined;
+    const href = new URL(`${base}${encodeURIComponent(locale)}/sections/${encodeURIComponent(id)}.json`, document.baseURI).href;
+    const res = await fetch(href, { signal });
+    if (!res.ok) return undefined;
+    const parsed = TranslatedSectionSchema.safeParse(await res.json());
     return parsed.success ? parsed.data : undefined;
   } catch {
     return undefined;

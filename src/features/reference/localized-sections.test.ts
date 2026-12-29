@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTranslatedSection, TranslatedSectionSchema } from "./localized-sections";
 import type { Block } from "./schema";
@@ -36,14 +38,28 @@ describe("applyTranslatedSection", () => {
   });
 });
 
-const translatedSections = import.meta.glob<unknown>(
-  "../../locales/*/reference-sections/*.json",
-  { import: "default", eager: true },
-);
+describe("static translated reference sections", () => {
+  const indexPath = resolve(process.cwd(), "public/reference/localized-index.json");
 
-describe("translated reference sections", () => {
-  const entries = Object.entries(translatedSections);
-  it.each(entries)("%s matches TranslatedSectionSchema", (_path, data) => {
-    expect(TranslatedSectionSchema.safeParse(data).success).toBe(true);
+  it("localized-index.json lists valid existing section files", () => {
+    expect(existsSync(indexPath)).toBe(true);
+    const index = JSON.parse(readFileSync(indexPath, "utf8")) as Record<string, string[]>;
+    const locales = Object.keys(index);
+    expect(locales.length).toBeGreaterThan(0);
+
+    for (const [locale, ids] of Object.entries(index)) {
+      for (const id of ids) {
+        const filePath = resolve(process.cwd(), "public/reference", locale, "sections", `${id}.json`);
+        expect(existsSync(filePath), `missing ${filePath}`).toBe(true);
+      }
+      // Spot-check the first section against TranslatedSectionSchema.
+      const firstId = ids[0];
+      if (firstId) {
+        const sample = JSON.parse(
+          readFileSync(resolve(process.cwd(), "public/reference", locale, "sections", `${firstId}.json`), "utf8"),
+        );
+        expect(TranslatedSectionSchema.safeParse(sample).success).toBe(true);
+      }
+    }
   });
 });

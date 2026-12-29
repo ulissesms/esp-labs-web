@@ -1,0 +1,305 @@
+{
+  "title": "Resumen consolidado de pines",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "La Tabla 7-1 de la hoja de datos "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Resumen consolidado de pines"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (página 79) es una única tabla ancha que combina, para los 57 pines, las columnas de "
+            },
+            {
+              "t": "xref",
+              "id": "C2.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabla 2-1 Resumen de pines"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (tipo de pin, pin de alimentación, En reinicio / Tras reinicio), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabla 2-6 Funciones RTC"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (RTC IO MUX F0/F3), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabla 2-8 Funciones analógicas"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (F0/F1) y "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tabla 2-4 Funciones IO MUX"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (F0-F4 con tipos)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sus valores repiten esas tablas y no se duplican aquí; usa las tablas C2."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Su resaltado (rojo: pines flash/"
+            },
+            {
+              "t": "block",
+              "v": "PSRAM",
+              "id": "flash-psram"
+            },
+            {
+              "t": "text",
+              "v": " en el encapsulado; amarillo: pines con funciones importantes) sigue a "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", y su nota al pie dice: «Para detalles, ver "
+            },
+            {
+              "t": "xref",
+              "id": "C2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Sección 2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " Pines."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Respecto a las celdas resaltadas, ver "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Sección 2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " Restricciones de GPIO y RTC_GPIO.»"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Diferencias respecto a C2 tal como figuran en la hoja de datos (se mantienen ambos valores):"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Pin"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Elemento"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tabla 2-4 (C2.3.1)"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tabla 7-1 (este capítulo)"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "36 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_N"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "37 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_P"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

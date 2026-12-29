@@ -1,0 +1,1 @@
+{"title":"Fonctionnement au niveau transaction et transfert","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"When operating in either Host or Device mode, communication can operate either at the transaction level or the transfer level."}]}]}]}

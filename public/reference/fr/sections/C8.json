@@ -1,0 +1,305 @@
+{
+  "title": "Vue consolidée des broches",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Le Tableau 7-1 de la fiche technique "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Vue consolidée des broches"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (page 79) est un grand tableau unique regroupant, pour les 57 broches, les colonnes des "
+            },
+            {
+              "t": "xref",
+              "id": "C2.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tableau 2-1 Vue d’ensemble"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (type, alimentation, Au reset / Après reset), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tableau 2-6 Fonctions RTC"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (RTC IO MUX F0/F3), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tableau 2-8 Fonctions analogiques"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (F0/F1) et "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tableau 2-4 Fonctions IO MUX"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (F0-F4 avec types)."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Ses valeurs répètent ces tableaux et ne sont pas dupliquées ici ; utilisez les tableaux C2."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Sa mise en évidence (rouge : broches flash/"
+            },
+            {
+              "t": "block",
+              "v": "PSRAM",
+              "id": "flash-psram"
+            },
+            {
+              "t": "text",
+              "v": " intégrées ; jaune : broches à fonctions importantes) suit "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", et sa note indique : « Pour les détails, voir "
+            },
+            {
+              "t": "xref",
+              "id": "C2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Section 2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " Broches."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Pour les cellules surlignées, voir "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Section 2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " Restrictions des GPIO et RTC_GPIO. »"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Différences par rapport à C2 telles qu’imprimées (les deux valeurs sont conservées) :"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Broche"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Élément"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tableau 2-4 (C2.3.1)"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tableau 7-1 (ce chapitre)"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "36 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_N"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "37 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_P"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

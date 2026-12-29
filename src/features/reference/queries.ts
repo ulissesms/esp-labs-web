@@ -38,10 +38,11 @@ export const referenceSectionQuery = (id: string, locale: Locale) =>
   queryOptions({
     queryKey: ["reference", "section", id, locale] as const,
     queryFn: async ({ signal }) => {
+      const base = env.referenceUrl ?? "./reference/";
       const [section, titles, translated] = await Promise.all([
-        fetchJson(url(env.referenceUrl ?? "./reference/", `sections/${encodeURIComponent(id)}.json`), SectionSchema, signal),
+        fetchJson(url(base, `sections/${encodeURIComponent(id)}.json`), SectionSchema, signal),
         loadTitles(locale),
-        loadTranslatedSection(locale, id),
+        loadTranslatedSection(locale, id, base, signal),
       ]);
       return applyTranslatedSection(withTitle(section, titles), translated);
     },

@@ -1,0 +1,1405 @@
+{
+  "title": "Paketleme",
+  "blocks": [
+    {
+      "t": "list",
+      "ordered": false,
+      "items": [
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Bant, makara ve ürün işaretleme bilgileri için bkz. "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://docs.espressif.com/projects/esp-packaging/en/latest/esp32s3/00-index/index_chip.html",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "ESP32-S3 çip paketleme bilgileri"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": "."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Çipin pinleri üstten görünümde Pin 1'den başlayarak saat yönünün tersine numaralandırılır."
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Pin numaraları ve adları için Şekil 2-1'e de bakın: "
+                  },
+                  {
+                    "t": "i",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "ESP32-S3 pin yerleşimi (üstten görünüm)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " ("
+                  },
+                  {
+                    "t": "xref",
+                    "id": "C2.1",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "C2.1"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": ")."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 4,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Önerilen ped deseni "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/chips-dxf/ESP32-S3_Footprint.asc",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "kaynak dosyası (asc)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " indirilebilir durumdadır."
+                  }
+                ]
+              },
+              {
+                "n": 5,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Dosyayı PADS ve Altium Designer gibi yazılımlarla içe aktarabilirsiniz."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "t": "p",
+            "s": [
+              {
+                "n": 6,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "ESP32-S3FH4R2'nin daha büyük EPAD'e sahip olması (Şekil 7-2) dışında tüm varyantların ped deseni aynıdır (Şekil 7-1)."
+                  }
+                ]
+              },
+              {
+                "n": 7,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "The "
+                  },
+                  {
+                    "t": "link",
+                    "href": "https://www.espressif.com/sites/default/files/chips-dxf/ESP32-S3_Footprint.asc",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "kaynak dosyası (asc)"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " EPAD boyutu değiştirilerek (Şekil 7-2'deki D2 ve E2 boyutları) ESP32-S3FH4R2 için uyarlanabilir."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-fig-7-1.png",
+      "alt": "Şekil 7-1. QFN56 (7×7 mm) paketi",
+      "caption": "Şekil 7-1. QFN56 (7×7 mm) paketi"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 8,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Şekil 7-1 boyutları (milimetre)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "REF."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Min."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Nom."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Maks."
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 9,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.800"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.850"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.900"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 10,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 11,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "A3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 Ref."
+              }
+            ]
+          ]
+        },
+        {
+          "n": 12,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "D"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "6.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 13,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "E"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "6.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 14,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "D2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "3.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 15,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "E2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "3.950"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.000"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "4.050"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 16,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "e"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 17,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.150"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.200"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.250"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 18,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "L"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.350"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.400"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.450"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 19,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Şekil ve konum toleransları"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "REF."
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Değer"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 20,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "aaa"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 21,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "bbb"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 22,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ccc"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 23,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "ddd"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.05"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 24,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "eee"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 25,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "fff"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.10"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 26,
+          "c": [
+            {
+              "t": "text",
+              "v": "Notlar: 1."
+            }
+          ]
+        },
+        {
+          "n": 27,
+          "c": [
+            {
+              "t": "text",
+              "v": "Tüm boyutlar milimetre cinsindendir."
+            }
+          ]
+        },
+        {
+          "n": 28,
+          "c": [
+            {
+              "t": "text",
+              "v": "2."
+            }
+          ]
+        },
+        {
+          "n": 29,
+          "c": [
+            {
+              "t": "text",
+              "v": "Boyutlandırma ve toleranslar JEDEC MO-220'ye göredir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "fig",
+      "src": "images/ds-fig-7-2.png",
+      "alt": "Şekil 7-2. QFN56 (7×7 mm) paketi (yalnızca ESP32-S3FH4R2)",
+      "caption": "Şekil 7-2. QFN56 (7×7 mm) paketi (yalnızca ESP32-S3FH4R2)"
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 30,
+          "c": [
+            {
+              "t": "b",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Şekil 7-2 boyutları (milimetre)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Öğe"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Sembol"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Min"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Nom"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Maks"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 31,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Toplam kalınlık"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.8"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.85"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.9"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 32,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Alt açıklık"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.02"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.05"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 33,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Kalıp kalınlığı"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.65"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "---"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 34,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "L/F kalınlığı"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "A3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.203 REF"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 35,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bacak genişliği"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.15"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 36,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Gövde boyutu X"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "D"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 37,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Gövde boyutu Y"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "E"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "7 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 38,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bacak aralığı"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "e"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4 BSC"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 39,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "EP boyutu X"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "D2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.6"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.7"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.8"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 40,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "EP boyutu Y"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "E2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.6"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.7"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "5.8"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 41,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bacak uzunluğu"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "L"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.4"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.5"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 42,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bacak ucundan EP kenarına"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "K"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.25 REF"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 43,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Paket kenar toleransı"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "aaa"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 44,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Kalıp düzlüğü"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "ccc"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 45,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Eşdüzlemlilik"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "eee"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.08"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 46,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Bacak ofseti"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "bbb"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.07"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 47,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Açık ped ofseti"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "fff"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "0.1"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 48,
+          "c": [
+            {
+              "t": "text",
+              "v": "Notlar: 1."
+            }
+          ]
+        },
+        {
+          "n": 49,
+          "c": [
+            {
+              "t": "text",
+              "v": "JEDEC MO-220'ye bakın; 2."
+            }
+          ]
+        },
+        {
+          "n": 50,
+          "c": [
+            {
+              "t": "text",
+              "v": "Eşdüzlemlilik bacaklar, köşe bacaklar ve ped için geçerlidir; 3."
+            }
+          ]
+        },
+        {
+          "n": 51,
+          "c": [
+            {
+              "t": "text",
+              "v": "Seviye 1 çevreye duyarlı maddelerin kullanımı yasaktır; 4."
+            }
+          ]
+        },
+        {
+          "n": 52,
+          "c": [
+            {
+              "t": "text",
+              "v": "Kaplama: Cu/EP · Sn8~20s."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

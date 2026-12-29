@@ -1,0 +1,1 @@
+{"title":"機能説明","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"Note that operations may differ between the "},{"t":"block","v":"I2C","id":"i2c"},{"t":"text","v":" controller in ESP32-S3 and other masters or slaves on the bus."}]},{"n":2,"c":[{"t":"text","v":"Please refer to datasheets of individual I2C devices for specific information."}]}]}]}

@@ -1,0 +1,305 @@
+{
+  "title": "Birleştirilmiş pin genel bakışı",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Veri sayfasındaki Tablo 7-1 "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Birleştirilmiş pin genel bakışı"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (sayfa 79), 57 pinin tamamı için "
+            },
+            {
+              "t": "xref",
+              "id": "C2.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tablo 2-1 Pin genel bakışı"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (pin tipi, güç sağlayan pin, Sıfırlamada / Sıfırlama sonrası), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tablo 2-6 RTC işlevleri"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (RTC IO MUX F0/F3), "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.3",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tablo 2-8 Analog işlevler"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (F0/F1) ve "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.1",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Tablo 2-4 IO MUX işlevleri"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " (tiplerle F0-F4) sütunlarını birleştiren tek bir geniş tablodur."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Değerleri bu tabloları tekrarlar ve burada çoğaltılmaz; C2 tablolarını kullanın."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Vurgulaması (kırmızı: paket içi flash/"
+            },
+            {
+              "t": "block",
+              "v": "PSRAM",
+              "id": "flash-psram"
+            },
+            {
+              "t": "text",
+              "v": " pinleri; sarı: önemli işlevli pinler) "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "C2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " bölümünü izler ve dipnot şöyledir: «Ayrıntılar için bkz. "
+            },
+            {
+              "t": "xref",
+              "id": "C2",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Bölüm 2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " Pinler."
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "c": [
+            {
+              "t": "text",
+              "v": "Vurgulu hücreler için bkz. "
+            },
+            {
+              "t": "xref",
+              "id": "C2.3.4",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "Bölüm 2.3.4"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": " GPIO ve RTC_GPIO kısıtlamaları.»"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 5,
+          "c": [
+            {
+              "t": "text",
+              "v": "Veri sayfasında basıldığı şekliyle C2'den farklar (her iki değer korunmuştur):"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Pin"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Öğe"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tablo 2-4 (C2.3.1)"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Tablo 7-1 (bu bölüm)"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 6,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "36 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_N"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO48",
+                "n": 48
+              }
+            ]
+          ]
+        },
+        {
+          "n": 7,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "37 ("
+              },
+              {
+                "t": "field",
+                "v": "SPICLK_P"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IO MUX F0 / F2"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_P_DIFF / SUBSPICLK_P_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "SPICLK_N_DIFF / SUBSPICLK_N_DIFF; F1 = "
+              },
+              {
+                "t": "pin",
+                "v": "GPIO47",
+                "n": 47
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
