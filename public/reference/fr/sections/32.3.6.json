@@ -1,1 +1,1 @@
-{"title":"Fonctionnement au niveau transaction et transfert","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"When operating in either Host or Device mode, communication can operate either at the transaction level or the transfer level."}]}]}],"partial":true}
+{"title":"Fonctionnement au niveau transaction et transfert","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"En mode Hôte ou Périphérique, la communication peut fonctionner soit au niveau de la transaction, soit au niveau du transfert."}]}]}]}

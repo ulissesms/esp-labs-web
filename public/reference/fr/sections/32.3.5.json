@@ -1,1 +1,1 @@
-{"title":"Modes DMA et mode esclave","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"USB On-The-Go supports three ways to access memory: Scatter/Gather DMA mode, Buffer DMA mode, and Slave mode."}]}]}],"partial":true}
+{"title":"Modes DMA et mode esclave","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"Le USB On-The-Go prend en charge trois façons d'accéder à la mémoire : le mode Scatter/Gather DMA, le mode Buffer DMA et le mode Slave."}]}]}]}

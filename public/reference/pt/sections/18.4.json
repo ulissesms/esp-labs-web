@@ -1,1 +1,1 @@
-{"title":"Descrição da Função","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"block","v":"SHA","id":"crypto"},{"t":"text","v":" accelerator can generate the message digest via two steps: Preprocessing and Hash operation."}]}]}],"partial":true}
+{"title":"Descrição da Função","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"block","v":"SHA","id":"crypto"},{"t":"text","v":" O acelerador pode gerar o resumo da mensagem por meio de duas etapas: pré-processamento e operação Hash."}]}]}]}

@@ -1,1 +1,1 @@
-{"title":"Pré-processamento","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"Preprocessing consists of three steps: padding the message, parsing the message into message blocks and setting the initial hash value."}]}]}],"partial":true}
+{"title":"Pré-processamento","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"O pré-processamento consiste em três etapas: preencher a mensagem, analisar a mensagem em blocos de mensagem e definir o valor de hash inicial."}]}]}]}

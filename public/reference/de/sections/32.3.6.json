@@ -1,1 +1,1 @@
-{"title":"Betrieb auf Transaktions- und Transferebene","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"When operating in either Host or Device mode, communication can operate either at the transaction level or the transfer level."}]}]}],"partial":true}
+{"title":"Betrieb auf Transaktions- und Transferebene","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"Beim Betrieb im Host- oder Gerätemodus kann die Kommunikation entweder auf Transaktionsebene oder auf Übertragungsebene erfolgen."}]}]}]}

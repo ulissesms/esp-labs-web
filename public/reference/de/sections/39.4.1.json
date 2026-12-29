@@ -1,1 +1,1 @@
-{"title":"Überblick","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"ESP32-S3 provides a "},{"t":"block","v":"temperature sensor","id":"temp-sensor"},{"t":"text","v":" to monitor temperature changes inside the chip in real time."}]}]}],"partial":true}
+{"title":"Überblick","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"ESP32-S3 bietet eine "},{"t":"block","v":"temperature sensor","id":"temp-sensor"},{"t":"text","v":" um Temperaturänderungen im Inneren des Chips in Echtzeit zu überwachen."}]}]}]}

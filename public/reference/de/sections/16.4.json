@@ -1,1 +1,1 @@
-{"title":"World-Umschaltung der CPU","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"CPU can switch from Secure World to Non-secure World, and from Non-secure World to Secure World."}]}]}],"partial":true}
+{"title":"World-Umschaltung der CPU","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"CPU kann von der sicheren Welt zur nicht sicheren Welt und von der nicht sicheren Welt zur sicheren Welt wechseln."}]}]}]}
