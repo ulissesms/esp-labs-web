@@ -1,11 +1,1 @@
-{
-  "title": "腳位配置",
-  "blocks": [
-    {
-      "t": "fig",
-      "src": "images/ds-fig-2-1.png",
-      "alt": "Figure 2-1. ESP32-S3 Pin Layout (Top View)",
-      "caption": "Figure 2-1. ESP32-S3 Pin Layout (Top View)"
-    }
-  ]
-}
+{"title":"腳位配置","blocks":[{"t":"fig","src":"images/ds-fig-2-1.png","alt":"Figure 2-1. ESP32-S3 Pin Layout (Top View)","caption":"Figure 2-1. ESP32-S3 Pin Layout (Top View)"}],"partial":true}

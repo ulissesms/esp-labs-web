@@ -1,1 +1,1 @@
-{"title":"CPU 的世界切換","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"CPU can switch from Secure World to Non-secure World, and from Non-secure World to Secure World."}]}]}]}
+{"title":"CPU 的世界切換","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"CPU can switch from Secure World to Non-secure World, and from Non-secure World to Secure World."}]}]}],"partial":true}

@@ -1,1 +1,1 @@
-{"title":"Operación a nivel de transacción y de transferencia","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"When operating in either Host or Device mode, communication can operate either at the transaction level or the transfer level."}]}]}]}
+{"title":"Operación a nivel de transacción y de transferencia","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"When operating in either Host or Device mode, communication can operate either at the transaction level or the transfer level."}]}]}],"partial":true}

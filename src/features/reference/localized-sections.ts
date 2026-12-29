@@ -9,11 +9,13 @@ import { type Block, BlockSchema } from "./schema";
 
 export const TranslatedSectionSchema = z.object({
   title: z.optional(z.string()),
+  partial: z.optional(z.boolean()),
   blocks: z.array(BlockSchema),
 });
 
 export interface TranslatedSection {
   readonly title?: string;
+  readonly partial?: boolean;
   readonly blocks: readonly Block[];
 }
 
@@ -73,6 +75,6 @@ export function applyTranslatedSection<T extends { readonly title: string; reado
     ...section,
     title: translated.title ?? section.title,
     blocks: translated.blocks,
-    isTranslated: true,
+    isTranslated: !translated.partial,
   };
 }

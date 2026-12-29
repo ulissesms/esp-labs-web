@@ -36,6 +36,15 @@ describe("applyTranslatedSection", () => {
       isTranslated: true,
     });
   });
+
+  it("marks isTranslated=false when the translation is flagged partial", () => {
+    expect(applyTranslatedSection(section, { title: "Começando", partial: true, blocks: ptBlocks })).toEqual({
+      ...section,
+      title: "Começando",
+      blocks: ptBlocks,
+      isTranslated: false,
+    });
+  });
 });
 
 describe("static translated reference sections", () => {

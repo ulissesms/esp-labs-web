@@ -1,1 +1,1 @@
-{"title":"حالت‌های DMA و حالت Slave","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"USB On-The-Go supports three ways to access memory: Scatter/Gather DMA mode, Buffer DMA mode, and Slave mode."}]}]}]}
+{"title":"حالت‌های DMA و حالت Slave","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"text","v":"USB On-The-Go supports three ways to access memory: Scatter/Gather DMA mode, Buffer DMA mode, and Slave mode."}]}]}],"partial":true}

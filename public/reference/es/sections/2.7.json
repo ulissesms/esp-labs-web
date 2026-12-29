@@ -1,1 +1,1 @@
-{"title":"Controlador I2C de RTC","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"block","v":"ULP","id":"ulp"},{"t":"text","v":" coprocessor reads from or writes to external "},{"t":"block","v":"I2C","id":"i2c"},{"t":"text","v":" slave devices via RTC I2C controller."}]}]}]}
+{"title":"Controlador I2C de RTC","blocks":[{"t":"p","s":[{"n":1,"c":[{"t":"block","v":"ULP","id":"ulp"},{"t":"text","v":" coprocessor reads from or writes to external "},{"t":"block","v":"I2C","id":"i2c"},{"t":"text","v":" slave devices via RTC I2C controller."}]}]}],"partial":true}
