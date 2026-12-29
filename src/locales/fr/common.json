@@ -207,7 +207,7 @@
     "close": "Fermer",
     "tagline": "Ce que c'est, et ce que ce n'est pas.",
     "intro": "Un guide libre et gratuit de l'<b>ESP32-S3</b> : des labs pratiques à câbler et flasher sur une vraie DevKitC-1, des simulateurs à essayer sans carte, une carte en 3D et son brochage, un lecteur qui explique le firmware ligne par ligne, et la fiche technique de la puce rendue lisible.",
-    "fork": "Cette version est un fork du projet original, avec des mises à jour et des améliorations apportées par <github>ulissesms</github>, mise à disposition gratuitement dans l'environnement <b>dukystudio</b> pour encourager l'amélioration de l'éducation des jeunes et des adultes.",
+    "fork": "Cette version est un fork du projet original, avec des mises à jour et des améliorations apportées par <github>ulissesms</github>, mise à disposition gratuitement dans l'environnement <b>Duky Studio</b> pour encourager l'amélioration de l'éducation des jeunes et des adultes.",
     "disclaimer": "Ce projet est non officiel et indépendant, ni affilié à Espressif ni approuvé par Espressif. Chaque lab est construit et exécuté sur une vraie carte, mais câblages, brochages et chiffres sont relus, jamais garantis : les marquages de votre carte et les documents d'Espressif font toujours foi.",
     "feedback": "Une erreur repérée, ou envie d'un nouveau lab ? <issues>Un ticket sur GitHub</issues> est le moyen le plus rapide de la faire corriger.",
     "madeBy": "Réalisé par <b>Abderrahmen Gharsallah (Abdu)</b>.",

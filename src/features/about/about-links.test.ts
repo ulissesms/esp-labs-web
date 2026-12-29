@@ -1,16 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { AUTHOR_LINKS, COFFEE_URL, FORK_GITHUB_URL, ISSUES_URL, isOutside } from "./about-links";
+import {
+  AUTHOR_LINKS,
+  CONTRIBUTORS_URL,
+  COFFEE_URL,
+  FORK_GITHUB_URL,
+  ISSUES_URL,
+  isOutside,
+} from "./about-links";
 
 describe("about links", () => {
   it("are all https", () => {
     for (const href of [
       ...AUTHOR_LINKS.map((l) => l.href),
       FORK_GITHUB_URL,
+      CONTRIBUTORS_URL,
       COFFEE_URL,
       ISSUES_URL,
     ]) {
       expect(new URL(href).protocol).toBe("https:");
     }
+  });
+
+  it("point issues and contributors to the fork repository", () => {
+    expect(ISSUES_URL).toContain("ulissesms/esp-labs-web");
+    expect(CONTRIBUTORS_URL).toContain("ulissesms/esp-labs-web");
   });
 });
 

@@ -21,5 +21,5 @@ export function isOutside(
   return x < box.left || x > box.right || y < box.top || y > box.bottom;
 }
 
-/** Everyone who has contributed to the guide, on GitHub. */
-export const CONTRIBUTORS_URL = "https://github.com/agharsallah/esp-labs-web/graphs/contributors";
+/** Everyone who has contributed to this fork and the original guide, on GitHub. */
+export const CONTRIBUTORS_URL = "https://github.com/ulissesms/esp-labs-web/graphs/contributors";

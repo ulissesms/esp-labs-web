@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => ({
       ),
     }),
     // The about dialog thanks the repo's contributors, fetched from GitHub when the build starts.
-    contributorsPlugin({ repo: "agharsallah/esp-labs-web" }),
+    contributorsPlugin({ repo: "ulissesms/esp-labs-web" }),
     // Title, description, link previews, hreflang, structured data, robots.txt and sitemap.xml.
     seoPlugin({ site: siteFor(mode) }),
     // Offline: a service worker precaches the app (every route, lesson, widget and language), the
