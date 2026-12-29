@@ -1,0 +1,19 @@
+{
+  "title": "Radio",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "This subsection describes the fundamental radio technology embedded in the chip that facilitates wireless communication and data exchange."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
