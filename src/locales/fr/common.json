@@ -207,9 +207,9 @@
     "close": "Fermer",
     "tagline": "Ce que c'est, et ce que ce n'est pas.",
     "intro": "Un guide libre et gratuit de l'<b>ESP32-S3</b> : des labs pratiques à câbler et flasher sur une vraie DevKitC-1, des simulateurs à essayer sans carte, une carte en 3D et son brochage, un lecteur qui explique le firmware ligne par ligne, et la fiche technique de la puce rendue lisible.",
-    "fork": "Cette version est un fork du projet original, avec des mises à jour et des améliorations apportées par <github>ulissesms</github>, mise à disposition gratuitement dans l'environnement <b>Duky Studio</b> pour encourager l'amélioration de l'éducation des jeunes et des adultes.",
+    "fork": "Ce projet est un fork inspiré du travail original, avec des adaptations, des traductions et ses propres divergences maintenues par <github>ulissesms</github> pour le contexte de <b>Duky Studio</b> (qui associe impression 3D et automatisation). Il conserve les crédits d’origine et suit les termes de la licence MIT du dépôt.",
     "disclaimer": "Ce projet est non officiel et indépendant, ni affilié à Espressif ni approuvé par Espressif. Chaque lab est construit et exécuté sur une vraie carte, mais câblages, brochages et chiffres sont relus, jamais garantis : les marquages de votre carte et les documents d'Espressif font toujours foi.",
-    "feedback": "Une erreur repérée, ou envie d'un nouveau lab ? <issues>Un ticket sur GitHub</issues> est le moyen le plus rapide de la faire corriger.",
+    "feedback": "Une erreur de traduction ou un bug dans ce fork ? Ouvrez une <issues>issue dans ce dépôt</issues>. Pour les problèmes du projet de base, consultez le <upstream>dépôt original</upstream>.",
     "madeBy": "Réalisé par <b>Abderrahmen Gharsallah (Abdu)</b>.",
     "thanks": "Avec l'aide de ces contributeurs sur GitHub :",
     "allContributors": "Tous les contributeurs",
@@ -221,6 +221,8 @@
       "x": "X",
       "coffee": "Offrez-moi un café"
     },
-    "newTab": "(s'ouvre dans un nouvel onglet)"
+    "newTab": "(s'ouvre dans un nouvel onglet)",
+    "originalAuthor": "Auteur original",
+    "forkMaintainer": "Fork / traduction"
   }
 }

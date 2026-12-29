@@ -6,6 +6,7 @@ import {
   FORK_GITHUB_URL,
   ISSUES_URL,
   isOutside,
+  UPSTREAM_REPO_URL,
 } from "./about-links";
 
 describe("about links", () => {
@@ -13,6 +14,7 @@ describe("about links", () => {
     for (const href of [
       ...AUTHOR_LINKS.map((l) => l.href),
       FORK_GITHUB_URL,
+      UPSTREAM_REPO_URL,
       CONTRIBUTORS_URL,
       COFFEE_URL,
       ISSUES_URL,
@@ -21,9 +23,10 @@ describe("about links", () => {
     }
   });
 
-  it("point issues and contributors to the fork repository", () => {
+  it("point issues and contributors to the fork repository and upstream to the original", () => {
     expect(ISSUES_URL).toContain("ulissesms/esp-labs-web");
     expect(CONTRIBUTORS_URL).toContain("ulissesms/esp-labs-web");
+    expect(UPSTREAM_REPO_URL).toContain("agharsallah/esp-labs-web");
   });
 });
 

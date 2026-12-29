@@ -4,7 +4,13 @@ import { GithubMark } from "@/ui/GithubMark";
 import { Icon } from "@/ui/Icon";
 import { RichText } from "@/ui/RichText";
 import { XMark } from "@/ui/XMark";
-import { AUTHOR_LINKS, FORK_GITHUB_URL, ISSUES_URL, isOutside } from "./about-links";
+import {
+  AUTHOR_LINKS,
+  FORK_GITHUB_URL,
+  ISSUES_URL,
+  isOutside,
+  UPSTREAM_REPO_URL,
+} from "./about-links";
 // import { COFFEE_URL } from "./about-links"; // Kept commented for future use.
 import styles from "./AboutDialog.module.css";
 import { Contributors } from "./Contributors";
@@ -89,6 +95,7 @@ export function AboutDialog() {
               i18nKey="about.feedback"
               components={{
                 issues: <IssuesLink />,
+                upstream: <UpstreamLink />,
               }}
             />
           </p>
@@ -98,34 +105,43 @@ export function AboutDialog() {
           <RichText text={t("about.madeBy")} />
         </p>
         <Contributors />
-        <p className={styles.made}>{t("about.connect")}</p>
-        <div className={styles.links}>
-          {AUTHOR_LINKS.map((l) => (
-            <a
-              key={l.id}
-              className={styles.link}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              {l.id === "github" ? <GithubMark size={16} /> : null}
-              {l.id === "x" ? <XMark size={14} /> : null}
-              {t(`about.links.${l.id}`)}
-              <Icon name="external" size={14} />
-              <span className="visually-hidden">{t("about.newTab")}</span>
-            </a>
-          ))}
-          <a
-            className={styles.link}
-            href={FORK_GITHUB_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            <GithubMark size={16} />
-            {t("about.links.forkGithub")}
-            <Icon name="external" size={14} />
-            <span className="visually-hidden">{t("about.newTab")}</span>
-          </a>
+        <div className={styles.linkGroups}>
+          <div className={styles.linkGroup}>
+            <span className={styles.groupLabel}>{t("about.originalAuthor")}</span>
+            <div className={styles.links}>
+              {AUTHOR_LINKS.map((l) => (
+                <a
+                  key={l.id}
+                  className={styles.link}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {l.id === "github" ? <GithubMark size={16} /> : null}
+                  {l.id === "x" ? <XMark size={14} /> : null}
+                  {t(`about.links.${l.id}`)}
+                  <Icon name="external" size={14} />
+                  <span className="visually-hidden">{t("about.newTab")}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className={styles.linkGroup}>
+            <span className={styles.groupLabel}>{t("about.forkMaintainer")}</span>
+            <div className={styles.links}>
+              <a
+                className={styles.link}
+                href={FORK_GITHUB_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <GithubMark size={16} />
+                {t("about.links.forkGithub")}
+                <Icon name="external" size={14} />
+                <span className="visually-hidden">{t("about.newTab")}</span>
+              </a>
+            </div>
+          </div>
           {/* Coffee button kept commented for future use.
           <a className={styles.coffee} href={COFFEE_URL} target="_blank" rel="noreferrer noopener">
             <Icon name="coffee" size={18} stroke={2} />
@@ -139,10 +155,19 @@ export function AboutDialog() {
   );
 }
 
-/** The feedback sentence's link; <Trans> fills in its words. */
+/** The feedback sentence's link to this fork's issues; <Trans> fills in its words. */
 function IssuesLink({ children }: { children?: ReactNode }) {
   return (
     <a href={ISSUES_URL} target="_blank" rel="noreferrer noopener">
+      {children}
+    </a>
+  );
+}
+
+/** The feedback sentence's link to the upstream repository; <Trans> fills in its words. */
+function UpstreamLink({ children }: { children?: ReactNode }) {
+  return (
+    <a href={UPSTREAM_REPO_URL} target="_blank" rel="noreferrer noopener">
       {children}
     </a>
   );

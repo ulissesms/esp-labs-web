@@ -232,9 +232,9 @@
     "close": "Kapat",
     "tagline": "Bu ne, ve ne değil.",
     "intro": "<b>ESP32-S3</b> için ücretsiz ve açık bir rehber: gerçek bir DevKitC-1 üzerinde kablolayıp yüklediğin uygulamalı laboratuvarlar, kartsız denenebilen simülatörler, 3D kart ve pin şeması, firmware'i satır satır açıklayan bir okuyucu ve okunur hâle getirilmiş çip veri sayfası.",
-    "fork": "Bu sürüm, <github>ulissesms</github> tarafından yapılan güncellemeler ve iyileştirmelerle orijinal projenin bir çatalıdır (fork) ve gençlerin ile yetişkinlerin eğitiminin gelişimini teşvik etmek amacıyla <b>Duky Studio</b> ortamında ücretsiz olarak sunulmaktadır.",
+    "fork": "Bu proje, orijinal çalışmadan esinlenen bir fork olup <b>Duky Studio</b> bağlamı (3B baskı ve otomasyonu birleştiren) için <github>ulissesms</github> tarafından sürdürülen uyarlamalar, çeviriler ve özgün farklılıklar içerir. Orijinal emeği korur ve deponun MIT lisansı şartlarına uyar.",
     "disclaimer": "Bu, Espressif ile bağlantılı olmayan ve onun tarafından onaylanmayan, resmî olmayan bağımsız bir projedir. Her laboratuvar gerçek bir kartta kurulup çalıştırılır, ancak kablolama, pin şemaları ve değerler gözden geçirilir, asla garanti edilmez: kartının üzerindeki yazılar ve Espressif'in kendi belgeleri her zaman önceliklidir.",
-    "feedback": "Bir hata mı fark ettin, yoksa yeni bir laboratuvar mı istiyorsun? <issues>GitHub'da bir issue</issues> düzeltilmesinin en hızlı yolu.",
+    "feedback": "Bu çatalda bir çeviri hatası veya sorun mu buldunuz? <issues>Bu depoda bir issue açın</issues>. Temel projeyle ilgili sorunlar için <upstream>orijinal depoya</upstream> bakın.",
     "madeBy": "<b>Abderrahmen Gharsallah (Abdu)</b> tarafından yapıldı.",
     "thanks": "GitHub'daki bu katkıcıların yardımıyla:",
     "allContributors": "Tüm katkıda bulunanlar",
@@ -246,6 +246,8 @@
       "x": "X",
       "coffee": "Bana bir kahve ısmarla"
     },
-    "newTab": "(yeni sekmede açılır)"
+    "newTab": "(yeni sekmede açılır)",
+    "originalAuthor": "Orijinal yazar",
+    "forkMaintainer": "Fork / çeviri"
   }
 }

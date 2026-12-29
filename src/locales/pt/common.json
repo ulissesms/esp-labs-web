@@ -233,9 +233,9 @@
     "close": "Fechar",
     "tagline": "O que isto é, e o que não é.",
     "intro": "Um guia gratuito e aberto para o <b>ESP32-S3</b>: laboratórios práticos que você monta e grava em uma DevKitC-1 de verdade, simuladores para testar sem placa, uma placa 3D com pinagem, um leitor que explica o firmware linha por linha e a folha de dados do chip de forma legível.",
-    "fork": "Esta versão é um fork do projeto original, com atualizações e melhorias feitas por <github>ulissesms</github>, e é liberada gratuitamente para uso no ambiente <b>Duky Studio</b> como incentivo à melhoria educativa de jovens e adultos.",
+    "fork": "Este projeto é um fork inspirado no trabalho original, com adaptações, traduções e divergências próprias mantidas por <github>ulissesms</github> para o contexto do <b>Duky Studio</b> (que integra impressão 3D e automação). Mantém os créditos originais e segue os termos da licença MIT do repositório.",
     "disclaimer": "Este é um projeto independente e não oficial, sem vínculo nem endosso da Espressif. Todo laboratório é montado e executado em uma placa real, mas ligações, pinagens e figuras são revisadas, nunca garantidas: os rótulos impressos na sua placa e os documentos da própria Espressif sempre valem mais.",
-    "feedback": "Encontrou um erro ou quer um novo laboratório? <issues>Uma issue no GitHub</issues> é o jeito mais rápido de resolver.",
+    "feedback": "Encontrou erro de tradução ou no fork? Abra uma <issues>issue neste repositório</issues>. Para problemas do projeto base, consulte o <upstream>repositório original</upstream>.",
     "madeBy": "Feito por <b>Abderrahmen Gharsallah (Abdu)</b>.",
     "thanks": "Com ajuda destes colaboradores no GitHub:",
     "allContributors": "Todo mundo que contribuiu",
@@ -247,6 +247,8 @@
       "x": "X",
       "coffee": "Pague-me um café"
     },
-    "newTab": "(abre em uma nova aba)"
+    "newTab": "(abre em uma nova aba)",
+    "originalAuthor": "Autor original",
+    "forkMaintainer": "Fork / tradução"
   }
 }

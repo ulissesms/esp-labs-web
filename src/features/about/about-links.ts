@@ -5,13 +5,16 @@ export const AUTHOR_LINKS = [
   { id: "x", href: "https://x.com/abderrahmen_g" },
 ] as const;
 
+/** Where the original project lives on GitHub. */
+export const UPSTREAM_REPO_URL = "https://github.com/agharsallah/esp-labs-web";
+
 /** Where the fork maintainer (ulissesms) can be found on GitHub. */
 export const FORK_GITHUB_URL = "https://github.com/ulissesms";
 
 /** The one call to action, drawn apart from the plain links. Kept for future use. */
 export const COFFEE_URL = "https://buymeacoffee.com/agharsallah";
 
-/** Where readers report a mistake or propose a lab. */
+/** Where readers report a translation issue, fork bug, or propose a lab. */
 export const ISSUES_URL = "https://github.com/ulissesms/esp-labs-web/issues/new/choose";
 
 /** A click on a modal dialog's backdrop targets the dialog itself, outside its box. */

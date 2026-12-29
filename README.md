@@ -5,6 +5,8 @@
 **Wire it, flash it, watch it, then read the code.**<br>
 An interactive guide to the ESP32-S3: 32 hands-on labs with live simulators, a 3D board, a pinout, a reader that explains the firmware line by line, and the chip's datasheet made readable.
 
+<sub>Fork inspired by and adapted from <a href="https://github.com/agharsallah/esp-labs-web">ESP32 Labs</a> by Abderrehmen Gharsallah, with translations and divergences maintained by <a href="https://github.com/ulissesms">ulissesms</a> for Duky Studio (3D printing and automation). Follows the <a href="LICENSE">MIT License</a>.</sub>
+
 [![Open the live guide](https://img.shields.io/badge/open_the_live_guide-esp--lab.dukystudio.com.br-1f7a55?style=for-the-badge)](https://esp-lab.dukystudio.com.br/)
 
 [![React 19](https://img.shields.io/badge/React-19.3-149eca?logo=react&logoColor=white)](https://react.dev)

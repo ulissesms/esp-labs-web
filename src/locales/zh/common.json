@@ -205,9 +205,9 @@
     "close": "关闭",
     "tagline": "它是什么，又不是什么。",
     "intro": "一份免费、开放的 <b>ESP32-S3</b> 指南：在真实的 DevKitC-1 上接线和烧录的动手实验、无需开发板即可试用的模拟器、3D 开发板与引脚图、逐行讲解固件的阅读器，以及变得易读的芯片数据手册。",
-    "fork": "本版本是原项目的分支（fork），由 <github>ulissesms</github> 进行了更新与改进，并在 <b>Duky Studio</b> 环境中免费开放使用，以鼓励和促进青少年与成人的教育提升。",
+    "fork": "本项目是受原作启发的分支（fork），由 <github>ulissesms</github> 针对融合 3D 打印与自动化的 <b>Duky Studio</b> 场景进行适配、翻译与差异化维护。项目保留原作者署名，并遵循本仓库的 MIT 许可证。",
     "disclaimer": "这是一个非官方的独立项目，与乐鑫（Espressif）无关，也未获其认可。每个实验都在真实开发板上搭建并运行，但接线、引脚图和数据都经过审核，而非保证：请始终以开发板上的丝印和乐鑫官方文档为准。",
-    "feedback": "发现错误，或想要新的实验？<issues>在 GitHub 上提交 issue</issues> 是最快的修复途径。",
+    "feedback": "发现翻译错误或本分支的问题？请在<issues>本仓库提交 issue</issues>。基础项目的问题请参阅<upstream>原始仓库</upstream>。",
     "madeBy": "由 <b>Abderrahmen Gharsallah (Abdu)</b> 制作。",
     "thanks": "感谢 GitHub 上这些贡献者的帮助：",
     "allContributors": "所有贡献者",
@@ -219,6 +219,8 @@
       "x": "X",
       "coffee": "请我喝杯咖啡"
     },
-    "newTab": "（在新标签页中打开）"
+    "newTab": "（在新标签页中打开）",
+    "originalAuthor": "原作者",
+    "forkMaintainer": "分支 / 翻译"
   }
 }

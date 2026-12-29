@@ -234,9 +234,9 @@
     "close": "Zamknij",
     "tagline": "Czym to jest, a czym nie jest.",
     "intro": "Darmowy, otwarty przewodnik po <b>ESP32-S3</b>: praktyczne laboratoria, które podłączasz i wgrywasz na prawdziwą płytkę DevKitC-1, symulatory do wypróbowania bez płytki, płytka w 3D z wyprowadzeniami, czytnik objaśniający firmware linia po linii i karta katalogowa układu w czytelnej formie.",
-    "fork": "Ta wersja jest forkiem oryginalnego projektu, z aktualizacjami i ulepszeniami wprowadzonymi przez <github>ulissesms</github>, udostępniona bezpłatnie w środowisku <b>Duky Studio</b> jako wsparcie dla rozwoju edukacji młodzieży i dorosłych.",
+    "fork": "Ten projekt jest forkiem inspirowanym oryginalną pracą, z adaptacjami, tłumaczeniami i własnymi różnicami utrzymywanymi przez <github>ulissesms</github> na potrzeby <b>Duky Studio</b> (druku 3D i automatyzacji). Zachowuje oryginalne podziękowania i podlega warunkom licencji MIT repozytorium.",
     "disclaimer": "To nieoficjalny, niezależny projekt, niezwiązany z firmą Espressif ani przez nią nie popierany. Każde laboratorium jest zbudowane i uruchomione na prawdziwej płytce, ale okablowanie, wyprowadzenia i wartości są sprawdzane, nigdy gwarantowane: oznaczenia na Twojej płytce i dokumenty Espressif są zawsze ważniejsze.",
-    "feedback": "Widzisz błąd albo chcesz nowe laboratorium? <issues>Zgłoszenie na GitHubie</issues> to najszybszy sposób, by to naprawić.",
+    "feedback": "Znalazłeś błąd tłumaczenia lub w tym forku? Otwórz <issues>zgłoszenie w tym repozytorium</issues>. W sprawach projektu bazowego zajrzyj do <upstream>oryginalnego repozytorium</upstream>.",
     "madeBy": "Autor: <b>Abderrahmen Gharsallah (Abdu)</b>.",
     "thanks": "Z pomocą tych osób na GitHubie:",
     "allContributors": "Wszyscy współtwórcy",
@@ -248,6 +248,8 @@
       "x": "X",
       "coffee": "Postaw mi kawę"
     },
-    "newTab": "(otwiera się w nowej karcie)"
+    "newTab": "(otwiera się w nowej karcie)",
+    "originalAuthor": "Autor oryginału",
+    "forkMaintainer": "Fork / tłumaczenie"
   }
 }
