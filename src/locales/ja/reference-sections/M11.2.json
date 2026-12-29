@@ -1,0 +1,69 @@
+{
+  "title": "PCB 設計でのモジュール配置",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "モジュールオンボード設計ではベースボード上の配置に注意してください。"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "ベースボードによるアンテナ性能への干渉を最小限に抑えてください。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "PCB 設計でのモジュール配置の詳細は "
+            },
+            {
+              "t": "link",
+              "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3 Hardware Design Guidelines"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", Section "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "General Principles of PCB Layout for Modules"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

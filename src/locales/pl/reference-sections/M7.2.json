@@ -1,0 +1,61 @@
+{
+  "title": "Radio Bluetooth LE",
+  "blocks": [
+    {
+      "t": "table",
+      "caption": "Table M7-7. Bluetooth LE RF Characteristics",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Nazwa"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Opis"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Zakres częstotliwości środkowej kanału"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2402 ~ 2480 MHz",
+                "k": "frequency"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Zakres mocy nadawania RF"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "–24.0 ~ 20.0 dBm",
+                "k": "power"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

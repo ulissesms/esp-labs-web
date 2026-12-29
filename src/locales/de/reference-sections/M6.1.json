@@ -1,0 +1,145 @@
+{
+  "title": "Absolute Grenzwerte",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Belastungen über den Werten in Tabelle M6-1 können dauerhafte Schäden verursachen."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Dies sind reine Belastungsgrenzwerte; ein Betrieb außerhalb von Tabelle M6-2 wird nicht zugesichert."
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Längere Belastung an den absoluten Grenzwerten kann die Zuverlässigkeit beeinträchtigen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "caption": "Table M6-1. Absolute Maximum Ratings",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Symbol"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Parameter"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Min"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Max"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Einheit"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 4,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "VDD33"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Versorgungsspannung"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "–0.3"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "3.6"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "V"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 5,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "T_STORE"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "Lagertemperatur"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "–40"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "105"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "°C"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

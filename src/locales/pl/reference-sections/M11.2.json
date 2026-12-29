@@ -1,0 +1,69 @@
+{
+  "title": "Rozmieszczenie modułu na PCB",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Przy montażu modułu na płycie zwróć uwagę na jego pozycję na płycie bazowej."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "Należy zminimalizować zakłócenia płyty bazowej na pracę anteny."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Szczegóły rozmieszczenia modułu na PCB: "
+            },
+            {
+              "t": "link",
+              "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3 Hardware Design Guidelines"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", Section "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "General Principles of PCB Layout for Modules"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

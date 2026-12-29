@@ -1,0 +1,69 @@
+{
+  "title": "Posizionamento del modulo su PCB",
+  "blocks": [
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 1,
+          "c": [
+            {
+              "t": "text",
+              "v": "Nel design modulo su scheda occorre prestare attenzione al posizionamento sulla scheda base."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            {
+              "t": "text",
+              "v": "L’interferenza della scheda base sull’antenna deve essere ridotta al minimo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "s": [
+        {
+          "n": 3,
+          "c": [
+            {
+              "t": "text",
+              "v": "Per i dettagli sul posizionamento su PCB, vedi "
+            },
+            {
+              "t": "link",
+              "href": "https://espressif.com/documentation/esp32-s3_hardware_design_guidelines_en.pdf",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "ESP32-S3 Hardware Design Guidelines"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": ", Section "
+            },
+            {
+              "t": "i",
+              "c": [
+                {
+                  "t": "text",
+                  "v": "General Principles of PCB Layout for Modules"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

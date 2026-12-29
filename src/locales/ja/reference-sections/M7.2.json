@@ -1,0 +1,61 @@
+{
+  "title": "Bluetooth LE 無線",
+  "blocks": [
+    {
+      "t": "table",
+      "caption": "Table M7-7. Bluetooth LE RF Characteristics",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "項目"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "説明"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "動作チャネルの中心周波数範囲"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2402 ~ 2480 MHz",
+                "k": "frequency"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "RF 送信出力範囲"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "–24.0 ~ 20.0 dBm",
+                "k": "power"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

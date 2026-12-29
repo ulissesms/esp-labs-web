@@ -1,0 +1,61 @@
+{
+  "title": "Bluetooth LE 射頻",
+  "blocks": [
+    {
+      "t": "table",
+      "caption": "Table M7-7. Bluetooth LE RF Characteristics",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "名稱"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "說明"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "工作通道中心頻率範圍"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2402 ~ 2480 MHz",
+                "k": "frequency"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "射頻發射功率範圍"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "–24.0 ~ 20.0 dBm",
+                "k": "power"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Radio Wi-Fi",
+  "blocks": [
+    {
+      "t": "table",
+      "caption": "Table M7-1. Wi-Fi RF Characteristics",
+      "head": [
+        [
+          {
+            "t": "text",
+            "v": "Nazwa"
+          }
+        ],
+        [
+          {
+            "t": "text",
+            "v": "Opis"
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "c": [
+            [
+              {
+                "t": "text",
+                "v": "Zakres częstotliwości środkowej kanału"
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": "2412 ~ 2484 MHz",
+                "k": "frequency"
+              }
+            ]
+          ]
+        },
+        {
+          "n": 2,
+          "c": [
+            [
+              {
+                "t": "block",
+                "v": "Wi-Fi",
+                "id": "wifi"
+              },
+              {
+                "t": "text",
+                "v": " standard bezprzewodowy"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "IEEE 802.11b/g/n"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
